@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Թագուհի Սոնայի Մաթեմատիկական Թագավորություն 👑</title>
+
+  <!-- Google Fonts: Noto Sans Armenian for crisp, friendly Armenian typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ============================================================
+       CUSTOM FAIRYTALE STYLES & 3D TACTILE ANIMATIONS
+       ============================================================ */
+    :root {
+      --bg-grad-1: #fff9fc;
+      --bg-grad-2: #fdf0f8;
+      --bg-grad-3: #f3ecff;
+      --gold: #f5b935;
+      --gold-dark: #c98a12;
+      --pink-main: #ec4899;
+      --pink-dark: #be185d;
+      --lavender-main: #8b5cf6;
+      --lavender-dark: #6d28d9;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Noto Sans Armenian', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 50%, var(--bg-grad-3) 100%);
+      min-height: 100vh;
+      color: #3b1d4a;
+    }
+
+    /* Subtle animated fairytale background sparkles */
+    .bg-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+      animation: floatSparkle 6s ease-in-out infinite;
+    }
+
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.25; }
+      50% { transform: translateY(-14px) scale(1.15) rotate(12deg); opacity: 0.55; }
+    }
+
+    /* 3D Tactile Button Effect */
+    .btn-3d {
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+
+    .btn-pink {
+      background: linear-gradient(180deg, #ff7eb6 0%, #ec4899 100%);
+      box-shadow: 0 5px 0 #be185d, 0 8px 16px rgba(236, 72, 153, 0.28);
+      color: #ffffff;
+    }
+    .btn-pink:active:not(:disabled) {
+      box-shadow: 0 1px 0 #be185d, 0 2px 6px rgba(236, 72, 153, 0.2);
+    }
+
+    .btn-lavender {
+      background: linear-gradient(180deg, #a78bfa 0%, #8b5cf6 100%);
+      box-shadow: 0 5px 0 #6d28d9, 0 8px 16px rgba(139, 92, 246, 0.28);
+      color: #ffffff;
+    }
+    .btn-lavender:active:not(:disabled) {
+      box-shadow: 0 1px 0 #6d28d9, 0 2px 6px rgba(139, 92, 246, 0.2);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      box-shadow: 0 5px 0 #b45309, 0 8px 16px rgba(245, 158, 11, 0.28);
+      color: #451a03;
+    }
+    .btn-gold:active:not(:disabled) {
+      box-shadow: 0 1px 0 #b45309, 0 2px 6px rgba(245, 158, 11, 0.2);
+    }
+
+    .btn-mint {
+      background: linear-gradient(180deg, #6ee7b7 0%, #10b981 100%);
+      box-shadow: 0 5px 0 #047857, 0 8px 16px rgba(16, 185, 129, 0.28);
+      color: #ffffff;
+    }
+    .btn-mint:active:not(:disabled) {
+      box-shadow: 0 1px 0 #047857, 0 2px 6px rgba(16, 185, 129, 0.2);
+    }
+
+    .btn-sky {
+      background: linear-gradient(180deg, #7dd3fc 0%, #3b82f6 100%);
+      box-shadow: 0 5px 0 #1d4ed8, 0 8px 16px rgba(59, 130, 246, 0.28);
+      color: #ffffff;
+    }
+    .btn-sky:active:not(:disabled) {
+      box-shadow: 0 1px 0 #1d4ed8, 0 2px 6px rgba(59, 130, 246, 0.2);
+    }
+
+    .btn-option-correct {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%) !important;
+      box-shadow: 0 5px 0 #15803d, 0 0 20px rgba(34, 197, 94, 0.45) !important;
+      color: #ffffff !important;
+      animation: popBounce 0.4s ease;
+    }
+
+    .btn-option-wrong {
+      background: linear-gradient(180deg, #fda4af 0%, #f43f5e 100%) !important;
+      box-shadow: 0 5px 0 #be123c !important;
+      color: #ffffff !important;
+      animation: gentleShake 0.4s ease;
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.08); }
+      70% { transform: scale(0.97); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    /* Golden Crown Portrait Ring */
+    .royal-frame {
+      background: conic-gradient(from 0deg, #fde047, #f59e0b, #fef08a, #d97706, #fde047);
+      padding: 4px;
+      border-radius: 9999px;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Speech Bubble Tail */
+    .speech-bubble {
+      position: relative;
+      background: #ffffff;
+      border: 2px solid #fbcfe8;
+      border-radius: 20px;
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.1);
+    }
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 8px 10px 8px 0;
+      border-style: solid;
+      border-color: transparent #fbcfe8 transparent transparent;
+    }
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      left: -7px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 6px 8px 6px 0;
+      border-style: solid;
+      border-color: transparent #ffffff transparent transparent;
+    }
+
+    /* Pill Selector Active State */
+    .pill-btn {
+      transition: all 0.18s ease;
+      touch-action: manipulation;
+    }
+    .pill-active {
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+      border-color: transparent;
+    }
+
+    /* Tens Block Visual Bar */
+    .ten-bar {
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px 5px;
+      background: linear-gradient(135deg, #dbeafe 0%, #ede9fe 100%);
+      border: 1.5px solid #8b5cf6;
+      border-radius: 8px;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #5b21b6;
+      box-shadow: 0 2px 4px rgba(139, 92, 246, 0.15);
+    }
+    .ten-dot {
+      width: 6px;
+      height: 12px;
+      background: #8b5cf6;
+      border-radius: 2px;
+    }
+
+    /* Confetti Canvas Overlay */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Custom Toast / Celebration Banner */
+    .milestone-pop {
+      animation: slideDownPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes slideDownPop {
+      0% { transform: translateY(-30px) scale(0.85); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="relative pb-10">
+
+  <!-- Confetti Canvas for 5-Streak Royal Celebrations -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Subtle Floating Fairytale Background Decorations -->
+  <div class="bg-sparkle text-2xl top-12 left-4" style="animation-delay: 0s;">✨</div>
+  <div class="bg-sparkle text-xl top-36 right-5" style="animation-delay: 1.5s;">🌸</div>
+  <div class="bg-sparkle text-2xl bottom-28 left-6" style="animation-delay: 2.5s;">🦋</div>
+  <div class="bg-sparkle text-xl bottom-16 right-8" style="animation-delay: 3.5s;">⭐</div>
+
+  <!-- Main App Container -->
+  <div class="relative z-10 w-full max-w-xl mx-auto px-3 sm:px-5 pt-3 sm:pt-5 flex flex-col gap-3.5">
+
+    <!-- ============================================================
+         1. HEADER STATS BAR
+         ============================================================ -->
+    <header class="flex items-center justify-between gap-2 bg-white/85 backdrop-blur-md border-2 border-pink-100 rounded-2xl px-3 py-2 shadow-sm">
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Stars Counter -->
+        <div class="flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1">
+          <span class="text-lg leading-none">⭐</span>
+          <span id="starsCount" class="font-extrabold text-amber-700 text-sm sm:text-base">0</span>
+        </div>
+
+        <!-- Streak Counter -->
+        <div class="flex items-center gap-1 bg-rose-50 border border-rose-200 rounded-xl px-2.5 py-1">
+          <span class="text-lg leading-none">🔥</span>
+          <span id="streakCount" class="font-extrabold text-rose-600 text-sm sm:text-base">0</span>
+        </div>
+
+        <!-- Royal Rank Badge -->
+        <div id="rankBadge" class="flex items-center gap-1 bg-purple-50 border border-purple-200 rounded-xl px-2.5 py-1 text-xs sm:text-sm font-bold text-purple-700">
+          👑 Արքայադուստր
+        </div>
+      </div>
+
+      <!-- Sound Toggle Button -->
+      <button
+        id="soundToggleBtn"
+        type="button"
+        aria-label="Ձայնի միացում կամ անջատում"
+        class="w-10 h-10 flex items-center justify-center rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-xl transition active:scale-95 shrink-0"
+        title="Ձայնը միացնել / անջատել"
+      >
+        🔊
+      </button>
+    </header>
+
+    <!-- ============================================================
+         2. QUEEN SONA AVATAR & SPEECH BUBBLE CARD
+         ============================================================ -->
+    <section class="flex items-center gap-3 sm:gap-4 bg-white/90 backdrop-blur-md border-2 border-pink-200/80 rounded-3xl p-3 sm:p-4 shadow-md">
+      <!-- Circular Golden-Crowned Portrait Frame -->
+      <div class="relative shrink-0">
+        <!-- Floating Crown on top of Avatar -->
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow-sm select-none pointer-events-none z-20">
+          👑
+        </div>
+
+        <div class="royal-frame w-20 h-20 sm:w-24 sm:h-24 relative">
+          <div class="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-pink-50 to-purple-100 flex items-center justify-center relative">
+            <!-- Sona's Photo (defaults to ./sona.png, falls back to SVG if missing) -->
+            <img
+              id="sonaPhotoImg"
+              src="./sona.png"
+              alt="Թագուհի Սոնա"
+              class="w-full h-full object-cover hidden"
+            />
+            <!-- Cute Princess Fallback SVG -->
+            <svg id="sonaFallbackSvg" viewBox="0 0 120 120" class="w-full h-full p-1" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="dressGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#fce7f3" />
+                </linearGradient>
+              </defs>
+              <!-- Hair back -->
+              <ellipse cx="60" cy="60" rx="36" ry="38" fill="#4a2c2a" />
+              <!-- White royal dress -->
+              <path d="M26 118 C28 92, 42 84, 60 84 C78 84, 92 92, 94 118 Z" fill="url(#dressGrad)" stroke="#fbcfe8" stroke-width="2" />
+              <!-- Face -->
+              <circle cx="60" cy="58" r="26" fill="#ffe0cc" />
+              <!-- Rosy cheeks -->
+              <circle cx="46" cy="63" r="4.5" fill="#fda4af" opacity="0.65" />
+              <circle cx="74" cy="63" r="4.5" fill="#fda4af" opacity="0.65" />
+              <!-- Eyes -->
+              <circle cx="50" cy="55" r="3.5" fill="#2d1a16" />
+              <circle cx="70" cy="55" r="3.5" fill="#2d1a16" />
+              <circle cx="51.2" cy="53.8" r="1.2" fill="#ffffff" />
+              <circle cx="71.2" cy="53.8" r="1.2" fill="#ffffff" />
+              <!-- Sweet Smile -->
+              <path d="M52 66 Q60 74 68 66" fill="none" stroke="#c2415c" stroke-width="2.8" stroke-linecap="round" />
+              <!-- Hair bangs -->
+              <path d="M35 50 Q48 34 60 40 Q72 34 85 50 Q78 30 60 28 Q42 30 35 50 Z" fill="#4a2c2a" />
+              <!-- Little sparkle -->
+              <text x="86" y="42" font-size="14">✨</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Subtle Camera/Upload Button so Sona's photo can be loaded immediately -->
+        <label
+          for="photoUploadInput"
+          title="Ընտրել Սոնայի նկարը"
+          class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-white border-2 border-pink-300 shadow-md flex items-center justify-center text-sm cursor-pointer hover:bg-pink-50 active:scale-90 transition z-20"
+        >
+          📷
+        </label>
+        <input id="photoUploadInput" type="file" accept="image/*" class="hidden" />
+      </div>
+
+      <!-- Speech Bubble -->
+      <div class="speech-bubble flex-1 px-3.5 py-2.5 sm:px-4 sm:py-3">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-pink-500 mb-0.5">
+          Թագուհի Սոնայի Թագավորություն
+        </div>
+        <p id="sonaMessage" class="text-sm sm:text-base font-bold text-purple-950 leading-snug">
+          Բարև, թագուհի Սոնա՛ 👑 Պատրա՞ստ ես հրաշալի խնդիրներ լուծելու։
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. LEVEL & MODE SELECTOR PILLS
+         ============================================================ -->
+    <section class="flex flex-col gap-2">
+      <!-- Range Selector -->
+      <div class="flex items-center gap-1.5 bg-white/80 border border-pink-100 rounded-2xl p-1.5 shadow-sm">
+        <button data-range="10" class="range-pill pill-btn flex-1 py-2 px-2 rounded-xl text-xs sm:text-sm font-bold text-purple-800 border border-transparent hover:bg-pink-50">
+          Մինչև 10
+        </button>
+        <button data-range="20" class="range-pill pill-btn flex-1 py-2 px-2 rounded-xl text-xs sm:text-sm font-bold text-purple-800 border border-transparent hover:bg-pink-50">
+          Մինչև 20
+        </button>
+        <button data-range="50" class="range-pill pill-btn pill-active flex-1 py-2 px-2 rounded-xl text-xs sm:text-sm font-bold border">
+          Մինչև 50
+        </button>
+      </div>
+
+      <!-- Mode Selector -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-white/80 border border-purple-100 rounded-2xl p-1.5 shadow-sm">
+        <button data-mode="mixed" class="mode-pill pill-btn pill-active py-2 px-2 rounded-xl text-xs sm:text-sm font-bold border">
+          Խառը 🎲
+        </button>
+        <button data-mode="arithmetic" class="mode-pill pill-btn py-2 px-2 rounded-xl text-xs sm:text-sm font-bold text-purple-800 border border-transparent hover:bg-purple-50">
+          Գում. / Հան. ➕➖
+        </button>
+        <button data-mode="missing" class="mode-pill pill-btn py-2 px-2 rounded-xl text-xs sm:text-sm font-bold text-purple-800 border border-transparent hover:bg-purple-50">
+          Գտի՛ր թիվը 🔍
+        </button>
+        <button data-mode="word" class="mode-pill pill-btn py-2 px-2 rounded-xl text-xs sm:text-sm font-bold text-purple-800 border border-transparent hover:bg-purple-50">
+          Խնդիրներ 📖
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. MAIN QUESTION CARD
+         ============================================================ -->
+    <main class="bg-white/95 backdrop-blur-md border-2 border-purple-200/80 rounded-3xl p-4 sm:p-6 shadow-lg flex flex-col gap-4">
+      <!-- Question Type Tag & Hint Button -->
+      <div class="flex items-center justify-between gap-2">
+        <span id="questionTag" class="inline-flex items-center gap-1.5 bg-purple-100 text-purple-800 text-xs sm:text-sm font-bold px-3 py-1 rounded-full">
+          ✨ Հաշվի՛ր
+        </span>
+        <button
+          id="hintBtn"
+          type="button"
+          class="inline-flex items-center gap-1 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full transition active:scale-95"
+        >
+          💡 Հուշում
+        </button>
+      </div>
+
+      <!-- Visual Emoji Scene (for word problems or fun decoration) -->
+      <div id="questionEmojiBanner" class="text-center text-3xl sm:text-4xl tracking-widest select-none hidden"></div>
+
+      <!-- Question Text / Equation -->
+      <div id="questionDisplay" class="text-center py-2 sm:py-3">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- 4 Multiple Choice Option Buttons -->
+      <div id="optionsGrid" class="grid grid-cols-2 gap-3 sm:gap-4 mt-1">
+        <!-- 4 large tactile buttons populated dynamically -->
+      </div>
+
+      <!-- Feedback & Next Question Action Row -->
+      <div id="postAnswerActions" class="hidden flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-2 border-t border-pink-100">
+        <button
+          id="explainBtn"
+          type="button"
+          class="btn-3d btn-gold min-h-[52px] px-4 py-2.5 rounded-2xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2"
+        >
+          📖 Բացատրություն
+        </button>
+        <button
+          id="nextQuestionBtn"
+          type="button"
+          class="btn-3d btn-pink min-h-[54px] flex-1 px-5 py-3 rounded-2xl font-extrabold text-base sm:text-lg flex items-center justify-center gap-2"
+        >
+          Հաջորդ վարժությունը ➡️
+        </button>
+      </div>
+
+      <!-- Educational Hint & Step-by-Step Visual Explanation Box -->
+      <div id="explanationBox" class="hidden bg-gradient-to-br from-amber-50 via-white to-purple-50 border-2 border-amber-200 rounded-2xl p-3.5 sm:p-4 text-sm sm:text-base text-purple-950 shadow-inner">
+        <div class="flex items-center gap-1.5 font-extrabold text-amber-700 mb-2">
+          <span id="explanationIcon">💡</span>
+          <span id="explanationTitle">Արի միասին հասկանանք</span>
+        </div>
+        <div id="explanationContent" class="flex flex-col gap-2.5 leading-relaxed"></div>
+      </div>
+    </main>
+
+    <!-- ============================================================
+         5. MILESTONE CELEBRATION BANNER (Hidden until 5-streak)
+         ============================================================ -->
+    <div id="milestoneModal" class="hidden fixed inset-0 z-50 bg-purple-950/40 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="milestone-pop bg-white border-4 border-amber-300 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl flex flex-col items-center gap-3">
+        <div class="text-5xl">👑🎉🌟</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-pink-600">
+          Կեցցե՛ս, Թագուհի Սոնա՛
+        </h2>
+        <p id="milestoneText" class="text-sm sm:text-base font-bold text-purple-900">
+          Դու անընդմեջ 5 ճիշտ պատասխան տվեցիր և վաստակեցիր թագավորական աստղիկներ։
+        </p>
+        <button
+          id="closeMilestoneBtn"
+          type="button"
+          class="btn-3d btn-lavender w-full min-h-[54px] mt-2 rounded-2xl font-extrabold text-base"
+        >
+          Շարունակել խաղը ✨
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer Note -->
+    <footer class="text-center text-xs text-purple-700/70 font-semibold pt-1">
+      Ստեղծված է սիրով՝ Թագուհի Սոնայի համար 💖👑
+    </footer>
+  </div>
+
+  <!-- ============================================================
+       APPLICATION JAVASCRIPT
+       ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------
+         1. STATE & PERSISTENCE (localStorage)
+         ---------------------------------------------------------- */
+      const STORAGE_KEY = 'sona_math_kingdom_v1';
+
+      const state = {
+        maxRange: 50,         // 10 | 20 | 50
+        mode: 'mixed',        // 'mixed' | 'arithmetic' | 'missing' | 'word'
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        soundOn: true,
+        currentQuestion: null,
+        answered: false,
+        hintShown: false
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (typeof parsed.stars === 'number') state.stars = parsed.stars;
+            if (typeof parsed.bestStreak === 'number') state.bestStreak = parsed.bestStreak;
+            if (typeof parsed.soundOn === 'boolean') state.soundOn = parsed.soundOn;
+          }
+        } catch (e) {
+          // Ignore storage errors gracefully
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            stars: state.stars,
+            bestStreak: state.bestStreak,
+            soundOn: state.soundOn
+          }));
+        } catch (e) {
+          // Ignore storage quota errors
+        }
+      }
+
+      /* ----------------------------------------------------------
+         2. DOM REFERENCES
+         ---------------------------------------------------------- */
+      const el = {
+        starsCount: document.getElementById('starsCount'),
+        streakCount: document.getElementById('streakCount'),
+        rankBadge: document.getElementById('rankBadge'),
+        soundToggleBtn: document.getElementById('soundToggleBtn'),
+        sonaPhotoImg: document.getElementById('sonaPhotoImg'),
+        sonaFallbackSvg: document.getElementById('sonaFallbackSvg'),
+        photoUploadInput: document.getElementById('photoUploadInput'),
+        sonaMessage: document.getElementById('sonaMessage'),
+        questionTag: document.getElementById('questionTag'),
+        questionEmojiBanner: document.getElementById('questionEmojiBanner'),
+        questionDisplay: document.getElementById('questionDisplay'),
+        optionsGrid: document.getElementById('optionsGrid'),
+        hintBtn: document.getElementById('hintBtn'),
+        postAnswerActions: document.getElementById('postAnswerActions'),
+        explainBtn: document.getElementById('explainBtn'),
+        nextQuestionBtn: document.getElementById('nextQuestionBtn'),
+        explanationBox: document.getElementById('explanationBox'),
+        explanationIcon: document.getElementById('explanationIcon'),
+        explanationTitle: document.getElementById('explanationTitle'),
+        explanationContent: document.getElementById('explanationContent'),
+        milestoneModal: document.getElementById('milestoneModal'),
+        milestoneText: document.getElementById('milestoneText'),
+        closeMilestoneBtn: document.getElementById('closeMilestoneBtn'),
+        confettiCanvas: document.getElementById('confettiCanvas')
+      };
+
+      /* ----------------------------------------------------------
+         3. WEB AUDIO API SYNTHESIZER (Zero external audio files)
+         ---------------------------------------------------------- */
+      let audioCtx = null;
+
+      function getAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration, type = 'sine', startTimeOffset = 0, volume = 0.14) {
+        if (!state.soundOn) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime + startTimeOffset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      const sounds = {
+        click() {
+          playTone(520, 0.06, 'triangle', 0, 0.08);
+        },
+        correct() {
+          // Cheerful sparkle chime melody (C5 -> E5 -> G5 -> C6)
+          playTone(523.25, 0.16, 'sine', 0, 0.14);
+          playTone(659.25, 0.16, 'sine', 0.09, 0.14);
+          playTone(783.99, 0.18, 'sine', 0.18, 0.14);
+          playTone(1046.5, 0.35, 'triangle', 0.27, 0.15);
+        },
+        wrong() {
+          // Gentle, soft non-scary boop
+          playTone(310, 0.18, 'sine', 0, 0.11);
+          playTone(255, 0.24, 'sine', 0.12, 0.10);
+        },
+        fanfare() {
+          // Royal celebration fanfare
+          const notes = [
+            [523.25, 0.14, 0],
+            [659.25, 0.14, 0.12],
+            [783.99, 0.14, 0.24],
+            [1046.5, 0.22, 0.36],
+            [783.99, 0.14, 0.54],
+            [1046.5, 0.48, 0.68]
+          ];
+          notes.forEach(([f, d, t]) => playTone(f, d, 'triangle', t, 0.16));
+        }
+      };
+
+      /* ----------------------------------------------------------
+         4. CONFETTI CELEBRATION CANVAS
+         ---------------------------------------------------------- */
+      let confettiParticles = [];
+      let confettiAnimId = null;
+
+      function resizeConfettiCanvas() {
+        el.confettiCanvas.width = window.innerWidth;
+        el.confettiCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeConfettiCanvas);
+      resizeConfettiCanvas();
+
+      function launchConfetti() {
+        resizeConfettiCanvas();
+        const colors = ['#ec4899', '#8b5cf6', '#f59e0b', '#10b981', '#3b82f6', '#fde047', '#f472b6'];
+        confettiParticles = [];
+        for (let i = 0; i < 95; i++) {
+          confettiParticles.push({
+            x: Math.random() * el.confettiCanvas.width,
+            y: -20 - Math.random() * 140,
+            w: 7 + Math.random() * 7,
+            h: 5 + Math.random() * 8,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            vx: (Math.random() - 0.5) * 4.5,
+            vy: 2.5 + Math.random() * 4.5,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.22
+          });
+        }
+        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+        animateConfetti();
+      }
+
+      function animateConfetti() {
+        const ctx = el.confettiCanvas.getContext('2d');
+        ctx.clearRect(0, 0, el.confettiCanvas.width, el.confettiCanvas.height);
+
+        let alive = false;
+        for (const p of confettiParticles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06; // soft gravity
+          p.rot += p.vRot;
+
+          if (p.y < el.confettiCanvas.height + 30) {
+            alive = true;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        }
+
+        if (alive) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, el.confettiCanvas.width, el.confettiCanvas.height);
+          confettiAnimId = null;
+        }
+      }
+
+      /* ----------------------------------------------------------
+         5. SONA AVATAR PHOTO HANDLING (./sona.png + local upload)
+         ---------------------------------------------------------- */
+      const PHOTO_STORAGE_KEY = 'sona_custom_photo_v1';
+
+      function initSonaAvatar() {
+        // 1. Check if user previously uploaded a photo in this browser
+        try {
+          const savedPhoto = localStorage.getItem(PHOTO_STORAGE_KEY);
+          if (savedPhoto) {
+            showSonaPhoto(savedPhoto);
+            return;
+          }
+        } catch (e) {
+          // ignore
+        }
+
+        // 2. Otherwise try loading ./sona.png (for GitHub Pages deployment)
+        el.sonaPhotoImg.onload = function () {
+          el.sonaPhotoImg.classList.remove('hidden');
+          el.sonaFallbackSvg.classList.add('hidden');
+        };
+        el.sonaPhotoImg.onerror = function () {
+          el.sonaPhotoImg.classList.add('hidden');
+          el.sonaFallbackSvg.classList.remove('hidden');
+        };
+        // Trigger check in case already cached
+        if (el.sonaPhotoImg.complete && el.sonaPhotoImg.naturalWidth > 0) {
+          el.sonaPhotoImg.classList.remove('hidden');
+          el.sonaFallbackSvg.classList.add('hidden');
+        }
+      }
+
+      function showSonaPhoto(dataUrl) {
+        el.sonaPhotoImg.src = dataUrl;
+        el.sonaPhotoImg.classList.remove('hidden');
+        el.sonaFallbackSvg.classList.add('hidden');
+      }
+
+      el.photoUploadInput.addEventListener('change', function (evt) {
+        const file = evt.target.files && evt.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const dataUrl = e.target.result;
+          showSonaPhoto(dataUrl);
+          try {
+            localStorage.setItem(PHOTO_STORAGE_KEY, dataUrl);
+          } catch (err) {
+            // If image is too large for localStorage, it still shows for the session
+          }
+          setSonaMessage('Վա՜յ, ինչ գեղեցիկ ես, Թագուհի Սոնա՛ 👑💖');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      /* ----------------------------------------------------------
+         6. ARMENIAN ENCOURAGEMENT MESSAGES & RANKS
+         ---------------------------------------------------------- */
+      const WELCOME_MESSAGES = [
+        'Բարև, թագուհի Սոնա՛ 👑 Պատրա՞ստ ես հրաշալի խնդիրներ լուծելու։',
+        'Արի խաղանք ու դառնանք մաթեմատիկայի ամենախելացի թագուհին 🌟',
+        'Սոնա ջան, քո թագավորությունը սպասում է նոր հաղթանակների 🦋'
+      ];
+
+      const CORRECT_MESSAGES = [
+        'Ապրե՛ս, Սոնա ջան, շատ խելացի ես 🌟👑',
+        'Հրաշալի՜ է, թագուհի Սոնա՛ 💖✨',
+        'Ճի՛շտ է, Սոնա՛։ Դու իսկական հրաշք ես 🦋',
+        'Կեցցե՛ս, Սոնա ջան, շատ արագ գտար 🌸⭐',
+        'Բրավո՜, Թագուհի Սոնա՛ 👑🎉'
+      ];
+
+      const WRONG_MESSAGES = [
+        'Ոչինչ, Սոնա՛, արի միասին հասկանանք 🐰💛',
+        'Մի՛ տխրիր, Սոնա ջան, նայիր բացատրությանը, հեշտ է 🌸',
+        'Շատ մոտ էիր, Սոնա՛։ Արի միասին հաշվենք 🐱✨'
+      ];
+
+      const HINT_MESSAGES = [
+        'Ահա քեզ փոքրիկ հուշում, Սոնա ջան 💡👑',
+        'Արի միասին նայենք տասնյակներին ու միավորներին 🌸'
+      ];
+
+      function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function setSonaMessage(text) {
+        el.sonaMessage.textContent = text;
+      }
+
+      function updateHeaderUI() {
+        el.starsCount.textContent = state.stars;
+        el.streakCount.textContent = state.streak;
+        el.soundToggleBtn.textContent = state.soundOn ? '🔊' : '🔇';
+
+        let rank = '🎀 Արքայադուստր';
+        if (state.stars >= 50) {
+          rank = '✨ Մաթեմատիկայի Թագուհի';
+        } else if (state.stars >= 25) {
+          rank = '👑 Խելացի Թագուհի';
+        } else if (state.stars >= 10) {
+          rank = '🌸 Բարի Արքայադուստր';
+        }
+        el.rankBadge.textContent = rank;
+      }
+
+      /* ----------------------------------------------------------
+         7. ARMENIAN VOCABULARY FOR WORD PROBLEMS
+         ---------------------------------------------------------- */
+      const CHARACTERS = [
+        { base: 'Սոնա', nom: 'Սոնան', dat: 'Սոնային' },
+        { base: 'Անի', nom: 'Անին', dat: 'Անիին' },
+        { base: 'Մարի', nom: 'Մարին', dat: 'Մարիին' },
+        { base: 'Լիլիթ', nom: 'Լիլիթը', dat: 'Լիլիթին' },
+        { base: 'Անահիտ', nom: 'Անահիտը', dat: 'Անահիտին' }
+      ];
+
+      const ITEMS = [
+        { name: 'տիկնիկ', emoji: '🪆' },
+        { name: 'թագ', emoji: '👑' },
+        { name: 'ծաղիկ', emoji: '🌸' },
+        { name: 'խնձոր', emoji: '🍎' },
+        { name: 'կոնֆետ', emoji: '🍬' },
+        { name: 'աստղիկ', emoji: '⭐' },
+        { name: 'արջուկ', emoji: '🧸' }
+      ];
+
+      const ANIMALS = [
+        { name: 'նապաստակ', emoji: '🐰' },
+        { name: 'կատվիկ', emoji: '🐱' },
+        { name: 'շնիկ', emoji: '🐶' },
+        { name: 'թիթեռ', emoji: '🦋' },
+        { name: 'սկյուռիկ', emoji: '🐿️' }
+      ];
+
+      /* ----------------------------------------------------------
+         8. ENDLESS PROCEDURAL MATH QUESTION GENERATOR
+         ---------------------------------------------------------- */
+      function generateSmartOptions(answer, maxVal) {
+        const set = new Set([answer]);
+        const offsets = [-10, -5, -3, -2, -1, 1, 2, 3, 5, 10];
+
+        let guard = 0;
+        while (set.size < 4 && guard < 80) {
+          guard++;
+          const offset = pickRandom(offsets);
+          const candidate = answer + offset;
+          if (candidate >= 0 && candidate <= Math.max(maxVal + 5, 10) && candidate !== answer) {
+            set.add(candidate);
+          }
+        }
+
+        // Fallback if still fewer than 4
+        let fallback = 1;
+        while (set.size < 4) {
+          if (!set.has(fallback)) set.add(fallback);
+          fallback++;
+        }
+
+        // Shuffle array
+        const arr = Array.from(set);
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function generateArithmeticQuestion(maxR) {
+        const isAdd = Math.random() < 0.55;
+        let a, b, answer, op;
+
+        if (isAdd) {
+          op = '+';
+          const sum = randInt(Math.min(4, maxR), maxR);
+          a = randInt(1, sum - 1);
+          b = sum - a;
+          answer = sum;
+        } else {
+          op = '-';
+          a = randInt(Math.min(4, maxR), maxR);
+          b = randInt(1, a - 1);
+          answer = a - b;
+        }
+
+        return {
+          category: 'arithmetic',
+          tag: isAdd ? '➕ Գումարում' : '➖ Հանում',
+          emoji: pickRandom(['👑', '🌸', '🦋', '⭐', '🐰', '🐱']),
+          displayHtml: `
+            <div class="text-4xl sm:text-5xl font-extrabold text-purple-900 tracking-wide">
+              ${a} <span class="text-pink-500">${op === '+' ? '+' : '−'}</span> ${b} <span class="text-purple-400">=</span> <span class="inline-block min-w-[44px] px-2 py-0.5 bg-pink-50 border-2 border-dashed border-pink-400 rounded-xl text-pink-600">?</span>
+            </div>
+          `,
+          answer,
+          options: generateSmartOptions(answer, maxR),
+          meta: { type: isAdd ? 'add' : 'sub', a, b, answer }
+        };
+      }
+
+      function generateMissingNumberQuestion(maxR) {
+        const variant = randInt(1, 3); // 1: a + ? = c, 2: ? + b = c, 3: a - ? = c
+        let a, b, c, answer, displayHtml, meta;
+
+        if (variant === 1) {
+          c = randInt(Math.min(5, maxR), maxR);
+          a = randInt(1, c - 1);
+          answer = c - a;
+          displayHtml = `
+            <div class="text-4xl sm:text-5xl font-extrabold text-purple-900 tracking-wide">
+              ${a} <span class="text-pink-500">+</span> <span class="inline-block min-w-[44px] px-2 py-0.5 bg-amber-50 border-2 border-dashed border-amber-400 rounded-xl text-amber-600">?</span> <span class="text-purple-400">=</span> ${c}
+            </div>
+          `;
+          meta = { type: 'missing_add', known: a, total: c, answer };
+        } else if (variant === 2) {
+          c = randInt(Math.min(5, maxR), maxR);
+          b = randInt(1, c - 1);
+          answer = c - b;
+          displayHtml = `
+            <div class="text-4xl sm:text-5xl font-extrabold text-purple-900 tracking-wide">
+              <span class="inline-block min-w-[44px] px-2 py-0.5 bg-amber-50 border-2 border-dashed border-amber-400 rounded-xl text-amber-600">?</span> <span class="text-pink-500">+</span> ${b} <span class="text-purple-400">=</span> ${c}
+            </div>
+          `;
+          meta = { type: 'missing_add', known: b, total: c, answer };
+        } else {
+          a = randInt(Math.min(5, maxR), maxR);
+          c = randInt(1, a - 1);
+          answer = a - c;
+          displayHtml = `
+            <div class="text-4xl sm:text-5xl font-extrabold text-purple-900 tracking-wide">
+              ${a} <span class="text-pink-500">−</span> <span class="inline-block min-w-[44px] px-2 py-0.5 bg-amber-50 border-2 border-dashed border-amber-400 rounded-xl text-amber-600">?</span> <span class="text-purple-400">=</span> ${c}
+            </div>
+          `;
+          meta = { type: 'missing_sub', start: a, remain: c, answer };
+        }
+
+        return {
+          category: 'missing',
+          tag: '🔍 Գտի՛ր անհայտ թիվը',
+          emoji: '🔍',
+          displayHtml,
+          answer,
+          options: generateSmartOptions(answer, maxR),
+          meta
+        };
+      }
+
+      function generateWordProblem(maxR) {
+        const probType = randInt(1, 5);
+        const char1 = Math.random() < 0.45 ? CHARACTERS[0] : pickRandom(CHARACTERS);
+        const otherChars = CHARACTERS.filter(c => c.base !== char1.base);
+        const char2 = pickRandom(otherChars);
+        const item = pickRandom(ITEMS);
+        const animal = pickRandom(ANIMALS);
+
+        let text = '';
+        let answer = 0;
+        let emoji = item.emoji;
+        let equationStr = '';
+        let meta = {};
+
+        if (probType === 1) {
+          // Type 1: Addition
+          const total = randInt(Math.min(5, maxR), maxR);
+          const a = randInt(1, total - 1);
+          const b = total - a;
+          answer = total;
+          text = `${char1.nom} ուներ <b>${a}</b> ${item.name}։ Նրան նվիրեցին ևս <b>${b}</b> հատ։ Քանի՞ ${item.name} դարձավ։`;
+          equationStr = `${a} + ${b} = ${answer}`;
+          meta = { type: 'add', a, b, answer, equationStr, itemEmoji: item.emoji };
+        } else if (probType === 2) {
+          // Type 2: Subtraction
+          const a = randInt(Math.min(5, maxR), maxR);
+          const b = randInt(1, a - 1);
+          answer = a - b;
+          text = `${char1.nom} ուներ <b>${a}</b> ${item.name}։ Նա <b>${b}</b> հատը տվեց ընկերուհուն։ Քանի՞ ${item.name} մնաց։`;
+          equationStr = `${a} − ${b} = ${answer}`;
+          meta = { type: 'sub', a, b, answer, equationStr, itemEmoji: item.emoji };
+        } else if (probType === 3) {
+          // Type 3: Missing addend ("how many more needed")
+          const c = randInt(Math.min(6, maxR), maxR);
+          const a = randInt(1, c - 1);
+          answer = c - a;
+          text = `${char1.nom} ուներ <b>${a}</b> ${item.name}։ Քանի՞ ${item.name} պետք է ևս տան, որ դառնա <b>${c}</b> հատ։`;
+          equationStr = `${a} + ? = ${c}  →  ${c} − ${a} = ${answer}`;
+          meta = { type: 'missing_add', known: a, total: c, answer, equationStr, itemEmoji: item.emoji };
+        } else if (probType === 4) {
+          // Type 4: Animals left to play
+          emoji = animal.emoji;
+          const a = randInt(Math.min(5, maxR), maxR);
+          const b = randInt(1, a - 1);
+          answer = a - b;
+          text = `Այգում կար <b>${a}</b> ${animal.name}։ Մի քանիսը գնացին խաղալու, և մնաց <b>${b}</b> ${animal.name}։ Քանի՞ ${animal.name} գնաց խաղալու։`;
+          equationStr = `${a} − ? = ${b}  →  ${a} − ${b} = ${answer}`;
+          meta = { type: 'missing_sub', start: a, remain: b, answer, equationStr, itemEmoji: animal.emoji };
+        } else {
+          // Type 5: Comparison (more / fewer)
+          const isMore = Math.random() < 0.5;
+          if (isMore) {
+            const total = randInt(Math.min(5, maxR), maxR);
+            const a = randInt(1, total - 1);
+            const b = total - a;
+            answer = total;
+            text = `${char1.nom} ունի <b>${a}</b> ${item.name}, իսկ ${char2.nom}՝ <b>${b}</b> հատով <u>ավելի</u>։ Քանի՞ ${item.name} ունի ${char2.nom}։`;
+            equationStr = `${a} + ${b} = ${answer}`;
+            meta = { type: 'add', a, b, answer, equationStr, itemEmoji: item.emoji };
+          } else {
+            const a = randInt(Math.min(5, maxR), maxR);
+            const b = randInt(1, a - 1);
+            answer = a - b;
+            text = `${char1.nom} ունի <b>${a}</b> ${item.name}, իսկ ${char2.nom}՝ <b>${b}</b> հատով <u>պակաս</u>։ Քանի՞ ${item.name} ունի ${char2.nom}։`;
+            equationStr = `${a} − ${b} = ${answer}`;
+            meta = { type: 'sub', a, b, answer, equationStr, itemEmoji: item.emoji };
+          }
+        }
+
+        return {
+          category: 'word',
+          tag: '📖 Տեքստային խնդիր',
+          emoji,
+          displayHtml: `
+            <p class="text-lg sm:text-xl font-bold text-purple-950 leading-relaxed text-left bg-pink-50/70 border border-pink-100 rounded-2xl p-3.5 sm:p-4">
+              ${text}
+            </p>
+          `,
+          answer,
+          options: generateSmartOptions(answer, maxR),
+          meta
+        };
+      }
+
+      function generateQuestion() {
+        let chosenMode = state.mode;
+        if (chosenMode === 'mixed') {
+          const r = Math.random();
+          if (r < 0.40) chosenMode = 'arithmetic';
+          else if (r < 0.65) chosenMode = 'missing';
+          else chosenMode = 'word';
+        }
+
+        if (chosenMode === 'arithmetic') return generateArithmeticQuestion(state.maxRange);
+        if (chosenMode === 'missing') return generateMissingNumberQuestion(state.maxRange);
+        return generateWordProblem(state.maxRange);
+      }
+
+      /* ----------------------------------------------------------
+         9. VISUAL EDUCATIONAL EXPLANATION & HINT BUILDER
+         ---------------------------------------------------------- */
+      function renderTensAndOnesVisual(num, emoji = '🌸') {
+        const tens = Math.floor(num / 10);
+        const ones = num % 10;
+        let html = '<div class="flex flex-wrap items-center gap-1.5 my-1">';
+
+        for (let t = 0; t < tens; t++) {
+          html += `
+            <span class="ten-bar" title="1 տասնյակ (10)">
+              <span>10</span>
+              <span class="ten-dot"></span>
+              <span class="ten-dot"></span>
+            </span>
+          `;
+        }
+        for (let o = 0; o < ones; o++) {
+          html += `<span class="text-base leading-none">${emoji}</span>`;
+        }
+        if (num === 0) {
+          html += `<span class="text-xs font-bold text-purple-400">(0)</span>`;
+        }
+        html += '</div>';
+        return html;
+      }
+
+      function buildExplanationHtml(q, isHintOnly) {
+        const m = q.meta;
+        const emoji = m.itemEmoji || '🌸';
+        const lines = [];
+
+        if (isHintOnly) {
+          // Hint mode: guide the child without giving away the final answer directly
+          if (m.type === 'add') {
+            lines.push(`<div>👉 Պետք է <b>գումարենք</b>՝ <span class="font-extrabold text-pink-600">${m.a} + ${m.b}</span></div>`);
+            if (m.a >= 10 || m.b >= 10) {
+              const aT = Math.floor(m.a / 10), aO = m.a % 10;
+              const bT = Math.floor(m.b / 10), bO = m.b % 10;
+              lines.push(`<div>🧩 Տասնյակները գումարիր տասնյակներին, միավորները՝ միավորներին․</div>`);
+              lines.push(`<div class="bg-white rounded-xl p-2 border border-purple-100 text-xs sm:text-sm"><b>${m.a}</b> = ${aT} տասնյակ + ${aO} միավոր ${renderTensAndOnesVisual(m.a, emoji)}</div>`);
+              lines.push(`<div class="bg-white rounded-xl p-2 border border-purple-100 text-xs sm:text-sm"><b>${m.b}</b> = ${bT} տասնյակ + ${bO} միավոր ${renderTensAndOnesVisual(m.b, emoji)}</div>`);
+            } else {
+              lines.push(`<div>🌸 Հաշվիր միասին՝ ${renderTensAndOnesVisual(m.a, emoji)} և ${renderTensAndOnesVisual(m.b, emoji)}</div>`);
+            }
+          } else if (m.type === 'sub') {
+            lines.push(`<div>👉 Պետք է <b>հանենք</b>՝ <span class="font-extrabold text-pink-600">${m.a} − ${m.b}</span></div>`);
+            lines.push(`<div class="bg-white rounded-xl p-2 border border-purple-100 text-xs sm:text-sm">Սկզբում ունենք <b>${m.a}</b> ${renderTensAndOnesVisual(m.a, emoji)} Փորձիր պակասեցնել <b>${m.b}</b>-ով։</div>`);
+          } else if (m.type === 'missing_add') {
+            lines.push(`<div>👉 Անհայտ գումարելին գտնելու համար <b>գումարից հանում ենք հայտնի թիվը</b>․</div>`);
+            lines.push(`<div class="font-extrabold text-pink-600 text-base">${m.total} − ${m.known} = ?</div>`);
+          } else if (m.type === 'missing_sub') {
+            lines.push(`<div>👉 Քանի հատ է պակասել գտնելու համար <b>սկզբնական թվից հանում ենք մնացորդը</b>․</div>`);
+            lines.push(`<div class="font-extrabold text-pink-600 text-base">${m.start} − ${m.remain} = ?</div>`);
+          }
+          return lines.join('');
+        }
+
+        // Full Step-by-Step Educational Explanation
+        if (m.equationStr) {
+          lines.push(`<div class="bg-pink-50 border border-pink-200 rounded-xl px-3 py-2 font-extrabold text-pink-700 text-center text-base">Գործողությունը՝ ${m.equationStr}</div>`);
+        }
+
+        // Determine effective a and b for decomposition
+        let opType = m.type;
+        let x = m.a, y = m.b, res = m.answer;
+        if (m.type === 'missing_add') {
+          opType = 'sub';
+          x = m.total;
+          y = m.known;
+          lines.push(`<div>🔍 Որպեսզի գտնենք <b>${m.known}</b>-ին քանիսն ավելացնենք, որ ստանանք <b>${m.total}</b>, հաշվում ենք՝ <b>${m.total} − ${m.known} = ${res}</b>։</div>`);
+        } else if (m.type === 'missing_sub') {
+          opType = 'sub';
+          x = m.start;
+          y = m.remain;
+          lines.push(`<div>🔍 Որպեսզի գտնենք <b>${m.start}</b>-ից քանիսն է պակասել, որ մնա <b>${m.remain}</b>, հաշվում ենք՝ <b>${m.start} − ${m.remain} = ${res}</b>։</div>`);
+        }
+
+        if (opType === 'add') {
+          const xO = x % 10;
+          const yO = y % 10;
+          if (x >= 10 || y >= 10) {
+            if (xO > 0 && xO + yO >= 10 && y < 10) {
+              // Bridging 10 strategy
+              const toTen = 10 - xO;
+              const rem = y - toTen;
+              const roundTen = x + toTen;
+              lines.push(`<div>✨ <b>Հեշտ ձև (լրացնենք մինչև կլոր տասնյակ)․</b></div>`);
+              lines.push(`<div class="bg-white rounded-xl p-2.5 border border-purple-100">1) ${x} + ${toTen} = <b>${roundTen}</b><br/>2) ${roundTen} + ${rem} = <b class="text-green-600">${res}</b></div>`);
+            } else {
+              // Tens and ones decomposition
+              const xT = Math.floor(x / 10), yT = Math.floor(y / 10);
+              lines.push(`<div>🧩 <b>Բաժանենք տասնյակների և միավորների․</b></div>`);
+              lines.push(`
+                <div class="bg-white rounded-xl p-2.5 border border-purple-100 text-xs sm:text-sm space-y-1">
+                  <div><b>${x}</b> = ${xT} տասնյակ + ${xO} միավոր ${renderTensAndOnesVisual(x, emoji)}</div>
+                  <div><b>${y}</b> = ${yT} տասնյակ + ${yO} միավոր ${renderTensAndOnesVisual(y, emoji)}</div>
+                  <div class="pt-1 border-t border-purple-100 font-bold text-purple-900">
+                    Տասնյակներ՝ ${xT * 10} + ${yT * 10} = ${(xT + yT) * 10} <br/>
+                    Միավորներ՝ ${xO} + ${yO} = ${xO + yO} <br/>
+                    Միասին՝ <span class="text-green-600 text-base">${res}</span> 🎉
+                  </div>
+                </div>
+              `);
+            }
+          } else {
+            lines.push(`<div class="bg-white rounded-xl p-2.5 border border-purple-100">${renderTensAndOnesVisual(x, emoji)} <span class="font-bold text-pink-500">+</span> ${renderTensAndOnesVisual(y, emoji)} = <b class="text-green-600 text-base">${res}</b></div>`);
+          }
+        } else {
+          // Subtraction visual
+          const xT = Math.floor(x / 10), xO = x % 10;
+          const yT = Math.floor(y / 10), yO = y % 10;
+          if (x >= 10 && xO >= yO) {
+            lines.push(`<div>🧩 <b>Հանենք տասնյակներն ու միավորները․</b></div>`);
+            lines.push(`
+              <div class="bg-white rounded-xl p-2.5 border border-purple-100 text-xs sm:text-sm space-y-1">
+                <div>Տասնյակներ՝ ${xT * 10} − ${yT * 10} = ${(xT - yT) * 10}</div>
+                <div>Միավորներ՝ ${xO} − ${yO} = ${xO - yO}</div>
+                <div class="font-bold text-green-600 text-base">Պատասխան՝ ${res} 🌟</div>
+              </div>
+            `);
+          } else {
+            lines.push(`
+              <div class="bg-white rounded-xl p-2.5 border border-purple-100 text-xs sm:text-sm">
+                <div><b>${x}</b>-ից հանում ենք <b>${y}</b> և մնում է <b class="text-green-600 text-base">${res}</b>։</div>
+                ${renderTensAndOnesVisual(res, emoji)}
+              </div>
+            `);
+          }
+        }
+
+        return lines.join('');
+      }
+
+      /* ----------------------------------------------------------
+         10. RENDERING & INTERACTION FLOW
+         ---------------------------------------------------------- */
+      const OPTION_STYLES = ['btn-pink', 'btn-lavender', 'btn-sky', 'btn-mint'];
+
+      function renderQuestion() {
+        state.currentQuestion = generateQuestion();
+        state.answered = false;
+        state.hintShown = false;
+
+        const q = state.currentQuestion;
+        el.questionTag.textContent = q.tag;
+        el.questionDisplay.innerHTML = q.displayHtml;
+
+        if (q.category === 'word') {
+          el.questionEmojiBanner.textContent = `${q.emoji} ${q.emoji} ${q.emoji}`;
+          el.questionEmojiBanner.classList.remove('hidden');
+        } else {
+          el.questionEmojiBanner.classList.add('hidden');
+        }
+
+        // Hide post-answer actions & explanation
+        el.postAnswerActions.classList.add('hidden');
+        el.postAnswerActions.classList.remove('flex');
+        el.explanationBox.classList.add('hidden');
+        el.hintBtn.classList.remove('hidden');
+
+        // Render 4 option buttons
+        el.optionsGrid.innerHTML = '';
+        q.options.forEach((optVal, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.val = optVal;
+          btn.className = `option-btn btn-3d ${OPTION_STYLES[idx % OPTION_STYLES.length]} min-h-[64px] sm:min-h-[72px] rounded-2xl text-2xl sm:text-3xl font-extrabold flex items-center justify-center`;
+          btn.textContent = optVal;
+          btn.addEventListener('click', () => handleOptionClick(btn, optVal));
+          el.optionsGrid.appendChild(btn);
+        });
+      }
+
+      function handleOptionClick(clickedBtn, chosenVal) {
+        if (state.answered) return;
+        state.answered = true;
+
+        const q = state.currentQuestion;
+        const isCorrect = chosenVal === q.answer;
+        const allBtns = el.optionsGrid.querySelectorAll('.option-btn');
+
+        allBtns.forEach(b => {
+          b.disabled = true;
+          const v = Number(b.dataset.val);
+          if (v === q.answer) {
+            b.classList.add('btn-option-correct');
+          } else if (b === clickedBtn && !isCorrect) {
+            b.classList.add('btn-option-wrong');
+          } else {
+            b.classList.add('opacity-55');
+          }
+        });
+
+        el.hintBtn.classList.add('hidden');
+        el.postAnswerActions.classList.remove('hidden');
+        el.postAnswerActions.classList.add('flex');
+
+        if (isCorrect) {
+          state.stars += 1;
+          state.streak += 1;
+          if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+          saveState();
+          updateHeaderUI();
+
+          setSonaMessage(pickRandom(CORRECT_MESSAGES));
+
+          // Check 5-in-a-row royal milestone!
+          if (state.streak > 0 && state.streak % 5 === 0) {
+            sounds.fanfare();
+            launchConfetti();
+            el.milestoneText.textContent = `Դու անընդմեջ ${state.streak} ճիշտ պատասխան տվեցիր։ Քո աստղիկները դարձան ${state.stars} ⭐`;
+            el.milestoneModal.classList.remove('hidden');
+          } else {
+            sounds.correct();
+          }
+        } else {
+          state.streak = 0;
+          saveState();
+          updateHeaderUI();
+          sounds.wrong();
+          setSonaMessage(pickRandom(WRONG_MESSAGES));
+
+          // Automatically show gentle explanation on wrong answer
+          showExplanation(false);
+        }
+      }
+
+      function showExplanation(isHintOnly) {
+        const q = state.currentQuestion;
+        el.explanationIcon.textContent = isHintOnly ? '💡' : '📖';
+        el.explanationTitle.textContent = isHintOnly ? 'Հուշում Սոնայի համար' : 'Բացատրություն';
+        el.explanationContent.innerHTML = buildExplanationHtml(q, isHintOnly);
+        el.explanationBox.classList.remove('hidden');
+      }
+
+      /* ----------------------------------------------------------
+         11. EVENT LISTENERS
+         ---------------------------------------------------------- */
+      // Range selector pills
+      document.querySelectorAll('.range-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sounds.click();
+          state.maxRange = Number(btn.dataset.range);
+          document.querySelectorAll('.range-pill').forEach(b => b.classList.remove('pill-active'));
+          btn.classList.add('pill-active');
+          renderQuestion();
+        });
+      });
+
+      // Mode selector pills
+      document.querySelectorAll('.mode-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sounds.click();
+          state.mode = btn.dataset.mode;
+          document.querySelectorAll('.mode-pill').forEach(b => b.classList.remove('pill-active'));
+          btn.classList.add('pill-active');
+          renderQuestion();
+        });
+      });
+
+      // Hint button
+      el.hintBtn.addEventListener('click', () => {
+        sounds.click();
+        state.hintShown = true;
+        setSonaMessage(pickRandom(HINT_MESSAGES));
+        showExplanation(true);
+      });
+
+      // Explain button (after answering)
+      el.explainBtn.addEventListener('click', () => {
+        sounds.click();
+        showExplanation(false);
+      });
+
+      // Next question button
+      el.nextQuestionBtn.addEventListener('click', () => {
+        sounds.click();
+        renderQuestion();
+      });
+
+      // Sound toggle
+      el.soundToggleBtn.addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        saveState();
+        updateHeaderUI();
+        if (state.soundOn) sounds.click();
+      });
+
+      // Close milestone modal
+      el.closeMilestoneBtn.addEventListener('click', () => {
+        sounds.click();
+        el.milestoneModal.classList.add('hidden');
+        renderQuestion();
+      });
+
+      /* ----------------------------------------------------------
+         12. INITIALIZE APP
+         ---------------------------------------------------------- */
+      loadState();
+      updateHeaderUI();
+      initSonaAvatar();
+      setSonaMessage(pickRandom(WELCOME_MESSAGES));
+      renderQuestion();
+    })();
+  </script>
+</body>
+</html>
