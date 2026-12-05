@@ -3,2463 +3,994 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Թագուհի Սոնայի Մաթեմատիկական Թագավորություն 👑</title>
+  <title>Թագուհի Սոնայի Մաթեմատիկական Թագավորություն</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
   <style>
-    /* ============================================================
-       1. DESIGN TOKENS & OFFLINE-FIRST BASE STYLES
-       ============================================================ */
-    :root {
-      --bg-1: #fff8fc;
-      --bg-2: #fceef8;
-      --bg-3: #f2ebff;
-      --card-bg: rgba(255, 255, 255, 0.96);
-      --text-main: #351845;
-      --text-muted: #725086;
-      --pink-1: #f43f8e;
-      --pink-2: #be185d;
-      --violet-1: #8b5cf6;
-      --violet-2: #5b21b6;
-      --teal-1: #0d9488;
-      --teal-2: #115e59;
-      --blue-1: #2563eb;
-      --blue-2: #1e40af;
-      --gold-1: #fde047;
-      --gold-2: #f59e0b;
-      --gold-3: #b45309;
-      --green-1: #22c55e;
-      --green-2: #15803d;
-      --red-1: #f43f5e;
-      --red-2: #be123c;
-      --border-soft: #f5d0eb;
-      --shadow-card: 0 8px 24px rgba(139, 92, 246, 0.12);
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --radius-sm: 12px;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      margin: 0;
-      padding: 0;
-    }
-
+    /* VOICE: tender fairytale for a 6–8 year old; IDEA: a royal math playbook;
+       PICTURE: Queen Sona's portrait + big tactile answer buttons;
+       COLOUR: pink / lavender / gold on soft blush; TYPE: Noto Sans Armenian;
+       LAYOUT: one narrow column, phone/tablet first. */
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .hidden { display: none !important; }
     html, body {
-      width: 100%;
-      min-height: 100vh;
-      overflow-x: hidden;
-      font-family: 'Segoe UI', 'Roboto', 'Noto Sans Armenian', 'DejaVu Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
-      color: var(--text-main);
-      line-height: 1.4;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    button {
-      font-family: inherit;
-      border: none;
-      cursor: pointer;
-      touch-action: manipulation;
-      user-select: none;
-    }
-
-    button:disabled {
-      cursor: default;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* ============================================================
-       2. LAYOUT CONTAINER (MOBILE-FIRST ANDROID OPTIMIZED)
-       ============================================================ */
-    .app-shell {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 8px 10px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    @media (min-width: 480px) {
-      .app-shell {
-        padding: 14px 16px 32px;
-        gap: 11px;
-      }
-    }
-
-    /* Confetti canvas & flying star layer */
-    #confettiCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 200;
-    }
-
-    .flying-star {
-      position: fixed;
-      z-index: 300;
-      pointer-events: none;
-      font-size: 28px;
-      line-height: 1;
-      filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.95));
-      will-change: transform, opacity;
-    }
-
-    /* ============================================================
-       3. COMPACT HEADER & 10-SLOT SESSION PROGRESS BAR
-       ============================================================ */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 2px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 6px 10px;
-      box-shadow: 0 3px 10px rgba(236, 72, 153, 0.08);
-    }
-
-    .stats-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .stat-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 9px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 14px;
-    }
-
-    .chip-stars {
-      background: #fffbeb;
-      border: 1.5px solid #fcd34d;
-      color: #b45309;
-    }
-
-    .chip-streak {
-      background: #fff1f2;
-      border: 1.5px solid #fda4af;
-      color: #be123c;
-    }
-
-    .chip-rank {
-      background: #f5f3ff;
-      border: 1.5px solid #ddd6fe;
-      color: #6d28d9;
-      font-size: 12px;
-      padding: 4px 8px;
-    }
-
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: #fdf2f8;
-      border: 1.5px solid #fbcfe8;
-      font-size: 18px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.12s ease;
-    }
-
-    .icon-btn:active {
-      transform: scale(0.92);
-    }
-
-    /* 10-slot round progress bar */
-    .round-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.82);
-      border: 1.5px solid #ede9fe;
-      border-radius: 14px;
-      padding: 5px 8px;
-    }
-
-    .round-label {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--text-muted);
-      white-space: nowrap;
-      margin-right: 4px;
-    }
-
-    .round-slots {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex: 1;
-      gap: 3px;
-    }
-
-    .round-slot {
-      flex: 1;
-      height: 18px;
-      border-radius: 8px;
-      background: #f3e8ff;
-      border: 1.5px solid #e9d5ff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      transition: all 0.25s ease;
-    }
-
-    .round-slot.done-ok {
-      background: linear-gradient(135deg, #fde047, #f59e0b);
-      border-color: #d97706;
-    }
-
-    .round-slot.done-miss {
-      background: #ffe4e6;
-      border-color: #fda4af;
-    }
-
-    .round-slot.current {
-      border-color: var(--pink-1);
-      background: #fdf2f8;
-      box-shadow: 0 0 0 2px rgba(244, 63, 142, 0.2);
-    }
-
-    /* ============================================================
-       4. QUEEN SONA PORTRAIT & SPEECH BUBBLE
-       ============================================================ */
-    .hero-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--card-bg);
-      border: 2px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 10px 12px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .portrait-wrap {
-      position: relative;
-      flex-shrink: 0;
-      padding-top: 10px;
-      cursor: pointer;
-    }
-
-    .royal-crown {
-      position: absolute;
-      top: -6px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 26px;
-      line-height: 1;
-      z-index: 5;
-      filter: drop-shadow(0 2px 4px rgba(180, 83, 9, 0.35));
-      transition: transform 0.25s ease, filter 0.25s ease;
-    }
-
-    .royal-crown.crown-glow {
-      animation: crownPulse 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes crownPulse {
-      0% { transform: translateX(-50%) scale(1); filter: drop-shadow(0 0 4px #f59e0b); }
-      40% { transform: translateX(-50%) scale(1.42) rotate(-6deg); filter: drop-shadow(0 0 18px #fde047); }
-      70% { transform: translateX(-50%) scale(1.18) rotate(5deg); filter: drop-shadow(0 0 12px #f59e0b); }
-      100% { transform: translateX(-50%) scale(1) rotate(0deg); filter: drop-shadow(0 2px 4px rgba(180, 83, 9, 0.35)); }
-    }
-
-    .golden-ring {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      padding: 3.5px;
-      background: conic-gradient(from 0deg, #fde047, #f59e0b, #fef08a, #d97706, #fde047);
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.38);
-    }
-
-    @media (min-width: 480px) {
-      .golden-ring {
-        width: 78px;
-        height: 78px;
-      }
-    }
-
-    .portrait-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      overflow: hidden;
-      background: linear-gradient(180deg, #fff5fa, #ede9fe);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .portrait-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-    }
-
-    .speech-box {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .royal-title-line {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--pink-1);
-      letter-spacing: 0.2px;
-      margin-bottom: 2px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .sona-speech {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.35;
-    }
-
-    @media (min-width: 480px) {
-      .sona-speech {
-        font-size: 15px;
-      }
-    }
-
-    /* ============================================================
-       5. RANGE & MODE SELECTORS
-       ============================================================ */
-    .controls-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .pill-row {
-      display: flex;
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.84);
-      border: 1.5px solid #f3d6ee;
-      border-radius: 15px;
-      padding: 4px;
-    }
-
-    .mode-scroll {
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      background: rgba(255, 255, 255, 0.84);
-      border: 1.5px solid #e9d5ff;
-      border-radius: 15px;
-      padding: 4px;
-    }
-
-    .mode-scroll::-webkit-scrollbar {
-      display: none;
-    }
-
-    .pill-btn {
-      flex: 1;
-      white-space: nowrap;
-      padding: 7px 10px;
-      border-radius: 11px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--text-muted);
-      background: transparent;
-      transition: all 0.16s ease;
-    }
-
-    .pill-btn.active {
-      background: linear-gradient(135deg, var(--pink-1) 0%, var(--violet-1) 100%);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(236, 72, 153, 0.28);
-    }
-
-    /* ============================================================
-       6. MAIN QUESTION CARD & HIGH-CONTRAST ANSWER BUTTONS
-       ============================================================ */
-    .question-card {
-      background: var(--card-bg);
-      border: 2px solid #e9d5ff;
-      border-radius: var(--radius-lg);
-      padding: 14px 14px 16px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .q-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .q-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #f5f3ff;
-      color: #6d28d9;
-      border: 1px solid #ddd6fe;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
-    }
-
-    .q-tools {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .tool-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      transition: transform 0.12s ease;
-    }
-
-    .tool-pill:active {
-      transform: scale(0.94);
-    }
-
-    .tool-hint {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1.5px solid #fcd34d;
-    }
-
-    .tool-read {
-      background: #e0f2fe;
-      color: #075985;
-      border: 1.5px solid #7dd3fc;
-    }
-
-    .q-stage {
-      text-align: center;
-      padding: 4px 2px;
-    }
-
-    .equation-text {
-      font-size: 36px;
-      font-weight: 900;
-      color: var(--text-main);
-      letter-spacing: 1px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    @media (min-width: 480px) {
-      .equation-text {
-        font-size: 42px;
-      }
-    }
-
-    .op-symbol {
-      color: var(--pink-1);
-    }
-
-    .unknown-box {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 46px;
-      padding: 0 10px;
-      background: #fffbeb;
-      border: 2.5px dashed #f59e0b;
-      border-radius: 14px;
-      color: #d97706;
-    }
-
-    .compare-circle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: #fdf2f8;
-      border: 2.5px dashed var(--pink-1);
-      color: var(--pink-1);
-      font-size: 26px;
-    }
-
-    .word-problem-box {
-      text-align: left;
-      font-size: 16.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      background: #fff5fa;
-      border: 1.5px solid #fbcfe8;
-      border-radius: 16px;
-      padding: 12px 14px;
-      line-height: 1.5;
-    }
-
-    .word-problem-box b {
-      color: var(--pink-2);
-      font-weight: 900;
-    }
-
-    /* Answer Options Grid */
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .options-grid.compare-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .ans-btn {
-      min-height: 62px;
-      border-radius: 18px;
-      font-size: 28px;
-      font-weight: 900;
-      color: #ffffff;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.2s ease, filter 0.2s ease;
-    }
-
-    .ans-btn:active:not(:disabled) {
-      transform: translateY(4px);
-    }
-
-    .ans-rose {
-      background: linear-gradient(180deg, #f43f8e 0%, #db2777 100%);
-      box-shadow: 0 5px 0 #9d174d, 0 6px 14px rgba(219, 39, 119, 0.28);
-    }
-    .ans-rose:active:not(:disabled) { box-shadow: 0 1px 0 #9d174d; }
-
-    .ans-violet {
-      background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
-      box-shadow: 0 5px 0 #4c1d95, 0 6px 14px rgba(109, 40, 217, 0.28);
-    }
-    .ans-violet:active:not(:disabled) { box-shadow: 0 1px 0 #4c1d95; }
-
-    .ans-teal {
-      background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
-      box-shadow: 0 5px 0 #115e59, 0 6px 14px rgba(15, 118, 110, 0.28);
-    }
-    .ans-teal:active:not(:disabled) { box-shadow: 0 1px 0 #115e59; }
-
-    .ans-blue {
-      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
-      box-shadow: 0 5px 0 #1e3a8a, 0 6px 14px rgba(29, 78, 216, 0.28);
-    }
-    .ans-blue:active:not(:disabled) { box-shadow: 0 1px 0 #1e3a8a; }
-
-    .ans-btn.state-correct {
-      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%) !important;
-      box-shadow: 0 5px 0 #14532d, 0 0 18px rgba(34, 197, 94, 0.5) !important;
-      animation: popOk 0.38s ease;
-    }
-
-    .ans-btn.state-wrong-disabled {
-      background: linear-gradient(180deg, #cbd5e1 0%, #94a3b8 100%) !important;
-      box-shadow: 0 3px 0 #64748b !important;
-      color: #f8fafc !important;
-      text-shadow: none !important;
-      opacity: 0.72;
-      animation: shakeSoft 0.35s ease;
-    }
-
-    .ans-btn.state-faded {
-      opacity: 0.45;
-    }
-
-    @keyframes popOk {
-      0% { transform: scale(1); }
-      45% { transform: scale(1.07); }
-      100% { transform: scale(1); }
-    }
-
-    @keyframes shakeSoft {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      50% { transform: translateX(5px); }
-      75% { transform: translateX(-3px); }
-    }
-
-    /* Post-answer Action Row & Auto-advance bar */
-    .post-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1.5px solid #fce7f3;
-    }
-
-    .action-btn {
-      min-height: 48px;
-      border-radius: 15px;
-      font-size: 14.5px;
-      font-weight: 800;
-      padding: 8px 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.1s ease;
-    }
-
-    .action-btn:active {
-      transform: translateY(3px);
-    }
-
-    .btn-explain {
-      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
-      box-shadow: 0 4px 0 #b45309;
-      color: #451a03;
-    }
-
-    .btn-next {
-      flex: 1;
-      background: linear-gradient(180deg, #f43f8e 0%, #db2777 100%);
-      box-shadow: 0 4px 0 #9d174d;
-      color: #ffffff;
-    }
-
-    .auto-bar-wrap {
-      width: 100%;
-      height: 5px;
-      background: #fce7f3;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .auto-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--pink-1), var(--violet-1));
-      border-radius: 999px;
-    }
-
-    /* ============================================================
-       7. RICH VISUAL EXPLANATION & PEDAGOGICAL DIAGRAMS
-       ============================================================ */
-    .explain-box {
-      background: linear-gradient(160deg, #fffbeb 0%, #ffffff 55%, #f5f3ff 100%);
-      border: 2px solid #fcd34d;
-      border-radius: 18px;
-      padding: 12px 13px;
-      font-size: 14px;
-      color: var(--text-main);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .explain-head {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 900;
-      color: #b45309;
-      font-size: 14.5px;
-    }
-
-    .step-card {
-      background: #ffffff;
-      border: 1.5px solid #ede9fe;
-      border-radius: 14px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .eq-highlight {
-      background: #fdf2f8;
-      border: 1.5px solid #fbcfe8;
-      border-radius: 12px;
-      padding: 7px 10px;
-      text-align: center;
-      font-weight: 900;
-      color: #be185d;
-      font-size: 15.5px;
-    }
-
-    /* Ten-Frame (2 rows x 5 cells = 10 cells) */
-    .ten-frames-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      align-items: center;
-      margin: 4px 0;
-    }
-
-    .ten-frame {
-      display: grid;
-      grid-template-columns: repeat(5, 28px);
-      grid-template-rows: repeat(2, 28px);
-      gap: 3px;
-      padding: 5px;
-      background: #faf5ff;
-      border: 2px solid #a78bfa;
-      border-radius: 10px;
-    }
-
-    .tf-cell {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      background: #ffffff;
-      border: 1px solid #ddd6fe;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      transition: transform 0.45s ease, background 0.35s ease;
-    }
-
-    .tf-cell.moved-in {
-      background: #fef3c7;
-      border-color: #f59e0b;
-      animation: tfPop 0.6s ease;
-    }
-
-    @keyframes tfPop {
-      0% { transform: scale(0.3) translateX(24px); opacity: 0.2; }
-      70% { transform: scale(1.2); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    /* Grouped 5s Icons & Crossed-out Subtraction */
-    .icon-groups {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .five-group {
-      display: inline-flex;
-      gap: 3px;
-      padding: 4px 6px;
-      background: #fdf4ff;
-      border: 1px solid #f0abfc;
-      border-radius: 10px;
-    }
-
-    .sub-icon {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      width: 24px;
-      height: 24px;
-    }
-
-    .sub-icon.crossed {
-      opacity: 0.45;
-    }
-
-    .sub-icon.crossed::after {
-      content: '✖';
-      position: absolute;
-      color: #e11d48;
-      font-size: 18px;
-      font-weight: 900;
-      line-height: 1;
-    }
-
-    /* Accurate Base-10 Blocks: 10 distinct cells per ten-rod */
-    .base10-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-top: 3px;
-    }
-
-    .ten-rod {
-      display: inline-grid;
-      grid-template-columns: repeat(10, 7px);
-      gap: 1px;
-      padding: 2px;
-      background: #ede9fe;
-      border: 1.5px solid #7c3aed;
-      border-radius: 5px;
-    }
-
-    .ten-rod-cell {
-      width: 7px;
-      height: 12px;
-      background: #8b5cf6;
-      border-radius: 1.5px;
-    }
-
-    .unit-group {
-      display: inline-flex;
-      gap: 2px;
-      padding: 2px 4px;
-      background: #fdf2f8;
-      border: 1px solid #f9a8d4;
-      border-radius: 6px;
-    }
-
-    .unit-cube {
-      width: 10px;
-      height: 10px;
-      background: #ec4899;
-      border-radius: 2.5px;
-    }
-
-    /* Column Method (Սյունակով գրառում) */
-    .column-math {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: flex-end;
-      font-family: 'Courier New', monospace;
-      font-size: 20px;
-      font-weight: 900;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 8px 16px;
-      margin: 0 auto;
-      line-height: 1.3;
-    }
-
-    .col-carry {
-      font-size: 12px;
-      color: #e11d48;
-      letter-spacing: 6px;
-      padding-right: 12px;
-    }
-
-    .col-line {
-      width: 100%;
-      border-top: 2.5px solid var(--text-main);
-      margin: 2px 0;
-    }
-
-    /* SVG Number Line */
-    .numline-svg {
-      width: 100%;
-      max-width: 360px;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-    }
-
-    /* ============================================================
-       8. MODALS (CELEBRATION & HIDDEN PARENT CORNER)
-       ============================================================ */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 150;
-      background: rgba(53, 24, 69, 0.5);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-card {
-      background: #ffffff;
-      border: 3px solid #fcd34d;
-      border-radius: 26px;
-      padding: 22px 18px;
-      width: 100%;
-      max-width: 400px;
-      max-height: 88vh;
-      overflow-y: auto;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      animation: modalPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    @keyframes modalPop {
-      0% { transform: scale(0.84) translateY(16px); opacity: 0; }
-      100% { transform: scale(1) translateY(0); opacity: 1; }
-    }
-
-    .parent-stat-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: #faf5ff;
-      border: 1px solid #e9d5ff;
-      font-size: 13.5px;
-      font-weight: 700;
-    }
-
-    .parent-stat-row.weak {
-      background: #fff1f2;
-      border-color: #fda4af;
-      color: #9f1239;
-    }
-
-    .footer-note {
-      text-align: center;
-      font-size: 11px;
-      color: var(--text-muted);
-      opacity: 0.78;
-      margin-top: 2px;
-    }
+      margin: 0; padding: 0; width: 100%; overflow-x: hidden;
+      font-family: 'Noto Sans Armenian', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(160deg, #fff9fc 0%, #fdf0f8 50%, #f3ecff 100%);
+      min-height: 100vh; color: #3b1d4a;
+    }
+    .bg-sparkle { position: fixed; pointer-events: none; z-index: 0; opacity: .35; animation: floatSparkle 6s ease-in-out infinite; }
+    @keyframes floatSparkle { 0%,100% { transform: translateY(0) scale(1) rotate(0); opacity: .25; } 50% { transform: translateY(-14px) scale(1.15) rotate(12deg); opacity: .55; } }
+
+    .btn-3d { transition: transform .1s ease, box-shadow .1s ease, filter .15s ease, opacity .2s; user-select: none; touch-action: manipulation; }
+    .btn-3d:active:not(:disabled) { transform: translateY(4px); }
+    .btn-pink { background: linear-gradient(180deg, #f472b6 0%, #db2777 100%); box-shadow: 0 5px 0 #9d174d, 0 8px 16px rgba(236,72,153,.28); color: #fff; }
+    .btn-lavender { background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%); box-shadow: 0 5px 0 #5b21b6, 0 8px 16px rgba(139,92,246,.28); color: #fff; }
+    .btn-gold { background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%); box-shadow: 0 5px 0 #b45309, 0 8px 16px rgba(245,158,11,.28); color: #451a03; }
+    /* Darker sky & mint than before: white digits stay readable */
+    .btn-mint { background: linear-gradient(180deg, #34d399 0%, #047857 100%); box-shadow: 0 5px 0 #065f46, 0 8px 16px rgba(16,185,129,.28); color: #fff; }
+    .btn-sky { background: linear-gradient(180deg, #38bdf8 0%, #1d4ed8 100%); box-shadow: 0 5px 0 #1e3a8a, 0 8px 16px rgba(59,130,246,.28); color: #fff; }
+    .btn-pink:active:not(:disabled), .btn-lavender:active:not(:disabled), .btn-gold:active:not(:disabled),
+    .btn-mint:active:not(:disabled), .btn-sky:active:not(:disabled) { box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+    .option-btn { text-shadow: 0 2px 0 rgba(0,0,0,.22); }
+    .btn-option-correct { background: linear-gradient(180deg, #4ade80 0%, #15803d 100%) !important; box-shadow: 0 5px 0 #14532d, 0 0 20px rgba(34,197,94,.45) !important; color: #fff !important; animation: popBounce .4s ease; opacity: 1 !important; }
+    .btn-option-wrong { background: #e9e3ef !important; box-shadow: 0 3px 0 #cfc5da !important; color: #a395b3 !important; text-shadow: none !important; animation: gentleShake .4s ease; }
+    .btn-option-dim { opacity: .45; }
+    @keyframes popBounce { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 70% { transform: scale(.97); } 100% { transform: scale(1); } }
+    @keyframes gentleShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
+
+    .royal-frame { background: conic-gradient(from 0deg, #fde047, #f59e0b, #fef08a, #d97706, #fde047); padding: 4px; border-radius: 9999px; box-shadow: 0 6px 18px rgba(245,158,11,.35); }
+    .speech-bubble { position: relative; background: #fff; border: 2px solid #fbcfe8; border-radius: 20px; box-shadow: 0 6px 16px rgba(236,72,153,.1); }
+    .speech-bubble::before { content: ''; position: absolute; left: -10px; top: 50%; transform: translateY(-50%); border-width: 8px 10px 8px 0; border-style: solid; border-color: transparent #fbcfe8 transparent transparent; }
+    .speech-bubble::after { content: ''; position: absolute; left: -7px; top: 50%; transform: translateY(-50%); border-width: 6px 8px 6px 0; border-style: solid; border-color: transparent #fff transparent transparent; }
+
+    .pill-btn { transition: all .18s ease; touch-action: manipulation; }
+    .pill-active { background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); color: #fff !important; box-shadow: 0 4px 12px rgba(236,72,153,.3); border-color: transparent; }
+
+    /* Base-ten blocks: a ten is a rod of 10 real cells, ones are grouped in fives */
+    .blocks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; }
+    .rod { display: inline-flex; gap: 1px; padding: 2px; background: #ede9fe; border: 1.5px solid #7c3aed; border-radius: 6px; }
+    .rod i { display: block; width: 7px; height: 13px; background: #8b5cf6; border-radius: 2px; }
+    .rod i:nth-child(5) { margin-right: 3px; }
+    .units { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 1px; }
+    .units .gap { width: 8px; }
+    .unit { font-size: 17px; line-height: 1; position: relative; display: inline-block; }
+    .gone { position: relative; display: inline-flex; }
+    .gone > .ghost { opacity: .28; display: inline-flex; }
+    .gone > b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #e11d48; font-size: 15px; font-weight: 900; }
+    .step { background: #fff; border: 1px solid #ede9fe; border-radius: 12px; padding: 8px 10px; }
+
+    #confettiCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
+    .milestone-pop { animation: slideDownPop .45s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes slideDownPop { 0% { transform: translateY(-30px) scale(.85); opacity: 0; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+
+    .dot { width: 12px; height: 12px; border-radius: 9999px; background: #f3e8ff; border: 1.5px solid #e9d5ff; }
+    .dot.first { background: #22c55e; border-color: #15803d; }
+    .dot.second { background: #f59e0b; border-color: #b45309; }
+    .dot.miss { background: #fda4af; border-color: #e11d48; }
+    .dot.now { border-color: #ec4899; box-shadow: 0 0 0 2px #fbcfe8; }
+
+    #nextFill { position: absolute; left: 0; bottom: 0; height: 5px; width: 0; background: rgba(255,255,255,.75); border-radius: 0 4px 4px 0; }
+    button:focus-visible, label:focus-visible { outline: 3px solid #8b5cf6; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
   </style>
 </head>
-<body>
+<body class="relative pb-10">
   <canvas id="confettiCanvas"></canvas>
 
-  <div class="app-shell">
-    <!-- 1. COMPACT STATS HEADER -->
-    <header class="top-bar">
-      <div class="stats-group">
-        <div class="stat-chip chip-stars" title="Վաստակած աստղիկներ">
-          <span>⭐</span>
-          <span id="starsCount">0</span>
+  <div class="bg-sparkle text-2xl top-12 left-4" style="animation-delay:0s">✨</div>
+  <div class="bg-sparkle text-xl top-36 right-5" style="animation-delay:1.5s">🌸</div>
+  <div class="bg-sparkle text-2xl bottom-28 left-6" style="animation-delay:2.5s">🦋</div>
+  <div class="bg-sparkle text-xl bottom-16 right-8" style="animation-delay:3.5s">⭐</div>
+
+  <div class="relative z-10 w-full max-w-xl mx-auto px-3 sm:px-5 pt-3 sm:pt-5 flex flex-col gap-3.5">
+
+    <!-- 1. HEADER -->
+    <header class="flex items-center justify-between gap-2 bg-white/85 backdrop-blur-md border-2 border-pink-100 rounded-2xl px-3 py-2 shadow-sm">
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1" title="Աստղիկներ">
+          <span class="text-lg leading-none">⭐</span>
+          <span id="starsCount" class="font-extrabold text-amber-700 text-sm sm:text-base">0</span>
         </div>
-        <div class="stat-chip chip-streak" title="Անընդմեջ ճիշտ պատասխաններ">
-          <span>🔥</span>
-          <span id="streakCount">0</span>
+        <div class="flex items-center gap-1 bg-rose-50 border border-rose-200 rounded-xl px-2.5 py-1" title="Անընդմեջ ճիշտ պատասխաններ">
+          <span class="text-lg leading-none">🔥</span>
+          <span id="streakCount" class="font-extrabold text-rose-600 text-sm sm:text-base">0</span>
         </div>
-        <div id="rankBadge" class="stat-chip chip-rank">👑 Թագուհի Սոնա</div>
+        <div id="rankBadge" class="flex items-center gap-1 bg-purple-50 border border-purple-200 rounded-xl px-2.5 py-1 text-xs sm:text-sm font-bold text-purple-700">🎀 Արքայադուստր</div>
       </div>
-      <button id="soundToggleBtn" class="icon-btn" type="button" aria-label="Ձայնի միացում կամ անջատում">🔊</button>
+      <button id="soundToggleBtn" type="button" aria-label="Ձայնի միացում կամ անջատում"
+        class="w-11 h-11 flex items-center justify-center rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-xl transition active:scale-95 shrink-0">🔊</button>
     </header>
 
-    <!-- 2. 10-QUESTION ROUND PROGRESS BAR -->
-    <div class="round-bar" aria-label="Փուլի առաջընթաց">
-      <span id="roundLabel" class="round-label">Փուլ 1/10</span>
-      <div id="roundSlots" class="round-slots"></div>
-    </div>
-
-    <!-- 3. QUEEN SONA PORTRAIT & SPEECH BUBBLE -->
-    <section class="hero-card">
-      <div id="parentLongPressArea" class="portrait-wrap" title="Թագուհի Սոնա">
-        <div id="royalCrown" class="royal-crown">👑</div>
-        <div class="golden-ring">
-          <div class="portrait-inner">
-            <img
-              id="sonaPhoto"
-              src="sona.png"
-              alt="Թագուհի Սոնա"
-              onerror="this.style.display='none'; document.getElementById('sonaFallbackSvg').classList.remove('hidden');"
-            />
-            <svg id="sonaFallbackSvg" class="hidden" viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-              <ellipse cx="60" cy="62" rx="35" ry="38" fill="#4a2c2a" />
-              <path d="M26 118 C28 92, 42 84, 60 84 C78 84, 92 92, 94 118 Z" fill="#ffffff" stroke="#fbcfe8" stroke-width="2" />
-              <circle cx="60" cy="58" r="26" fill="#ffe0cc" />
-              <circle cx="46" cy="63" r="4.5" fill="#fda4af" opacity="0.65" />
-              <circle cx="74" cy="63" r="4.5" fill="#fda4af" opacity="0.65" />
-              <circle cx="50" cy="55" r="3.4" fill="#2d1a16" />
-              <circle cx="70" cy="55" r="3.4" fill="#2d1a16" />
-              <circle cx="51" cy="54" r="1.2" fill="#ffffff" />
-              <circle cx="71" cy="54" r="1.2" fill="#ffffff" />
-              <path d="M52 66 Q60 74 68 66" fill="none" stroke="#c2415c" stroke-width="2.8" stroke-linecap="round" />
-              <path d="M35 50 Q48 34 60 40 Q72 34 85 50 Q78 30 60 28 Q42 30 35 50 Z" fill="#4a2c2a" />
+    <!-- 2. QUEEN SONA -->
+    <section class="flex items-center gap-3 sm:gap-4 bg-white/90 backdrop-blur-md border-2 border-pink-200/80 rounded-3xl p-3 sm:p-4 shadow-md">
+      <div class="relative shrink-0">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow-sm select-none pointer-events-none z-20">👑</div>
+        <div class="royal-frame w-20 h-20 sm:w-24 sm:h-24 relative">
+          <div class="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-pink-50 to-purple-100 flex items-center justify-center relative">
+            <img id="sonaPhotoImg" src="./sona.png" alt="Թագուհի Սոնա" class="w-full h-full object-cover hidden" />
+            <svg id="sonaFallbackSvg" viewBox="0 0 120 120" class="w-full h-full p-1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs><linearGradient id="dressGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#fce7f3"/></linearGradient></defs>
+              <ellipse cx="60" cy="60" rx="36" ry="38" fill="#4a2c2a"/>
+              <path d="M26 118 C28 92, 42 84, 60 84 C78 84, 92 92, 94 118 Z" fill="url(#dressGrad)" stroke="#fbcfe8" stroke-width="2"/>
+              <circle cx="60" cy="58" r="26" fill="#ffe0cc"/>
+              <circle cx="46" cy="63" r="4.5" fill="#fda4af" opacity=".65"/><circle cx="74" cy="63" r="4.5" fill="#fda4af" opacity=".65"/>
+              <circle cx="50" cy="55" r="3.5" fill="#2d1a16"/><circle cx="70" cy="55" r="3.5" fill="#2d1a16"/>
+              <circle cx="51.2" cy="53.8" r="1.2" fill="#fff"/><circle cx="71.2" cy="53.8" r="1.2" fill="#fff"/>
+              <path d="M52 66 Q60 74 68 66" fill="none" stroke="#c2415c" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M35 50 Q48 34 60 40 Q72 34 85 50 Q78 30 60 28 Q42 30 35 50 Z" fill="#4a2c2a"/>
+              <text x="86" y="42" font-size="14">✨</text>
             </svg>
           </div>
         </div>
       </div>
-
-      <div class="speech-box">
-        <div class="royal-title-line">👑 Թագուհի Սոնայի Թագավորություն</div>
-        <p id="sonaSpeech" class="sona-speech">Բարև, Թագուհի Սոնա՛։ Արի միասին հրաշալի խնդիրներ լուծենք։</p>
+      <div class="speech-bubble flex-1 px-3.5 py-2.5 sm:px-4 sm:py-3">
+        <div class="text-[11px] font-bold tracking-wide text-pink-500 mb-0.5">Թագուհի Սոնայի թագավորություն</div>
+        <p id="sonaMessage" aria-live="polite" class="text-sm sm:text-base font-bold text-purple-950 leading-snug">Բարև, թագուհի Սոնա՛ 👑</p>
       </div>
     </section>
 
-    <!-- 4. RANGE & MODE SELECTORS -->
-    <section class="controls-stack">
-      <div class="pill-row">
-        <button type="button" class="pill-btn range-pill" data-range="10">Մինչև 10</button>
-        <button type="button" class="pill-btn range-pill" data-range="20">Մինչև 20</button>
-        <button type="button" class="pill-btn range-pill active" data-range="50">Մինչև 50</button>
+    <!-- 3. RANGE / MODE / PROGRESS -->
+    <section class="flex flex-col gap-2">
+      <div class="flex items-center gap-1.5 bg-white/80 border border-pink-100 rounded-2xl p-1.5 shadow-sm">
+        <button data-range="10" class="range-pill pill-btn flex-1 min-h-[44px] px-2 rounded-xl text-xs sm:text-sm font-bold text-purple-800 border border-transparent hover:bg-pink-50">Մինչև 10</button>
+        <button data-range="20" class="range-pill pill-btn flex-1 min-h-[44px] px-2 rounded-xl text-xs sm:text-sm font-bold text-purple-800 border border-transparent hover:bg-pink-50">Մինչև 20</button>
+        <button data-range="50" class="range-pill pill-btn flex-1 min-h-[44px] px-2 rounded-xl text-xs sm:text-sm font-bold text-purple-800 border border-transparent hover:bg-pink-50">Մինչև 50</button>
       </div>
 
-      <div class="mode-scroll">
-        <button type="button" class="pill-btn mode-pill active" data-mode="mixed">🎲 Խառը</button>
-        <button type="button" class="pill-btn mode-pill" data-mode="arithmetic">➕➖ Գումարում և հանում</button>
-        <button type="button" class="pill-btn mode-pill" data-mode="missing">❓ Անհայտ թիվ</button>
-        <button type="button" class="pill-btn mode-pill" data-mode="compare">⚖️ Համեմատություն</button>
-        <button type="button" class="pill-btn mode-pill" data-mode="word">📖 Խնդիրներ</button>
+      <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 bg-white/80 border border-purple-100 rounded-2xl p-1.5 shadow-sm">
+        <button data-mode="mixed" class="mode-pill pill-btn min-h-[48px] px-1 rounded-xl text-xs sm:text-sm font-bold text-purple-800 border border-transparent hover:bg-purple-50 flex flex-col items-center justify-center leading-tight"><span class="text-lg">🎲</span>Խառը</button>
+        <button data-mode="arithmetic" class="mode-pill pill-btn min-h-[48px] px-1 rounded-xl text-xs sm:text-sm font-bold text-purple-800 border border-transparent hover:bg-purple-50 flex flex-col items-center justify-center leading-tight"><span class="text-lg">➕➖</span>Հաշվի՛ր</button>
+        <button data-mode="missing" class="mode-pill pill-btn min-h-[48px] px-1 rounded-xl text-xs sm:text-sm font-bold text-purple-800 border border-transparent hover:bg-purple-50 flex flex-col items-center justify-center leading-tight"><span class="text-lg">🔍</span>Գտի՛ր թիվը</button>
+        <button data-mode="word" class="mode-pill pill-btn min-h-[48px] px-1 rounded-xl text-xs sm:text-sm font-bold text-purple-800 border border-transparent hover:bg-purple-50 flex flex-col items-center justify-center leading-tight"><span class="text-lg">📖</span>Խնդիրներ</button>
+        <button data-mode="compare" class="mode-pill pill-btn min-h-[48px] px-1 rounded-xl text-xs sm:text-sm font-bold text-purple-800 border border-transparent hover:bg-purple-50 flex flex-col items-center justify-center leading-tight"><span class="text-lg">🐊</span>Համեմատի՛ր</button>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 bg-white/70 border border-pink-100 rounded-2xl px-3 py-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="progressLabel" class="text-xs sm:text-sm font-extrabold text-purple-800 whitespace-nowrap">Հարց 1 / 10</span>
+          <div id="progressDots" class="flex items-center gap-1 flex-wrap"></div>
+        </div>
+        <button id="levelChip" type="button" title="Դժվարության մակարդակ (սեղմեք՝ փոխելու համար)"
+          class="shrink-0 min-h-[36px] px-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-bold text-emerald-800 active:scale-95 transition">🌱 Հեշտ</button>
       </div>
     </section>
 
-    <!-- 5. MAIN QUESTION CARD -->
-    <main class="question-card">
-      <div class="q-header">
-        <span id="qBadge" class="q-badge">✨ Հաշվի՛ր</span>
-        <div class="q-tools">
-          <button id="readBtn" type="button" class="tool-pill tool-read hidden">🔈 Կարդա՛</button>
-          <button id="hintBtn" type="button" class="tool-pill tool-hint">💡 Հուշում</button>
+    <!-- 4. QUESTION CARD -->
+    <main class="bg-white/95 backdrop-blur-md border-2 border-purple-200/80 rounded-3xl p-4 sm:p-6 shadow-lg flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <span id="questionTag" class="inline-flex items-center gap-1.5 bg-purple-100 text-purple-800 text-xs sm:text-sm font-bold px-3 py-1 rounded-full">✨ Հաշվի՛ր</span>
+        <div class="flex items-center gap-2">
+          <button id="speakBtn" type="button" class="hidden inline-flex items-center gap-1 bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 text-xs sm:text-sm font-bold px-3 min-h-[36px] rounded-full transition active:scale-95">🔈 Կարդա՛</button>
+          <button id="hintBtn" type="button" class="inline-flex items-center gap-1 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs sm:text-sm font-bold px-3 min-h-[36px] rounded-full transition active:scale-95">💡 Հուշում</button>
         </div>
       </div>
 
-      <div id="qStage" class="q-stage"></div>
+      <div id="questionEmojiBanner" class="text-center text-4xl select-none hidden" aria-hidden="true"></div>
+      <div id="questionDisplay" class="text-center py-2 sm:py-3"></div>
+      <div id="optionsGrid" class="grid grid-cols-2 gap-3 sm:gap-4 mt-1"></div>
 
-      <div id="optionsGrid" class="options-grid"></div>
-
-      <div id="autoBarWrap" class="auto-bar-wrap hidden">
-        <div id="autoBarFill" class="auto-bar-fill"></div>
+      <div id="postAnswerActions" class="hidden flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-2 border-t border-pink-100">
+        <button id="explainBtn" type="button" class="btn-3d btn-gold min-h-[52px] px-4 py-2.5 rounded-2xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2">📖 Բացատրություն</button>
+        <button id="nextQuestionBtn" type="button" class="btn-3d btn-pink relative overflow-hidden min-h-[54px] flex-1 px-5 py-3 rounded-2xl font-extrabold text-base sm:text-lg flex items-center justify-center gap-2">
+          Հաջորդը ➡️<span id="nextFill"></span>
+        </button>
       </div>
 
-      <div id="postActions" class="post-actions hidden">
-        <button id="explainBtn" type="button" class="action-btn btn-explain">📖 Բացատրություն</button>
-        <button id="nextBtn" type="button" class="action-btn btn-next">Հաջորդ վարժությունը ➔</button>
-      </div>
-
-      <div id="explainBox" class="explain-box hidden">
-        <div class="explain-head">
-          <span id="explainIcon">💡</span>
-          <span id="explainTitle">Հուշում</span>
+      <div id="explanationBox" class="hidden bg-gradient-to-br from-amber-50 via-white to-purple-50 border-2 border-amber-200 rounded-2xl p-3.5 sm:p-4 text-sm sm:text-base text-purple-950 shadow-inner">
+        <div class="flex items-center gap-1.5 font-extrabold text-amber-700 mb-2">
+          <span id="explanationIcon">💡</span><span id="explanationTitle">Հուշում</span>
         </div>
-        <div id="explainBody"></div>
+        <div id="explanationContent" class="flex flex-col gap-2.5 leading-relaxed"></div>
       </div>
     </main>
 
-    <footer class="footer-note">
-      Թագուհի Սոնայի Մաթեմատիկական Թագավորություն 👑 • Ծնողի համար՝ երկար սեղմիր թագի վրա
+    <!-- 5. MODALS -->
+    <div id="milestoneModal" class="hidden fixed inset-0 z-50 bg-purple-950/40 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="milestone-pop bg-white border-4 border-amber-300 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl flex flex-col items-center gap-3">
+        <div id="milestoneEmoji" class="text-5xl">👑🎉🌟</div>
+        <h2 id="milestoneTitle" class="text-xl sm:text-2xl font-extrabold text-pink-600">Կեցցե՛ս, Թագուհի Սոնա՛</h2>
+        <p id="milestoneText" class="text-sm sm:text-base font-bold text-purple-900"></p>
+        <button id="closeMilestoneBtn" type="button" class="btn-3d btn-lavender w-full min-h-[54px] mt-2 rounded-2xl font-extrabold text-base">Շարունակել խաղը ✨</button>
+      </div>
+    </div>
+
+    <div id="parentModal" class="hidden fixed inset-0 z-50 bg-purple-950/40 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="milestone-pop bg-white border-2 border-purple-200 rounded-3xl p-5 max-w-md w-full shadow-2xl flex flex-col gap-3 max-h-[92vh] overflow-y-auto">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-purple-900">⚙️ Ծնողների համար</h2>
+          <button id="closeParentBtn" type="button" class="w-11 h-11 rounded-xl bg-purple-50 border border-purple-200 text-lg" aria-label="Փակել">✕</button>
+        </div>
+        <div id="parentStats" class="text-sm text-purple-950"></div>
+        <div class="flex flex-col gap-2 pt-2 border-t border-purple-100">
+          <label for="photoUploadInput" class="btn-3d btn-sky min-h-[48px] rounded-2xl font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">📷 Ընտրել Սոնայի նկարը</label>
+          <input id="photoUploadInput" type="file" accept="image/*" class="hidden" />
+          <p class="text-xs text-purple-700/80">Նկարը փոքրացվում և պահվում է միայն այս սարքի բրաուզերում։</p>
+          <button id="resetBtn" type="button" class="min-h-[44px] rounded-2xl border-2 border-rose-200 text-rose-700 font-bold text-sm hover:bg-rose-50">Զրոյացնել աստղերն ու վիճակագրությունը</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="text-center text-xs text-purple-700/70 font-semibold pt-1 flex flex-col items-center gap-2">
+      <span>Ստեղծված է սիրով՝ Թագուհի Սոնայի համար 💖👑</span>
+      <button id="parentBtn" type="button" class="min-h-[36px] px-3 rounded-xl border border-purple-200 bg-white/70 text-purple-700 font-bold select-none" style="touch-action:none">⚙️ Ծնողների համար — սեղմած պահեք</button>
     </footer>
   </div>
 
-  <!-- 6. ROYAL ROUND CELEBRATION MODAL -->
-  <div id="roundModal" class="modal-backdrop hidden">
-    <div class="modal-card" style="text-align: center;">
-      <div style="font-size: 48px; line-height: 1;">👑🌟🎉</div>
-      <h2 style="font-size: 22px; font-weight: 900; color: #be185d;">Ապրե՛ս, Թագուհի Սոնա՛</h2>
-      <p id="roundSummaryText" style="font-size: 15.5px; font-weight: 700; color: #351845;"></p>
-      <button id="newRoundBtn" type="button" class="action-btn btn-next" style="width: 100%; min-height: 52px; font-size: 16px;">
-        Խաղալ նոր փուլ 👑
-      </button>
-    </div>
-  </div>
-
-  <!-- 7. HIDDEN PARENT CORNER MODAL -->
-  <div id="parentModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2 style="font-size: 18px; font-weight: 900; color: #5b21b6;">👩‍👧 Ծնողի անկյուն</h2>
-        <button id="closeParentBtn" type="button" class="icon-btn" style="width:34px; height:34px; font-size:15px;">✖</button>
-      </div>
-
-      <div style="font-size: 13px; color: #64748b; font-weight: 700;">
-        Դժվարության ռեժիմ․
-      </div>
-      <div class="pill-row">
-        <button type="button" class="pill-btn diff-pill active" data-diff="adaptive">Ադապտիվ</button>
-        <button type="button" class="pill-btn diff-pill" data-diff="nocross">Առանց անցման</button>
-        <button type="button" class="pill-btn diff-pill" data-diff="cross">Անցումով</button>
-      </div>
-
-      <div style="font-size: 13px; color: #64748b; font-weight: 700; margin-top: 4px;">
-        Առաջընթացն ըստ թեմաների․
-      </div>
-      <div id="parentStatsList" style="display:flex; flex-direction:column; gap:6px;"></div>
-
-      <div style="display:flex; gap:8px; margin-top:6px;">
-        <button id="resetProgressBtn" type="button" class="action-btn" style="flex:1; background:#fee2e2; color:#991b1b; border:1.5px solid #fca5a5;">
-          Զրոյացնել տվյալները
-        </button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    (function () {
-      'use strict';
+  (function () {
+    'use strict';
 
-      /* ============================================================
-         1. STATE & LOCALSTORAGE PERSISTENCE
-         ============================================================ */
-      const STORAGE_KEY = 'queen_sona_math_v2';
-      const ROUND_SIZE = 10;
+    /* ---------- 1. STATE ---------- */
+    const STORAGE_KEY = 'sona_math_kingdom_v2';
+    const OLD_KEY = 'sona_math_kingdom_v1';
+    const PHOTO_KEY = 'sona_custom_photo_v1';
+    const SESSION_LEN = 10;
+    const CATS = ['arithmetic', 'missing', 'word', 'compare'];
+    const CAT_NAMES = { arithmetic: 'Գումարում և հանում', missing: 'Գտի՛ր անհայտ թիվը', word: 'Տեքստային խնդիրներ', compare: 'Համեմատում' };
 
-      const TOPICS = {
-        add: 'Գումարում',
-        sub: 'Հանում',
-        cross: '10-ով անցում',
-        missing: 'Անհայտ թիվ',
-        compare: 'Համեմատություն',
-        word: 'Տեքստային խնդիրներ'
-      };
+    const blankStats = () => Object.fromEntries(CATS.map(c => [c, { n: 0, first: 0, second: 0, miss: 0 }]));
 
-      const state = {
-        maxRange: 50,
-        mode: 'mixed',
-        diffMode: 'adaptive', // 'adaptive' | 'nocross' | 'cross'
-        adaptiveTier: 0,      // 0 = easy (no carry/borrow), 1 = medium/cross
-        consecCorrect: 0,
-        consecMissed: 0,
-        stars: 0,
-        streak: 0,
-        bestStreak: 0,
-        soundOn: true,
-        roundIndex: 0,
-        roundResults: [],     // 'ok' | 'miss'
-        roundStars: 0,
-        retryQueue: [],       // { question, wait }
-        currentQ: null,
-        attempts: 0,
-        resolved: false,
-        autoTimer: null,
-        resetConfirmPending: false,
-        stats: {
-          add: { ok: 0, total: 0 },
-          sub: { ok: 0, total: 0 },
-          cross: { ok: 0, total: 0 },
-          missing: { ok: 0, total: 0 },
-          compare: { ok: 0, total: 0 },
-          word: { ok: 0, total: 0 }
+    const state = {
+      maxRange: 20, mode: 'mixed', stars: 0, streak: 0, bestStreak: 0, soundOn: true,
+      levels: { 10: 1, 20: 1, 50: 1 }, recent: { 10: [], 20: [], 50: [] },
+      stats: blankStats(),
+      current: null, attempts: 0, locked: false,
+      session: [], reviewQueue: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(OLD_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (typeof p.stars === 'number') state.stars = p.stars;
+        if (typeof p.bestStreak === 'number') state.bestStreak = p.bestStreak;
+        if (typeof p.soundOn === 'boolean') state.soundOn = p.soundOn;
+        if ([10, 20, 50].includes(p.maxRange)) state.maxRange = p.maxRange;
+        if (['mixed', 'arithmetic', 'missing', 'word', 'compare'].includes(p.mode)) state.mode = p.mode;
+        if (p.levels) for (const r of [10, 20, 50]) if (p.levels[r] === 1 || p.levels[r] === 2) state.levels[r] = p.levels[r];
+        if (p.stats) for (const c of CATS) if (p.stats[c]) Object.assign(state.stats[c], p.stats[c]);
+      } catch (e) { /* storage unavailable */ }
+    }
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          stars: state.stars, bestStreak: state.bestStreak, soundOn: state.soundOn,
+          maxRange: state.maxRange, mode: state.mode, levels: state.levels, stats: state.stats
+        }));
+      } catch (e) { /* ignore */ }
+    }
+
+    /* ---------- 2. DOM ---------- */
+    const $ = id => document.getElementById(id);
+    const el = {
+      starsCount: $('starsCount'), streakCount: $('streakCount'), rankBadge: $('rankBadge'), soundToggleBtn: $('soundToggleBtn'),
+      sonaPhotoImg: $('sonaPhotoImg'), sonaFallbackSvg: $('sonaFallbackSvg'), photoUploadInput: $('photoUploadInput'), sonaMessage: $('sonaMessage'),
+      questionTag: $('questionTag'), questionEmojiBanner: $('questionEmojiBanner'), questionDisplay: $('questionDisplay'), optionsGrid: $('optionsGrid'),
+      hintBtn: $('hintBtn'), speakBtn: $('speakBtn'), postAnswerActions: $('postAnswerActions'), explainBtn: $('explainBtn'), nextQuestionBtn: $('nextQuestionBtn'), nextFill: $('nextFill'),
+      explanationBox: $('explanationBox'), explanationIcon: $('explanationIcon'), explanationTitle: $('explanationTitle'), explanationContent: $('explanationContent'),
+      milestoneModal: $('milestoneModal'), milestoneEmoji: $('milestoneEmoji'), milestoneTitle: $('milestoneTitle'), milestoneText: $('milestoneText'), closeMilestoneBtn: $('closeMilestoneBtn'),
+      parentModal: $('parentModal'), parentStats: $('parentStats'), parentBtn: $('parentBtn'), closeParentBtn: $('closeParentBtn'), resetBtn: $('resetBtn'),
+      progressLabel: $('progressLabel'), progressDots: $('progressDots'), levelChip: $('levelChip'), confettiCanvas: $('confettiCanvas')
+    };
+
+    /* ---------- 3. SOUND & HAPTICS ---------- */
+    let audioCtx = null;
+    function getAudioContext() {
+      if (!audioCtx) { const A = window.AudioContext || window.webkitAudioContext; if (A) { try { audioCtx = new A(); } catch (e) { return null; } } }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function playTone(freq, dur, type = 'sine', off = 0, vol = 0.14) {
+      if (!state.soundOn) return;
+      const ctx = getAudioContext(); if (!ctx) return;
+      const now = ctx.currentTime + off, osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = type; osc.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(0.001, now); g.gain.exponentialRampToValueAtTime(vol, now + 0.02); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + dur + 0.02);
+    }
+    const sounds = {
+      click() { playTone(520, 0.06, 'triangle', 0, 0.08); },
+      correct() { playTone(523.25, .16, 'sine', 0); playTone(659.25, .16, 'sine', .09); playTone(783.99, .18, 'sine', .18); playTone(1046.5, .35, 'triangle', .27, .15); },
+      soft() { playTone(587.33, .14, 'sine', 0, .12); playTone(783.99, .22, 'sine', .1, .12); },
+      wrong() { playTone(310, .18, 'sine', 0, .11); playTone(255, .24, 'sine', .12, .10); },
+      fanfare() { [[523.25,.14,0],[659.25,.14,.12],[783.99,.14,.24],[1046.5,.22,.36],[783.99,.14,.54],[1046.5,.48,.68]].forEach(([f,d,t]) => playTone(f, d, 'triangle', t, .16)); }
+    };
+    function buzz(pattern) { try { if (state.soundOn && navigator.vibrate) navigator.vibrate(pattern); } catch (e) {} }
+
+    /* ---------- 4. CONFETTI ---------- */
+    let confetti = [], confettiId = null;
+    function sizeCanvas() { el.confettiCanvas.width = window.innerWidth; el.confettiCanvas.height = window.innerHeight; }
+    window.addEventListener('resize', sizeCanvas); sizeCanvas();
+    function launchConfetti() {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      sizeCanvas();
+      const colors = ['#ec4899', '#8b5cf6', '#f59e0b', '#10b981', '#3b82f6', '#fde047', '#f472b6'];
+      confetti = Array.from({ length: 95 }, () => ({
+        x: Math.random() * el.confettiCanvas.width, y: -20 - Math.random() * 140, w: 7 + Math.random() * 7, h: 5 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)], vx: (Math.random() - .5) * 4.5, vy: 2.5 + Math.random() * 4.5,
+        rot: Math.random() * Math.PI * 2, vRot: (Math.random() - .5) * .22
+      }));
+      if (confettiId) cancelAnimationFrame(confettiId);
+      animateConfetti();
+    }
+    function animateConfetti() {
+      const ctx = el.confettiCanvas.getContext('2d');
+      ctx.clearRect(0, 0, el.confettiCanvas.width, el.confettiCanvas.height);
+      let alive = false;
+      for (const p of confetti) {
+        p.x += p.vx; p.y += p.vy; p.vy += .06; p.rot += p.vRot;
+        if (p.y < el.confettiCanvas.height + 30) {
+          alive = true; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
         }
-      };
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return;
-          const d = JSON.parse(raw);
-          if (typeof d.stars === 'number') state.stars = d.stars;
-          if (typeof d.bestStreak === 'number') state.bestStreak = d.bestStreak;
-          if (typeof d.soundOn === 'boolean') state.soundOn = d.soundOn;
-          if (d.diffMode) state.diffMode = d.diffMode;
-          if (d.stats) {
-            Object.keys(state.stats).forEach(k => {
-              if (d.stats[k]) state.stats[k] = d.stats[k];
-            });
-          }
-        } catch (e) { /* ignore */ }
       }
+      confettiId = alive ? requestAnimationFrame(animateConfetti) : null;
+    }
 
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            stars: state.stars,
-            bestStreak: state.bestStreak,
-            soundOn: state.soundOn,
-            diffMode: state.diffMode,
-            stats: state.stats
-          }));
-        } catch (e) { /* ignore */ }
-      }
-
-      /* ============================================================
-         2. DOM REFERENCES
-         ============================================================ */
-      const el = {
-        starsCount: document.getElementById('starsCount'),
-        streakCount: document.getElementById('streakCount'),
-        rankBadge: document.getElementById('rankBadge'),
-        soundToggleBtn: document.getElementById('soundToggleBtn'),
-        roundLabel: document.getElementById('roundLabel'),
-        roundSlots: document.getElementById('roundSlots'),
-        parentLongPressArea: document.getElementById('parentLongPressArea'),
-        royalCrown: document.getElementById('royalCrown'),
-        sonaSpeech: document.getElementById('sonaSpeech'),
-        qBadge: document.getElementById('qBadge'),
-        readBtn: document.getElementById('readBtn'),
-        hintBtn: document.getElementById('hintBtn'),
-        qStage: document.getElementById('qStage'),
-        optionsGrid: document.getElementById('optionsGrid'),
-        autoBarWrap: document.getElementById('autoBarWrap'),
-        autoBarFill: document.getElementById('autoBarFill'),
-        postActions: document.getElementById('postActions'),
-        explainBtn: document.getElementById('explainBtn'),
-        nextBtn: document.getElementById('nextBtn'),
-        explainBox: document.getElementById('explainBox'),
-        explainIcon: document.getElementById('explainIcon'),
-        explainTitle: document.getElementById('explainTitle'),
-        explainBody: document.getElementById('explainBody'),
-        roundModal: document.getElementById('roundModal'),
-        roundSummaryText: document.getElementById('roundSummaryText'),
-        newRoundBtn: document.getElementById('newRoundBtn'),
-        parentModal: document.getElementById('parentModal'),
-        closeParentBtn: document.getElementById('closeParentBtn'),
-        parentStatsList: document.getElementById('parentStatsList'),
-        resetProgressBtn: document.getElementById('resetProgressBtn'),
-        confettiCanvas: document.getElementById('confettiCanvas')
-      };
-
-      /* ============================================================
-         3. AUDIO SYNTHESIZER & ANDROID HAPTICS
-         ============================================================ */
-      let audioCtx = null;
-
-      function getAudioCtx() {
-        if (!audioCtx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) audioCtx = new AC();
-        }
-        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-        return audioCtx;
-      }
-
-      function playTone(freq, dur, type, offset, vol) {
-        if (!state.soundOn) return;
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        const now = ctx.currentTime + (offset || 0);
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type || 'sine';
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(vol || 0.12, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + dur + 0.02);
-      }
-
-      const sfx = {
-        tap() { playTone(520, 0.05, 'triangle', 0, 0.06); },
-        correct() {
-          playTone(523.25, 0.15, 'sine', 0, 0.12);
-          playTone(659.25, 0.15, 'sine', 0.08, 0.12);
-          playTone(783.99, 0.18, 'sine', 0.16, 0.13);
-          playTone(1046.5, 0.32, 'triangle', 0.24, 0.14);
-        },
-        wrong() {
-          playTone(290, 0.16, 'sine', 0, 0.09);
-          playTone(235, 0.2, 'sine', 0.11, 0.08);
-        },
-        win() {
-          [[523.25, 0.13, 0], [659.25, 0.13, 0.11], [783.99, 0.13, 0.22],
-           [1046.5, 0.2, 0.34], [783.99, 0.12, 0.52], [1046.5, 0.45, 0.65]]
-            .forEach(([f, d, o]) => playTone(f, d, 'triangle', o, 0.14));
-        }
-      };
-
-      function vibrate(pattern) {
-        try {
-          if (navigator && typeof navigator.vibrate === 'function') {
-            navigator.vibrate(pattern);
-          }
-        } catch (e) { /* ignore */ }
-      }
-
-      /* ============================================================
-         4. STAR-TO-CROWN ARC ANIMATION & CONFETTI
-         ============================================================ */
-      function animateStarToCrown(fromBtn, onArrive) {
-        const startRect = fromBtn.getBoundingClientRect();
-        const endRect = el.royalCrown.getBoundingClientRect();
-
-        const sx = startRect.left + startRect.width / 2;
-        const sy = startRect.top + startRect.height / 2;
-        const ex = endRect.left + endRect.width / 2;
-        const ey = endRect.top + endRect.height / 2;
-
-        // Control point for a graceful upward arc
-        const cx = (sx + ex) / 2 + (sx > ex ? 45 : -45);
-        const cy = Math.min(sy, ey) - 70;
-
-        const star = document.createElement('div');
-        star.className = 'flying-star';
-        star.textContent = '⭐';
-        document.body.appendChild(star);
-
-        const duration = 620;
-        const startTime = performance.now();
-
-        function step(now) {
-          const t = Math.min(1, (now - startTime) / duration);
-          // Ease out cubic
-          const ease = 1 - Math.pow(1 - t, 3);
-          const inv = 1 - ease;
-
-          const x = inv * inv * sx + 2 * inv * ease * cx + ease * ease * ex;
-          const y = inv * inv * sy + 2 * inv * ease * cy + ease * ease * ey;
-          const scale = 1.25 - 0.45 * ease;
-          const rot = ease * 360;
-
-          star.style.transform = `translate(${x - 14}px, ${y - 14}px) scale(${scale}) rotate(${rot}deg)`;
-          star.style.opacity = t > 0.88 ? String(1 - (t - 0.88) / 0.12) : '1';
-
-          if (t < 1) {
-            requestAnimationFrame(step);
-          } else {
-            star.remove();
-            el.royalCrown.classList.remove('crown-glow');
-            void el.royalCrown.offsetWidth;
-            el.royalCrown.classList.add('crown-glow');
-            if (onArrive) onArrive();
-          }
-        }
-        requestAnimationFrame(step);
-      }
-
-      let confettiParts = [];
-      let confettiId = null;
-
-      function launchConfetti() {
-        el.confettiCanvas.width = window.innerWidth;
-        el.confettiCanvas.height = window.innerHeight;
-        const colors = ['#f43f8e', '#8b5cf6', '#f59e0b', '#10b981', '#3b82f6', '#fde047'];
-        confettiParts = [];
-        for (let i = 0; i < 90; i++) {
-          confettiParts.push({
-            x: Math.random() * el.confettiCanvas.width,
-            y: -20 - Math.random() * 140,
-            w: 7 + Math.random() * 6,
-            h: 5 + Math.random() * 7,
-            c: colors[Math.floor(Math.random() * colors.length)],
-            vx: (Math.random() - 0.5) * 4,
-            vy: 2.5 + Math.random() * 4,
-            r: Math.random() * 6.28,
-            vr: (Math.random() - 0.5) * 0.2
-          });
-        }
-        if (confettiId) cancelAnimationFrame(confettiId);
-        const ctx = el.confettiCanvas.getContext('2d');
-        function tick() {
-          ctx.clearRect(0, 0, el.confettiCanvas.width, el.confettiCanvas.height);
-          let alive = false;
-          for (const p of confettiParts) {
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += 0.06;
-            p.r += p.vr;
-            if (p.y < el.confettiCanvas.height + 24) {
-              alive = true;
-              ctx.save();
-              ctx.translate(p.x, p.y);
-              ctx.rotate(p.r);
-              ctx.fillStyle = p.c;
-              ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-              ctx.restore();
-            }
-          }
-          if (alive) confettiId = requestAnimationFrame(tick);
-          else {
-            ctx.clearRect(0, 0, el.confettiCanvas.width, el.confettiCanvas.height);
-            confettiId = null;
-          }
-        }
-        confettiId = requestAnimationFrame(tick);
-      }
-
-      /* ============================================================
-         5. HELPERS & EASTERN ARMENIAN VOCABULARY
-         ============================================================ */
-      function randInt(min, max) {
-        return Math.floor(Math.random() * (max - min + 1)) + min;
-      }
-
-      function pick(arr) {
-        return arr[Math.floor(Math.random() * arr.length)];
-      }
-
-      function shuffle(arr) {
-        const a = arr.slice();
-        for (let i = a.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [a[i], a[j]] = [a[j], a[i]];
-        }
-        return a;
-      }
-
-      const PEOPLE = [
-        { nom: 'Սոնան', dat: 'Սոնային', gen: 'Սոնայի' },
-        { nom: 'Անին', dat: 'Անիին', gen: 'Անիի' },
-        { nom: 'Նարեն', dat: 'Նարեին', gen: 'Նարեի' },
-        { nom: 'Լիլիթը', dat: 'Լիլիթին', gen: 'Լիլիթի' },
-        { nom: 'Արամը', dat: 'Արամին', gen: 'Արամի' },
-        { nom: 'Դավիթը', dat: 'Դավիթին', gen: 'Դավիթի' }
-      ];
-
-      const OBJECTS = [
-        { name: 'տիկնիկ', emoji: '🪆' },
-        { name: 'թագ', emoji: '👑' },
-        { name: 'ծաղիկ', emoji: '🌸' },
-        { name: 'խնձոր', emoji: '🍎' },
-        { name: 'ելակ', emoji: '🍓' },
-        { name: 'աստղիկ', emoji: '⭐' },
-        { name: 'արջուկ', emoji: '🧸' }
-      ];
-
-      const ANIMALS = [
-        { name: 'նապաստակ', emoji: '🐰' },
-        { name: 'կատվիկ', emoji: '🐱' },
-        { name: 'շնիկ', emoji: '🐶' },
-        { name: 'թիթեռ', emoji: '🦋' },
-        { name: 'սկյուռիկ', emoji: '🐿️' }
-      ];
-
-      /* ============================================================
-         6. SMART PEDAGOGICAL DISTRACTORS (STRICT [0, maxRange])
-         ============================================================ */
-      function buildSmartOptions(answer, maxR, meta) {
-        const set = new Set([answer]);
-        const candidates = [];
-
-        // Classic borrowing error for two-digit subtraction (e.g. 42 - 17 -> 35)
-        if (meta && meta.op === 'sub' && meta.a >= 10 && meta.b >= 10 && (meta.a % 10) < (meta.b % 10)) {
-          const borrowErr = (Math.floor(meta.a / 10) - Math.floor(meta.b / 10)) * 10 + Math.abs((meta.a % 10) - (meta.b % 10));
-          if (borrowErr >= 0 && borrowErr <= maxR && borrowErr !== answer) {
-            candidates.push(borrowErr);
-          }
-        }
-
-        // Sign confusion distractor
-        if (meta && typeof meta.a === 'number' && typeof meta.b === 'number') {
-          const alt = meta.op === 'add' ? Math.abs(meta.a - meta.b) : meta.a + meta.b;
-          if (alt >= 0 && alt <= maxR && alt !== answer) candidates.push(alt);
-        }
-
-        // Near values ±1, ±2, ±10
-        const offsets = shuffle([-1, 1, -2, 2, -10, 10, -3, 3]);
-        offsets.forEach(d => {
-          const v = answer + d;
-          if (v >= 0 && v <= maxR && v !== answer) candidates.push(v);
-        });
-
-        for (const c of candidates) {
-          if (set.size >= 4) break;
-          set.add(c);
-        }
-
-        // Strict fallback within [0, maxR]
-        let guard = 0;
-        while (set.size < 4 && guard < 100) {
-          guard++;
-          const v = randInt(0, maxR);
-          set.add(v);
-        }
-
-        return shuffle(Array.from(set));
-      }
-
-      /* ============================================================
-         7. CURRICULUM GENERATORS
-         ============================================================ */
-      function shouldUseCrossing() {
-        if (state.maxRange <= 10) return false;
-        if (state.diffMode === 'nocross') return false;
-        if (state.diffMode === 'cross') return true;
-        return state.adaptiveTier >= 1 ? Math.random() < 0.7 : Math.random() < 0.25;
-      }
-
-      function genArithmetic(maxR) {
-        const isAdd = Math.random() < 0.52;
-        const wantCross = shouldUseCrossing();
-        let a = 0, b = 0, ans = 0;
-
-        // Include meaningful zero cases ~12% of the time
-        if (Math.random() < 0.12) {
-          if (isAdd) {
-            const x = randInt(1, maxR);
-            if (Math.random() < 0.5) { a = 0; b = x; } else { a = x; b = 0; }
-            ans = x;
-          } else {
-            const x = randInt(1, maxR);
-            if (Math.random() < 0.5) { a = x; b = x; ans = 0; }
-            else { a = x; b = 0; ans = x; }
-          }
-        } else if (isAdd) {
-          if (wantCross && maxR === 20) {
-            // Single-digit crossing 10 (e.g., 8 + 5)
-            a = randInt(4, 9);
-            b = randInt(11 - a, 9);
-            ans = a + b;
-          } else if (wantCross && maxR === 50) {
-            if (Math.random() < 0.4) {
-              a = randInt(5, 9);
-              b = randInt(11 - a, 9);
-              ans = a + b;
-            } else {
-              const aO = randInt(4, 9);
-              const bO = randInt(11 - aO, 9);
-              const aT = randInt(1, 2);
-              const bT = randInt(1, Math.max(1, 3 - aT));
-              a = aT * 10 + aO;
-              b = bT * 10 + bO;
-              ans = a + b;
-              if (ans > maxR) { a = 18; b = 15; ans = 33; }
-            }
-          } else {
-            // Without crossing 10
-            if (maxR <= 10) {
-              ans = randInt(2, maxR);
-              a = randInt(1, ans - 1);
-              b = ans - a;
-            } else {
-              const aT = randInt(0, Math.floor(maxR / 10) - 1);
-              const bT = randInt(0, Math.floor(maxR / 10) - 1 - aT);
-              const aO = randInt(1, 8);
-              const bO = randInt(1, 9 - aO);
-              a = aT * 10 + aO;
-              b = bT * 10 + bO;
-              ans = a + b;
-            }
-          }
-        } else {
-          // Subtraction
-          if (wantCross && maxR >= 20) {
-            if (maxR === 20 || Math.random() < 0.45) {
-              a = randInt(11, 18);
-              const aO = a % 10;
-              b = randInt(aO + 1, 9);
-              ans = a - b;
-            } else {
-              const aT = randInt(2, 4);
-              const bT = randInt(1, aT - 1);
-              const aO = randInt(1, 6);
-              const bO = randInt(aO + 1, 9);
-              a = aT * 10 + aO;
-              b = bT * 10 + bO;
-              ans = a - b;
-            }
-          } else {
-            if (maxR <= 10) {
-              a = randInt(2, maxR);
-              b = randInt(1, a - 1);
-              ans = a - b;
-            } else {
-              const aT = randInt(1, Math.floor(maxR / 10) - 1);
-              const bT = randInt(0, aT);
-              const aO = randInt(2, 9);
-              const bO = randInt(1, aO);
-              a = aT * 10 + aO;
-              b = bT * 10 + bO;
-              ans = a - b;
-            }
-          }
-        }
-
-        const isCross = isAdd ? ((a % 10) + (b % 10) >= 10) : ((a % 10) < (b % 10));
-        const meta = { kind: 'arith', op: isAdd ? 'add' : 'sub', a, b, ans, isCross };
-
-        return {
-          topic: isCross ? 'cross' : (isAdd ? 'add' : 'sub'),
-          badge: isAdd ? '➕ Գումարում' : '➖ Հանում',
-          isCompare: false,
-          readText: null,
-          stageHtml: `<div class="equation-text">${a} <span class="op-symbol">${isAdd ? '+' : '−'}</span> ${b} <span>=</span> <span class="unknown-box">?</span></div>`,
-          answer: ans,
-          options: buildSmartOptions(ans, maxR, meta),
-          praise: isAdd
-            ? `Ապրե՛ս․ ${a}-ին ${b} գումարելիս ստացվում է ${ans}։`
-            : `Ապրե՛ս․ ${a}-ից ${b} հանելիս մնում է ${ans}։`,
-          meta
+    /* ---------- 5. SONA PHOTO (resized before saving) ---------- */
+    function showSonaPhoto(src) { el.sonaPhotoImg.src = src; el.sonaPhotoImg.classList.remove('hidden'); el.sonaFallbackSvg.classList.add('hidden'); }
+    function initSonaAvatar() {
+      try { const saved = localStorage.getItem(PHOTO_KEY); if (saved) { showSonaPhoto(saved); return; } } catch (e) {}
+      el.sonaPhotoImg.onload = () => { el.sonaPhotoImg.classList.remove('hidden'); el.sonaFallbackSvg.classList.add('hidden'); };
+      el.sonaPhotoImg.onerror = () => { el.sonaPhotoImg.classList.add('hidden'); el.sonaFallbackSvg.classList.remove('hidden'); };
+      if (el.sonaPhotoImg.complete && el.sonaPhotoImg.naturalWidth > 0) el.sonaPhotoImg.onload();
+    }
+    el.photoUploadInput.addEventListener('change', evt => {
+      const file = evt.target.files && evt.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          // Center-crop to a 256×256 JPEG (~20–40 KB) so it always fits in localStorage
+          const S = 256, side = Math.min(img.width, img.height);
+          const c = document.createElement('canvas'); c.width = S; c.height = S;
+          c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, S, S);
+          const url = c.toDataURL('image/jpeg', 0.85);
+          showSonaPhoto(url);
+          try { localStorage.setItem(PHOTO_KEY, url); } catch (err) {}
+          setSonaMessage('Վա՜յ, ինչ գեղեցիկ ես, թագուհի Սոնա՛ 👑💖');
         };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      evt.target.value = '';
+    });
+
+    /* ---------- 6. MESSAGES ---------- */
+    const WELCOME = [
+      'Բարև, թագուհի Սոնա՛ 👑 Պատրա՞ստ ես հրաշալի խնդիրներ լուծելու։',
+      'Արի խաղանք ու դառնանք մաթեմատիկայի ամենախելացի թագուհին 🌟',
+      'Սոնա ջան, քո թագավորությունը սպասում է նոր հաղթանակների 🦋'
+    ];
+    const CORRECT = ['Ապրե՛ս, Սոնա ջան, շատ խելացի ես 🌟👑', 'Հրաշալի՜ է, թագուհի Սոնա՛ 💖✨', 'Ճի՛շտ է, Սոնա՛։ Դու իսկական հրաշք ես 🦋', 'Կեցցե՛ս, Սոնա ջան, շատ արագ գտար 🌸⭐', 'Բրավո՜, թագուհի Սոնա՛ 👑🎉'];
+    const SECOND_TRY = ['Ապրե՛ս, Սոնա՛, ուղղեցիր 💪🌟', 'Տեսա՞ր, որ կարող ես, Սոնա ջան 💖', 'Հրաշալի՜ է, երկրորդ անգամից գտար 🌸'];
+    const MISS = ['Ոչինչ, Սոնա ջան, արի միասին հասկանանք 🐰💛', 'Մի՛ տխրիր, Սոնա՛, նայի՛ր բացատրությանը, հեշտ է 🌸', 'Այս խնդիրը մի քիչ հետո նորից կհանդիպի, և դու կլուծես 🐱✨'];
+    const HINT = ['Ահա քեզ փոքրիկ հուշում, Սոնա ջան 💡👑', 'Արի միասին նայենք տասնյակներին ու միավորներին 🌸'];
+    const ERROR_MSG = {
+      off1: 'Շատ մոտ էիր՝ ընդամենը 1-ով, Սոնա ջան։ Մեկ անգամ էլ զգուշորեն հաշվի՛ր 🌸',
+      off10: 'Միավորները ճիշտ են, Սոնա՛։ Ստուգի՛ր տասնյակները 🧩',
+      digit: 'Միավորներում փոքր թվից մեծը չենք հանում, Սոնա՛։ Մեկ տասնյակը բաժանի՛ր 10 միավորի 🧩',
+      needSub: 'Ուշադի՛ր, Սոնա ջան․ այստեղ պետք է հանել ➖',
+      needAdd: 'Ուշադի՛ր, Սոնա ջան․ այստեղ պետք է գումարել ➕',
+      cmp: 'Կոկորդիլոսը բերանը բացում է դեպի մեծ թիվը 🐊 Նորից փորձի՛ր, Սոնա՛',
+      generic: 'Ոչինչ, Սոնա՛, նայի՛ր հուշմանը ու նորից փորձի՛ր 💛'
+    };
+
+    const pickRandom = arr => arr[Math.floor(Math.random() * arr.length)];
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    function setSonaMessage(t) { el.sonaMessage.textContent = t; }
+
+    function updateHeaderUI() {
+      el.starsCount.textContent = state.stars;
+      el.streakCount.textContent = state.streak;
+      el.soundToggleBtn.textContent = state.soundOn ? '🔊' : '🔇';
+      let rank = '🎀 Արքայադուստր';
+      if (state.stars >= 100) rank = '✨ Մաթեմատիկայի թագուհի';
+      else if (state.stars >= 50) rank = '👑 Խելացի թագուհի';
+      else if (state.stars >= 20) rank = '🌸 Խելացի արքայադուստր';
+      el.rankBadge.textContent = rank;
+      const showLevel = state.maxRange > 10;
+      el.levelChip.classList.toggle('hidden', !showLevel);
+      const lvl = state.levels[state.maxRange];
+      el.levelChip.textContent = lvl === 1 ? '🌱 Հեշտ' : '🌳 Դժվար';
+      el.levelChip.className = 'shrink-0 min-h-[36px] px-2.5 rounded-xl text-xs sm:text-sm font-bold active:scale-95 transition border ' +
+        (lvl === 1 ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-amber-50 border-amber-300 text-amber-800') + (showLevel ? '' : ' hidden');
+    }
+
+    function renderProgress() {
+      const done = state.session.length;
+      el.progressLabel.textContent = `Հարց ${Math.min(done + 1, SESSION_LEN)} / ${SESSION_LEN}`;
+      let h = '';
+      for (let i = 0; i < SESSION_LEN; i++) {
+        const r = state.session[i];
+        h += `<span class="dot ${r || (i === done ? 'now' : '')}"></span>`;
       }
+      el.progressDots.innerHTML = h;
+    }
 
-      function genMissing(maxR) {
-        // All 5 forms: 1) a + ? = c, 2) ? + b = c, 3) a - ? = c, 4) ? - b = c, 5) c = a + ?
-        const form = randInt(1, 5);
-        let a, b, c, ans, html, praise, meta;
+    /* ---------- 7. VOCABULARY ---------- */
+    const CHARACTERS = [
+      { base: 'Սոնա', nom: 'Սոնան', dat: 'Սոնային' },
+      { base: 'Անի', nom: 'Անին', dat: 'Անիին' },
+      { base: 'Մարի', nom: 'Մարին', dat: 'Մարիին' },
+      { base: 'Լիլիթ', nom: 'Լիլիթը', dat: 'Լիլիթին' },
+      { base: 'Անահիտ', nom: 'Անահիտը', dat: 'Անահիտին' }
+    ];
+    const ITEMS = [
+      { name: 'տիկնիկ', emoji: '🪆' }, { name: 'թագ', emoji: '👑' }, { name: 'ծաղիկ', emoji: '🌸' }, { name: 'խնձոր', emoji: '🍎' },
+      { name: 'կոնֆետ', emoji: '🍬' }, { name: 'աստղիկ', emoji: '⭐' }, { name: 'արջուկ', emoji: '🧸' }
+    ];
+    const ANIMALS = [
+      { name: 'նապաստակ', emoji: '🐰' }, { name: 'կատվիկ', emoji: '🐱' }, { name: 'շնիկ', emoji: '🐶' }, { name: 'ճուտիկ', emoji: '🐥' }, { name: 'սկյուռիկ', emoji: '🐿️' }
+    ];
 
-        if (form === 1 || form === 2 || form === 5) {
-          c = randInt(Math.min(4, maxR), maxR);
-          a = randInt(0, c);
-          ans = c - a;
-          if (form === 1) {
-            html = `<div class="equation-text">${a} <span class="op-symbol">+</span> <span class="unknown-box">?</span> <span>=</span> ${c}</div>`;
-            praise = `Գտա՛ր պակասող ${ans}-ը․ ${a}-ն ու ${ans}-ը միասին ${c} են։`;
-          } else if (form === 2) {
-            html = `<div class="equation-text"><span class="unknown-box">?</span> <span class="op-symbol">+</span> ${a} <span>=</span> ${c}</div>`;
-            praise = `Գտա՛ր անհայտ գումարելին՝ ${ans}․ ${ans} + ${a} = ${c}։`;
+    /* ---------- 8. QUESTION GENERATOR ---------- */
+    // "Crossing" = passing through a round ten (7+8, 27+6, 42−17)
+    function isCross(op, x, y) { return op === 'add' ? (x % 10 + y % 10) >= 10 : (x % 10) < (y % 10); }
+
+    function crossMode() {
+      if (state.maxRange <= 10) return 'any';
+      if (state.levels[state.maxRange] === 1) return 'nocross';
+      return Math.random() < 0.65 ? 'cross' : 'any';
+    }
+
+    // Returns {x, y} for x+y (sum ≤ max) or x−y (y < x ≤ max), honouring the crossing preference
+    function pickPair(op, maxR, mode) {
+      let x = 1, y = 1;
+      for (let i = 0; i < 300; i++) {
+        if (op === 'add') { const s = randInt(Math.min(4, maxR), maxR); x = randInt(1, s - 1); y = s - x; }
+        else { x = randInt(Math.min(4, maxR), maxR); y = randInt(1, x - 1); }
+        if (mode === 'any' || (mode === 'cross') === isCross(op, x, y)) break;
+      }
+      return { x, y };
+    }
+
+    const coreOf = (op, x, y) => ({ op, x, y, res: op === 'add' ? x + y : x - y });
+
+    function digitwiseError(core) {
+      const { x, y } = core;
+      if (core.op !== 'sub' || x % 10 >= y % 10) return null;
+      return (Math.floor(x / 10) - Math.floor(y / 10)) * 10 + (y % 10 - x % 10);
+    }
+    function opConfusion(core) { return core.op === 'sub' ? core.x + core.y : Math.abs(core.x - core.y); }
+
+    // Distractors that mirror real mistakes: ±1 (counting), ±10 (tens), wrong operation, "smaller-from-bigger" digits
+    function buildOptions(answer, core, maxR) {
+      const ok = v => Number.isInteger(v) && v >= 1 && v <= maxR && v !== answer;
+      const set = new Set([answer]);
+      const add = v => { if (set.size < 4 && ok(v)) set.add(v); };
+      add(pickRandom(shuffle([answer + 1, answer - 1]).filter(ok)) ?? null);
+      for (const v of shuffle([digitwiseError(core), answer + (Math.random() < .5 ? 10 : -10), opConfusion(core)])) add(v);
+      add(answer + 10); add(answer - 10);
+      for (const d of shuffle([2, -2, 3, -3, 1, -1, 5, -5, 4, -4])) add(answer + d);
+      let guard = 0;
+      while (set.size < 4 && guard++ < 200) add(randInt(1, Math.max(maxR, 4)));
+      for (let v = 1; set.size < 4; v++) if (!set.has(v)) set.add(v);
+      return shuffle(Array.from(set));
+    }
+
+    const qBox = (color) => color === 'amber'
+      ? '<span class="inline-block min-w-[44px] px-2 py-0.5 bg-amber-50 border-2 border-dashed border-amber-400 rounded-xl text-amber-600">?</span>'
+      : '<span class="inline-block min-w-[44px] px-2 py-0.5 bg-pink-50 border-2 border-dashed border-pink-400 rounded-xl text-pink-600">?</span>';
+    const eq = inner => `<div class="text-[2.1rem] sm:text-5xl font-extrabold text-purple-900 tracking-wide whitespace-nowrap">${inner}</div>`;
+    const P = s => `<span class="text-pink-500">${s}</span>`;
+    const E = '<span class="text-purple-400">=</span>';
+
+    function genArithmetic(maxR) {
+      const isAdd = Math.random() < 0.5;
+      const op = isAdd ? 'add' : 'sub';
+      const { x, y } = pickPair(op, maxR, crossMode());
+      const core = coreOf(op, x, y);
+      return {
+        category: 'arithmetic', kind: 'num', tag: isAdd ? '➕ Գումարում' : '➖ Հանում',
+        displayHtml: eq(`${x} ${P(isAdd ? '+' : '−')} ${y} ${E} ${qBox()}`),
+        answer: core.res, core, rule: null, equation: `${x} ${isAdd ? '+' : '−'} ${y} = ${core.res}`,
+        options: buildOptions(core.res, core, maxR)
+      };
+    }
+
+    function genMissing(maxR) {
+      const v = randInt(1, 5);
+      let core, html, rule, equation;
+      if (v === 1 || v === 2 || v === 5) {           // a + ? = c  |  ? + b = c  |  c = a + ?
+        const { x: c, y: a } = pickPair('sub', maxR, crossMode());
+        core = coreOf('sub', c, a); rule = 'missing_add';
+        if (v === 1) html = `${a} ${P('+')} ${qBox('amber')} ${E} ${c}`;
+        else if (v === 2) html = `${qBox('amber')} ${P('+')} ${a} ${E} ${c}`;
+        else html = `${c} ${E} ${a} ${P('+')} ${qBox('amber')}`;
+        equation = `${c} − ${a} = ${core.res}`;
+      } else if (v === 3) {                          // a − ? = c
+        const { x: a, y: c } = pickPair('sub', maxR, crossMode());
+        core = coreOf('sub', a, c); rule = 'missing_sub';
+        html = `${a} ${P('−')} ${qBox('amber')} ${E} ${c}`;
+        equation = `${a} − ${c} = ${core.res}`;
+      } else {                                       // ? − b = c  (unknown minuend)
+        const { x: c, y: b } = pickPair('add', maxR, crossMode());
+        core = coreOf('add', c, b); rule = 'missing_minuend';
+        html = `${qBox('amber')} ${P('−')} ${b} ${E} ${c}`;
+        equation = `${c} + ${b} = ${core.res}`;
+      }
+      return {
+        category: 'missing', kind: 'num', tag: '🔍 Գտի՛ր անհայտ թիվը', displayHtml: eq(html),
+        answer: core.res, core, rule, equation, options: buildOptions(core.res, core, maxR)
+      };
+    }
+
+    function genWord(maxR) {
+      const t = randInt(1, 7);
+      const c1 = Math.random() < 0.45 ? CHARACTERS[0] : pickRandom(CHARACTERS);
+      const c2 = pickRandom(CHARACTERS.filter(c => c.base !== c1.base));
+      const item = pickRandom(ITEMS), it = item.name;
+      const animal = pickRandom(ANIMALS);
+      const mode = crossMode();
+      let text, core, rule = null, equation, emoji = item.emoji;
+
+      if (t === 1) {
+        const { x, y } = pickPair('add', maxR, mode); core = coreOf('add', x, y);
+        text = `${c1.nom} ուներ <b>${x}</b> ${it}։ ${c2.nom} նրան նվիրեց ևս <b>${y}</b> ${it}։ Քանի՞ ${it} ունեցավ ${c1.nom}։`;
+        equation = `${x} + ${y} = ${core.res}`;
+      } else if (t === 2) {
+        const { x, y } = pickPair('sub', maxR, mode); core = coreOf('sub', x, y);
+        text = `${c1.nom} ուներ <b>${x}</b> ${it}։ Նա <b>${y}</b> ${it} նվիրեց ${c2.dat}։ Քանի՞ ${it} մնաց ${c1.dat}։`;
+        equation = `${x} − ${y} = ${core.res}`;
+      } else if (t === 3) {
+        const { x: c, y: a } = pickPair('sub', maxR, mode); core = coreOf('sub', c, a); rule = 'missing_add';
+        text = `${c1.nom} ունի <b>${a}</b> ${it}։ Քանի՞ ${it} էլ պետք է նրան նվիրեն, որ ունենա <b>${c}</b> ${it}։`;
+        equation = `${a} + ? = ${c}  →  ${c} − ${a} = ${core.res}`;
+      } else if (t === 4) {
+        emoji = animal.emoji;
+        const { x, y: r } = pickPair('sub', maxR, mode); core = coreOf('sub', x, r); rule = 'missing_sub';
+        text = `Մարգագետնում խաղում էին <b>${x}</b> ${animal.name}։ Մի քանիսը գնացին տուն, և մնաց <b>${r}</b> ${animal.name}։ Քանի՞ ${animal.name} գնաց տուն։`;
+        equation = `${x} − ? = ${r}  →  ${x} − ${r} = ${core.res}`;
+      } else if (t === 5) {
+        if (Math.random() < 0.5) {
+          const { x, y } = pickPair('add', maxR, mode); core = coreOf('add', x, y);
+          text = `${c1.nom} ունի <b>${x}</b> ${it}, իսկ ${c2.nom}՝ <b>${y}</b>-ով <u>ավելի</u>։ Քանի՞ ${it} ունի ${c2.nom}։`;
+          equation = `${x} + ${y} = ${core.res}`;
+        } else {
+          const { x, y } = pickPair('sub', maxR, mode); core = coreOf('sub', x, y);
+          text = `${c1.nom} ունի <b>${x}</b> ${it}, իսկ ${c2.nom}՝ <b>${y}</b>-ով <u>պակաս</u>։ Քանի՞ ${it} ունի ${c2.nom}։`;
+          equation = `${x} − ${y} = ${core.res}`;
+        }
+      } else if (t === 6) {
+        const { x: big, y: small } = pickPair('sub', maxR, mode); core = coreOf('sub', big, small); rule = 'diff';
+        text = `${c1.nom} ունի <b>${big}</b> ${it}, իսկ ${c2.nom}՝ <b>${small}</b> ${it}։ Քանիսո՞վ ավելի ${it} ունի ${c1.nom}, քան ${c2.nom}։`;
+        equation = `${big} − ${small} = ${core.res}`;
+      } else {
+        const { x: c, y: b } = pickPair('add', maxR, mode); core = coreOf('add', c, b); rule = 'missing_minuend';
+        text = `${c1.nom} <b>${b}</b> ${it} նվիրեց ${c2.dat}, և նրան մնաց <b>${c}</b> ${it}։ Քանի՞ ${it} ուներ ${c1.nom} սկզբում։`;
+        equation = `? − ${b} = ${c}  →  ${c} + ${b} = ${core.res}`;
+      }
+      return {
+        category: 'word', kind: 'num', tag: '📖 Տեքստային խնդիր', emoji, itemEmoji: emoji,
+        displayHtml: `<p class="text-lg sm:text-xl font-bold text-purple-950 leading-relaxed text-left bg-pink-50/70 border border-pink-100 rounded-2xl p-3.5 sm:p-4">${text}</p>`,
+        speakText: text.replace(/<[^>]+>/g, ''),
+        answer: core.res, core, rule, equation, options: buildOptions(core.res, core, maxR)
+      };
+    }
+
+    function genCompare(maxR) {
+      const lvl = maxR <= 10 ? 1 : state.levels[maxR];
+      let L, R, lVal, rVal, lExpr = null;
+      if (lvl === 2 && Math.random() < 0.5) {
+        const op = Math.random() < 0.5 ? 'add' : 'sub';
+        const { x, y } = pickPair(op, maxR, 'any');
+        lVal = op === 'add' ? x + y : x - y; lExpr = `${x} ${op === 'add' ? '+' : '−'} ${y}`;
+        rVal = Math.max(1, Math.min(maxR, lVal + pickRandom([0, 0, 1, -1, 2, -2, 10, -10].filter(d => lVal + d >= 1 && lVal + d <= maxR))));
+        L = lExpr; R = String(rVal);
+      } else {
+        lVal = randInt(1, maxR);
+        const r = Math.random();
+        if (r < 0.2) rVal = lVal;
+        else if (r < 0.5 && lVal >= 12 && lVal % 10 !== 0 && Math.floor(lVal / 10) !== lVal % 10 && (lVal % 10) * 10 + Math.floor(lVal / 10) <= maxR)
+          rVal = (lVal % 10) * 10 + Math.floor(lVal / 10);                   // 23 vs 32
+        else { do { rVal = randInt(1, maxR); } while (rVal === lVal); }
+        L = String(lVal); R = String(rVal);
+      }
+      const answer = lVal > rVal ? '>' : lVal < rVal ? '<' : '=';
+      return {
+        category: 'compare', kind: 'cmp', tag: '🐊 Համեմատի՛ր', emoji: '🐊',
+        displayHtml: eq(`${L} ${qBox('amber')} ${R}`),
+        answer, cmp: { L, R, lVal, rVal, lExpr }, options: ['>', '<', '=']
+      };
+    }
+
+    function generateQuestion() {
+      // Missed questions return after ~3 others
+      state.reviewQueue.forEach(r => r.due--);
+      const idx = state.reviewQueue.findIndex(r => r.due <= 0);
+      if (idx >= 0) {
+        const r = state.reviewQueue.splice(idx, 1)[0];
+        const q = Object.assign({}, r.q, { isReview: true });
+        if (q.kind === 'num') q.options = shuffle(q.options);
+        return q;
+      }
+      let m = state.mode;
+      if (m === 'mixed') {
+        const r = Math.random();
+        m = r < 0.35 ? 'arithmetic' : r < 0.6 ? 'missing' : r < 0.88 ? 'word' : 'compare';
+      }
+      if (m === 'arithmetic') return genArithmetic(state.maxRange);
+      if (m === 'missing') return genMissing(state.maxRange);
+      if (m === 'compare') return genCompare(state.maxRange);
+      return genWord(state.maxRange);
+    }
+
+    /* ---------- 9. VISUAL EXPLANATIONS ---------- */
+    function renderBlocks(num, emoji = '🌸', crossT = 0, crossO = 0) {
+      const tens = Math.floor(num / 10), ones = num % 10;
+      let h = '<div class="blocks">';
+      for (let t = 0; t < tens; t++) {
+        const rod = `<span class="rod" title="1 տասնյակ = 10 միավոր">${'<i></i>'.repeat(10)}</span>`;
+        h += t >= tens - crossT ? `<span class="gone"><span class="ghost">${rod}</span><b>✖</b></span>` : rod;
+      }
+      if (ones) {
+        h += '<span class="units">';
+        for (let o = 0; o < ones; o++) {
+          const u = `<span class="unit">${emoji}</span>`;
+          h += o >= ones - crossO ? `<span class="gone"><span class="ghost">${u}</span><b>✖</b></span>` : u;
+          if ((o + 1) % 5 === 0 && o < ones - 1) h += '<span class="gap"></span>';
+        }
+        h += '</span>';
+      }
+      if (num === 0) h += '<span class="text-xs font-bold text-purple-400">0</span>';
+      return h + '</div>';
+    }
+
+    const RULES = {
+      missing_add: { rule: 'Անհայտ գումարելին գտնելու համար <b>գումարից հանում ենք հայտնի գումարելին</b>։', kid: c => `Ունենք ${c.y}, պետք է դառնա ${c.x}։ Քանի՞սն են պակասում՝ <b>${c.x} − ${c.y}</b>` },
+      missing_sub: { rule: 'Անհայտ հանելին գտնելու համար <b>նվազելիից հանում ենք տարբերությունը</b>։', kid: c => `Կար ${c.x}, մնաց ${c.y}։ Քանի՞սը պակասեց՝ <b>${c.x} − ${c.y}</b>` },
+      missing_minuend: { rule: 'Անհայտ նվազելին գտնելու համար <b>տարբերությանը գումարում ենք հանելին</b>։', kid: c => `Մնաց ${c.x}, պակասեց ${c.y}։ Սկզբում ավելի շատ էր՝ <b>${c.x} + ${c.y}</b>` },
+      diff: { rule: 'Քանիսո՞վ է մի թիվը մեծ մյուսից՝ իմանալու համար <b>մեծ թվից հանում ենք փոքրը</b>։', kid: c => `<b>${c.x} − ${c.y}</b>` }
+    };
+
+    function strategyHtml(core, emoji, reveal) {
+      const { op, x, y, res } = core;
+      const L = [];
+      const R = v => reveal ? `<b class="text-green-600">${v}</b>` : '<b class="text-pink-600">?</b>';
+      // keep "25 − 5 = 20" on one line on narrow phones
+      const nwrap = s => s.replace(/(\d+(?:\s[=+−]\s(?:<b[^>]*>)?[\d?]+(?:<\/b>)?)+)/g, '<span class="whitespace-nowrap">$1</span>');
+      const steps = arr => `<div class="step flex flex-col gap-1">${arr.map((s, i) => `<div>${i + 1}) ${nwrap(s)}</div>`).join('')}</div>`;
+
+      if (op === 'add') {
+        if (isCross('add', x, y)) {
+          let a = x, b = y;
+          if (a < b) { [a, b] = [b, a]; L.push(`<div>🔄 Ավելի հեշտ է սկսել մեծ թվից՝ <b>${a} + ${b}</b>։ Գումարելիների տեղերը փոխելուց գումարը չի փոխվում։</div>`); }
+          L.push('<div>✨ <b>Լրացնենք մինչև կլոր տասնյակ</b></div>');
+          const st = []; let cur = a; const bT = Math.floor(b / 10) * 10, bO = b % 10;
+          if (bT > 0) { st.push(`Սկզբում ավելացնենք տասնյակները՝ ${cur} + ${bT} = <b>${cur + bT}</b>`); cur += bT; }
+          const toTen = 10 - cur % 10, rem = bO - toTen, round = cur + toTen;
+          if (rem > 0) st.push(`${bO}-ը բաժանենք երկու մասի՝ ${bO} = ${toTen} + ${rem}`);
+          st.push(`Լրացնենք մինչև ${rem > 0 ? round : 'կլոր տասնյակ'}՝ ${cur} + ${toTen} = ${rem > 0 ? `<b>${round}</b>` : R(res)}`);
+          if (rem > 0) st.push(`Ավելացնենք մնացածը՝ ${round} + ${rem} = ${R(res)}`);
+          L.push(steps(st));
+          if (a + b <= 20) L.push(`<div class="step">${renderBlocks(a, emoji)}<span class="font-bold text-pink-500">+</span>${renderBlocks(b, emoji)}</div>`);
+        } else if (x < 10 && y < 10) {
+          L.push(`<div class="step">${renderBlocks(x, emoji)}<span class="font-bold text-pink-500">+</span>${renderBlocks(y, emoji)}<div>Հաշվի՛ր բոլորը միասին՝ ${x} + ${y} = ${R(res)}</div></div>`);
+        } else {
+          const xT = Math.floor(x / 10), yT = Math.floor(y / 10), xO = x % 10, yO = y % 10;
+          L.push('<div>🧩 <b>Տասնյակները գումարենք տասնյակներին, միավորները՝ միավորներին</b></div>');
+          L.push(`<div class="step text-xs sm:text-sm flex flex-col gap-1">
+            <div><b>${x}</b> = ${xT} տասնյակ + ${xO} միավոր ${renderBlocks(x, emoji)}</div>
+            <div><b>${y}</b> = ${yT} տասնյակ + ${yO} միավոր ${renderBlocks(y, emoji)}</div>
+            <div class="pt-1 border-t border-purple-100 font-bold">Տասնյակներ՝ ${xT * 10} + ${yT * 10} = ${(xT + yT) * 10}<br/>Միավորներ՝ ${xO} + ${yO} = ${xO + yO}<br/>Միասին՝ ${(xT + yT) * 10} + ${xO + yO} = ${R(res)}</div></div>`);
+        }
+      } else {
+        const yT = Math.floor(y / 10), yO = y % 10;
+        if (isCross('sub', x, y)) {
+          L.push('<div>✨ <b>Իջնենք մինչև կլոր տասնյակ</b></div>');
+          const st = []; let cur = x;
+          if (yT > 0) { st.push(`Սկզբում հանենք տասնյակները՝ ${cur} − ${yT * 10} = <b>${cur - yT * 10}</b>`); cur -= yT * 10; }
+          const down = cur % 10;
+          if (down > 0) {
+            const rem = yO - down, round = cur - down;
+            st.push(`${yO}-ը բաժանենք երկու մասի՝ ${yO} = ${down} + ${rem}`);
+            st.push(`Իջնենք մինչև ${round}՝ ${cur} − ${down} = <b>${round}</b>`);
+            st.push(`Հանենք մնացածը՝ ${round} − ${rem} = ${R(res)}`);
           } else {
-            html = `<div class="equation-text">${c} <span>=</span> ${a} <span class="op-symbol">+</span> <span class="unknown-box">?</span></div>`;
-            praise = `Ճի՛շտ է․ ${c}-ը կազմված է ${a}-ից և ${ans}-ից։`;
+            st.push(`${cur}-ից ${yO} հանելու համար մեկ տասնյակը բաժանենք 10 միավորի՝ ${cur} = ${cur - 10} + 10`);
+            st.push(`10 − ${yO} = <b>${10 - yO}</b>`);
+            st.push(`${cur - 10} + ${10 - yO} = ${R(res)}`);
           }
-          meta = { kind: 'missing_add', known: a, total: c, ans, op: 'sub', a: c, b: a };
-        } else if (form === 3) {
-          // a - ? = c
-          a = randInt(Math.min(4, maxR), maxR);
-          c = randInt(0, a);
-          ans = a - c;
-          html = `<div class="equation-text">${a} <span class="op-symbol">−</span> <span class="unknown-box">?</span> <span>=</span> ${c}</div>`;
-          praise = `Ճի՛շտ է․ ${a}-ից ${ans} հանելիս մնում է ${c}։`;
-          meta = { kind: 'missing_sub', start: a, remain: c, ans, op: 'sub', a: a, b: c };
+          L.push(steps(st));
         } else {
-          // ? - b = c (անհայտ նվազելի)
-          ans = randInt(Math.min(4, maxR), maxR);
-          b = randInt(1, ans);
-          c = ans - b;
-          html = `<div class="equation-text"><span class="unknown-box">?</span> <span class="op-symbol">−</span> ${b} <span>=</span> ${c}</div>`;
-          praise = `Ապրե՛ս․ անհայտ նվազելին ${ans} է, որովհետև ${ans} − ${b} = ${c}։`;
-          meta = { kind: 'missing_minuend', subtrahend: b, remain: c, ans, op: 'add', a: c, b: b };
-        }
-
-        return {
-          topic: 'missing',
-          badge: '❓ Անհայտ թիվ',
-          isCompare: false,
-          readText: null,
-          stageHtml: html,
-          answer: ans,
-          options: buildSmartOptions(ans, maxR, meta),
-          praise,
-          meta
-        };
-      }
-
-      function genCompare(maxR) {
-        const useExpr = Math.random() < 0.6;
-        let leftVal, rightVal, leftStr, rightStr;
-
-        if (!useExpr) {
-          leftVal = randInt(0, maxR);
-          rightVal = Math.random() < 0.2 ? leftVal : randInt(0, maxR);
-          leftStr = String(leftVal);
-          rightStr = String(rightVal);
-        } else {
-          const isAdd = Math.random() < 0.55;
-          if (isAdd) {
-            leftVal = randInt(2, maxR);
-            const x = randInt(1, leftVal - 1);
-            const y = leftVal - x;
-            leftStr = `${x} + ${y}`;
-          } else {
-            const x = randInt(2, maxR);
-            const y = randInt(1, x - 1);
-            leftVal = x - y;
-            leftStr = `${x} − ${y}`;
-          }
-          const delta = pick([-3, -2, -1, 0, 0, 1, 2, 3]);
-          rightVal = Math.max(0, Math.min(maxR, leftVal + delta));
-          rightStr = String(rightVal);
-        }
-
-        const ans = leftVal < rightVal ? '<' : (leftVal > rightVal ? '>' : '=');
-        const wordRel = ans === '<' ? 'փոքր է' : (ans === '>' ? 'մեծ է' : 'հավասար է');
-        const praise = ans === '='
-          ? `Ճի՛շտ համեմատեցիր․ երկու կողմերն էլ հավասար են ${leftVal}-ի։`
-          : `Ճի՛շտ համեմատեցիր․ ${leftVal}-ը ${wordRel} ${rightVal}-ից։`;
-
-        return {
-          topic: 'compare',
-          badge: '⚖️ Համեմատություն',
-          isCompare: true,
-          readText: null,
-          stageHtml: `<div class="equation-text"><span>${leftStr}</span> <span class="compare-circle">?</span> <span>${rightStr}</span></div>`,
-          answer: ans,
-          options: ['<', '=', '>'],
-          praise,
-          meta: { kind: 'compare', leftStr, rightStr, leftVal, rightVal, ans }
-        };
-      }
-
-      function genWordProblem(maxR) {
-        const p1 = Math.random() < 0.55 ? PEOPLE[0] : pick(PEOPLE);
-        const p2 = pick(PEOPLE.filter(p => p.nom !== p1.nom));
-        const obj = pick(OBJECTS);
-        const ani = pick(ANIMALS);
-
-        const maxType = maxR >= 20 ? 6 : 5;
-        const type = randInt(1, maxType);
-
-        let text = '', ans = 0, emoji = obj.emoji, praise = '', meta = {};
-
-        if (type === 1) {
-          // 1. Total
-          ans = randInt(Math.min(4, maxR), maxR);
-          const a = randInt(1, ans - 1);
-          const b = ans - a;
-          text = `${p1.nom} ուներ <b>${a}</b> ${obj.name}։ ${p2.nom} ${p1.dat} նվիրեց ևս <b>${b}</b> ${obj.name}։ Քանի՞ ${obj.name} ունեցավ ${p1.nom}։`;
-          praise = `Ապրե՛ս․ ${a}-ին ${b} գումարելիս ${p1.nom} ունեցավ ${ans} ${obj.name}։`;
-          meta = { kind: 'arith', op: 'add', a, b, ans, emoji: obj.emoji, isCross: (a % 10) + (b % 10) >= 10 };
-        } else if (type === 2) {
-          // 2. Remainder
-          const a = randInt(Math.min(4, maxR), maxR);
-          const b = randInt(1, a - 1);
-          ans = a - b;
-          text = `${p1.nom} ուներ <b>${a}</b> ${obj.name}։ Նա <b>${b}</b> ${obj.name} նվիրեց ${p2.dat}։ Քանի՞ ${obj.name} մնաց ${p1.gen} մոտ։`;
-          praise = `Ճի՛շտ է․ ${a}-ից ${b} նվիրելուց հետո մնաց ${ans} ${obj.name}։`;
-          meta = { kind: 'arith', op: 'sub', a, b, ans, emoji: obj.emoji, isCross: (a % 10) < (b % 10) };
-        } else if (type === 3) {
-          // 3. How many more needed
-          const c = randInt(Math.min(5, maxR), maxR);
-          const a = randInt(1, c - 1);
-          ans = c - a;
-          text = `${p1.nom} ուներ <b>${a}</b> ${obj.name}։ Քանի՞ ${obj.name} էլ պետք է նրան նվիրեն, որ ունենա <b>${c}</b> ${obj.name}։`;
-          praise = `Գտա՛ր պակասող ${ans}-ը․ ${a}-ն ու ${ans}-ը միասին ${c} են։`;
-          meta = { kind: 'missing_add', known: a, total: c, ans, op: 'sub', a: c, b: a, emoji: obj.emoji };
-        } else if (type === 4) {
-          // 4. How many left/gone
-          emoji = ani.emoji;
-          const a = randInt(Math.min(5, maxR), maxR);
-          const b = randInt(1, a - 1);
-          ans = a - b;
-          text = `Մարգագետնում խաղում էին <b>${a}</b> ${ani.name}։ Մի քանիսը վազեցին տուն, մնացին <b>${b}</b>-ը։ Քանի՞ ${ani.name} գնաց տուն։`;
-          praise = `Ճի՛շտ է․ տուն գնաց ${ans} ${ani.name}, որովհետև ${a} − ${b} = ${ans}։`;
-          meta = { kind: 'missing_sub', start: a, remain: b, ans, op: 'sub', a: a, b: b, emoji: ani.emoji };
-        } else if (type === 5) {
-          // 5. Difference comparison (Քանիսո՞վ ավելի / պակաս)
-          const big = randInt(Math.min(5, maxR), maxR);
-          const small = randInt(1, big - 1);
-          ans = big - small;
-          const askMore = Math.random() < 0.5;
-          text = askMore
-            ? `${p1.nom} ունի <b>${big}</b> ${obj.name}, իսկ ${p2.nom}՝ <b>${small}</b> ${obj.name}։ Քանիսո՞վ ավելի ${obj.name} ունի ${p1.nom}։`
-            : `${p1.nom} ունի <b>${big}</b> ${obj.name}, իսկ ${p2.nom}՝ <b>${small}</b> ${obj.name}։ Քանիսո՞վ պակաս ${obj.name} ունի ${p2.nom}։`;
-          praise = `Ապրե՛ս․ տարբերությունը գտնելու համար ${big}-ից հանում ենք ${small} և ստանում ${ans}։`;
-          meta = { kind: 'arith', op: 'sub', a: big, b: small, ans, emoji: obj.emoji, isCross: (big % 10) < (small % 10) };
-        } else {
-          // 6. Simple two-step word problem (20 / 50)
-          const a = randInt(4, Math.min(18, maxR - 6));
-          const b = randInt(2, Math.min(9, maxR - a));
-          const mid = a + b;
-          const c = randInt(1, Math.min(8, mid - 1));
-          ans = mid - c;
-          text = `${p1.nom} ուներ <b>${a}</b> ${obj.name}։ ${p2.nom} նրան տվեց ևս <b>${b}</b> ${obj.name}, իսկ հետո ${p1.nom} <b>${c}</b>-ը նվիրեց։ Քանի՞ ${obj.name} մնաց ${p1.gen} մոտ։`;
-          praise = `Հրաշալի՛ է․ նախ ${a} + ${b} = ${mid}, ապա ${mid} − ${c} = ${ans}։`;
-          meta = { kind: 'twostep', a, b, mid, c, ans, emoji: obj.emoji };
-        }
-
-        const plainText = text.replace(/<[^>]+>/g, '');
-        return {
-          topic: 'word',
-          badge: `${emoji} Խնդիր`,
-          isCompare: false,
-          readText: plainText,
-          stageHtml: `<div class="word-problem-box">${text}</div>`,
-          answer: ans,
-          options: buildSmartOptions(ans, maxR, meta),
-          praise,
-          meta
-        };
-      }
-
-      function nextProblemObject() {
-        // Check spaced retry queue first
-        for (let i = 0; i < state.retryQueue.length; i++) {
-          state.retryQueue[i].wait -= 1;
-        }
-        const readyIdx = state.retryQueue.findIndex(item => item.wait <= 0);
-        if (readyIdx !== -1) {
-          const item = state.retryQueue.splice(readyIdx, 1)[0];
-          return item.question;
-        }
-
-        let m = state.mode;
-        if (m === 'mixed') {
-          const r = Math.random();
-          if (r < 0.34) m = 'arithmetic';
-          else if (r < 0.56) m = 'missing';
-          else if (r < 0.72) m = 'compare';
-          else m = 'word';
-        }
-
-        if (m === 'arithmetic') return genArithmetic(state.maxRange);
-        if (m === 'missing') return genMissing(state.maxRange);
-        if (m === 'compare') return genCompare(state.maxRange);
-        return genWordProblem(state.maxRange);
-      }
-
-      /* ============================================================
-         8. RICH VISUAL EXPLANATIONS (TEN-FRAME, NUMBER LINE, BASE-10, COLUMN)
-         ============================================================ */
-      function renderTenFrameHtml(a, b) {
-        const need = 10 - a;
-        const rem = b - need;
-        let f1 = '';
-        for (let i = 0; i < 10; i++) {
-          if (i < a) f1 += `<div class="tf-cell">⭐</div>`;
-          else f1 += `<div class="tf-cell moved-in">🌟</div>`;
-        }
-        let f2 = '';
-        for (let i = 0; i < 10; i++) {
-          f2 += `<div class="tf-cell">${i < rem ? '🌟' : ''}</div>`;
-        }
-        return `
-          <div class="step-card">
-            <div style="font-weight:800; color:#6d28d9;">✨ Լրացնենք տասնյակը (10-վանդակ)․</div>
-            <div class="ten-frames-wrap">
-              <div class="ten-frame" aria-label="Առաջին տասնյակ">${f1}</div>
-              <div class="ten-frame" aria-label="Երկրորդ շրջանակ">${f2}</div>
-            </div>
-            <div style="font-size:13.5px; font-weight:700; text-align:center;">
-              ${b}-ից <b>${need}</b> աստղիկը տեղափոխվեց ${a}-ի մոտ և լրացրեց <b>10</b>-ը, մնաց <b>${rem}</b>-ը։<br/>
-              <span style="color:#be185d;">${a} + ${need} = 10</span> → <span style="color:#15803d;">10 + ${rem} = ${a + b}</span>
-            </div>
-          </div>
-        `;
-      }
-
-      function renderCrossedSubtractionHtml(a, b, emoji) {
-        const icon = emoji || '🌸';
-        let html = '<div class="icon-groups">';
-        for (let g = 0; g < a; g += 5) {
-          html += '<div class="five-group">';
-          for (let i = g; i < Math.min(g + 5, a); i++) {
-            const isCrossed = i >= (a - b);
-            html += `<span class="sub-icon ${isCrossed ? 'crossed' : ''}">${icon}</span>`;
-          }
-          html += '</div>';
-        }
-        html += '</div>';
-        return `
-          <div class="step-card">
-            <div style="font-weight:800; color:#6d28d9;">✖ Ջնջում ենք ${b} հատը․</div>
-            ${html}
-            <div style="font-size:13.5px; font-weight:700;">Կար <b>${a}</b>, ջնջեցինք <b>${b}</b>, մնաց <b style="color:#15803d;">${a - b}</b>։</div>
-          </div>
-        `;
-      }
-
-      function renderNumberLineSubHtml(a, b) {
-        const ans = a - b;
-        const toTen = a - 10;
-        const rest = b - toTen;
-        // SVG coordinates: ans at x=45, 10 at x=180, a at x=315
-        return `
-          <div class="step-card">
-            <div style="font-weight:800; color:#6d28d9;">〰️ Թվային առանցքով հետ քայլենք․</div>
-            <svg class="numline-svg" viewBox="0 0 360 95" xmlns="http://www.w3.org/2000/svg">
-              <line x1="20" y1="68" x2="340" y2="68" stroke="#7c3aed" stroke-width="3" stroke-linecap="round" />
-              <circle cx="45" cy="68" r="6" fill="#16a34a" />
-              <circle cx="180" cy="68" r="6" fill="#f59e0b" />
-              <circle cx="315" cy="68" r="6" fill="#db2777" />
-              <path d="M 315 62 Q 248 12 183 60" fill="none" stroke="#db2777" stroke-width="2.5" stroke-dasharray="4 2" />
-              <path d="M 177 62 Q 112 12 48 60" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="4 2" />
-              <text x="248" y="25" text-anchor="middle" font-size="14" font-weight="800" fill="#be185d">−${toTen}</text>
-              <text x="112" y="25" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d">−${rest}</text>
-              <text x="45" y="88" text-anchor="middle" font-size="15" font-weight="900" fill="#15803d">${ans}</text>
-              <text x="180" y="88" text-anchor="middle" font-size="15" font-weight="900" fill="#b45309">10</text>
-              <text x="315" y="88" text-anchor="middle" font-size="15" font-weight="900" fill="#be185d">${a}</text>
-            </svg>
-            <div style="font-size:13.5px; font-weight:700; text-align:center;">
-              1) ${a} − ${toTen} = <b>10</b> &nbsp;|&nbsp; 2) 10 − ${rest} = <b style="color:#15803d;">${ans}</b>
-            </div>
-          </div>
-        `;
-      }
-
-      function renderBase10Blocks(n) {
-        const tens = Math.floor(n / 10);
-        const ones = n % 10;
-        let html = '<div class="base10-row">';
-        for (let t = 0; t < tens; t++) {
-          html += '<span class="ten-rod" title="1 տասնյակ (10 վանդակ)">';
-          for (let c = 0; c < 10; c++) html += '<span class="ten-rod-cell"></span>';
-          html += '</span>';
-        }
-        for (let g = 0; g < ones; g += 5) {
-          html += '<span class="unit-group">';
-          for (let i = g; i < Math.min(g + 5, ones); i++) html += '<span class="unit-cube"></span>';
-          html += '</span>';
-        }
-        if (n === 0) html += '<span style="font-size:12px; color:#94a3b8;">(0)</span>';
-        html += '</div>';
-        return html;
-      }
-
-      function renderColumnMethod(a, b, op, ans) {
-        const isAdd = op === 'add';
-        const carry = isAdd && ((a % 10) + (b % 10) >= 10);
-        const borrow = !isAdd && ((a % 10) < (b % 10));
-        const topNote = carry ? '<div class="col-carry">+1&nbsp;&nbsp;</div>' : (borrow ? '<div class="col-carry">·&nbsp;&nbsp;</div>' : '');
-        return `
-          <div style="text-align:center;">
-            <div style="font-size:12px; font-weight:800; color:#64748b; margin-bottom:4px;">Սյունակով գրառում</div>
-            <div class="column-math">
-              ${topNote}
-              <div>&nbsp;${String(a).padStart(2, '\u00A0')}</div>
-              <div>${isAdd ? '+' : '−'}${String(b).padStart(2, '\u00A0')}</div>
-              <div class="col-line"></div>
-              <div style="color:#15803d;">&nbsp;${String(ans).padStart(2, '\u00A0')}</div>
-            </div>
-          </div>
-        `;
-      }
-
-      function buildHintHtml(q) {
-        const m = q.meta;
-        if (m.kind === 'compare') {
-          return `<div class="step-card">🔍 Նախ հաշվի՛ր երկու կողմերի արժեքները, ապա համեմատի՛ր․ որ թիվն է ավելի մեծ։</div>`;
-        }
-        if (m.kind === 'twostep') {
-          return `<div class="step-card">🧩 Սա երկու քայլով խնդիր է․<br/>1) Նախ գումարի՛ր <b>${m.a} + ${m.b}</b>։<br/>2) Հետո ստացած թվից հանի՛ր <b>${m.c}</b>։</div>`;
-        }
-        if (m.kind === 'missing_add') {
-          return `<div class="step-card">🔍 Անհայտ <b>գումարելին</b> գտնելու համար գումարից հանում ենք հայտնի գումարելին․<br/><b style="color:#be185d;">${m.total} − ${m.known} = ?</b></div>`;
-        }
-        if (m.kind === 'missing_sub') {
-          return `<div class="step-card">🔍 Անհայտ <b>հանելին</b> (քանիսն են գնացել) գտնելու համար նվազելիից հանում ենք տարբերությունը․<br/><b style="color:#be185d;">${m.start} − ${m.remain} = ?</b></div>`;
-        }
-        if (m.kind === 'missing_minuend') {
-          return `<div class="step-card">🔍 Անհայտ <b>նվազելին</b> գտնելու համար տարբերությանը գումարում ենք հանելին․<br/><b style="color:#be185d;">${m.remain} + ${m.subtrahend} = ?</b></div>`;
-        }
-        if (m.op === 'add') {
-          if (m.a < 10 && m.b < 10 && m.a + m.b > 10) {
-            return `<div class="step-card">💡 <b>${m.a}</b>-ին քանի՞սն է պակասում, որ դառնա <b>10</b>։ Ավելացրո՛ւ այդքանը, հետո՝ մնացածը։</div>`;
-          }
-          return `<div class="step-card">💡 Գումարի՛ր տասնյակները տասնյակներին, իսկ միավորները՝ միավորներին։ ${renderBase10Blocks(m.a)} ${renderBase10Blocks(m.b)}</div>`;
-        }
-        // Subtraction hint
-        if (m.a >= 10 && m.b >= 10 && (m.a % 10) < (m.b % 10)) {
-          return `<div class="step-card">💡 Միավորը փոքր է, ուստի նախ հանի՛ր տասնյակը (<b>${Math.floor(m.b / 10) * 10}</b>), հետո՝ միավորը (<b>${m.b % 10}</b>)։</div>`;
-        }
-        return `<div class="step-card">💡 <b>${m.a}</b>-ից պակասեցրո՛ւ <b>${m.b}</b>-ով։ ${renderBase10Blocks(m.a)}</div>`;
-      }
-
-      function buildFullExplanationHtml(q) {
-        const m = q.meta;
-        if (m.kind === 'compare') {
-          return `
-            <div class="eq-highlight">${m.leftStr} = ${m.leftVal} &nbsp; | &nbsp; ${m.rightStr} = ${m.rightVal}</div>
-            <div class="step-card">Քանի որ <b>${m.leftVal} ${m.ans} ${m.rightVal}</b>, ճիշտ նշանն է <b style="color:#15803d; font-size:18px;">${m.ans}</b>։</div>
-          `;
-        }
-        if (m.kind === 'twostep') {
-          return `
-            <div class="step-card">
-              <div><b>Քայլ 1․</b> ${m.a} + ${m.b} = <b>${m.mid}</b></div>
-              <div><b>Քայլ 2․</b> ${m.mid} − ${m.c} = <b style="color:#15803d;">${m.ans}</b></div>
-            </div>
-          `;
-        }
-
-        let intro = '';
-        let op = m.op, a = m.a, b = m.b, ans = m.ans;
-
-        if (m.kind === 'missing_add') {
-          intro = `<div class="eq-highlight">Անհայտ գումարելի․ ${m.total} − ${m.known} = ${m.ans}</div>`;
-        } else if (m.kind === 'missing_sub') {
-          intro = `<div class="eq-highlight">Անհայտ հանելի․ ${m.start} − ${m.remain} = ${m.ans}</div>`;
-        } else if (m.kind === 'missing_minuend') {
-          intro = `<div class="eq-highlight">Անհայտ նվազելի․ ${m.remain} + ${m.subtrahend} = ${m.ans}</div>`;
-        } else {
-          intro = `<div class="eq-highlight">${a} ${op === 'add' ? '+' : '−'} ${b} = ${ans}</div>`;
-        }
-
-        // Single-digit addition crossing 10 -> Animated Ten-Frame
-        if (op === 'add' && a > 0 && a < 10 && b > 0 && b < 10 && a + b > 10) {
-          return intro + renderTenFrameHtml(a, b);
-        }
-
-        // Single-digit subtraction -> Crossed-out icons grouped in 5s
-        if (op === 'sub' && a <= 10 && b > 0) {
-          return intro + renderCrossedSubtractionHtml(a, b, m.emoji);
-        }
-
-        // Subtraction crossing 10 (e.g. 14 - 6) -> SVG Number Line
-        if (op === 'sub' && a > 10 && a < 20 && b < 10 && (a % 10) < b) {
-          return intro + renderNumberLineSubHtml(a, b);
-        }
-
-        // Two-digit addition with carry (e.g. 27 + 18)
-        if (op === 'add' && (a >= 10 || b >= 10)) {
-          const aT = Math.floor(a / 10) * 10, aO = a % 10;
-          const bT = Math.floor(b / 10) * 10, bO = b % 10;
-          const tSum = aT + bT, oSum = aO + bO;
-          return intro + `
-            <div class="step-card">
-              <div><b>Տասնյակներ և միավորներ․</b></div>
-              <div>${a}: ${renderBase10Blocks(a)}</div>
-              <div>${b}: ${renderBase10Blocks(b)}</div>
-              <div style="border-top:1px solid #ede9fe; padding-top:6px;">
-                Տասնյակներ՝ ${aT} + ${bT} = <b>${tSum}</b><br/>
-                Միավորներ՝ ${aO} + ${bO} = <b>${oSum}</b><br/>
-                Միասին՝ ${tSum} + ${oSum} = <b style="color:#15803d;">${ans}</b>
-              </div>
-              ${renderColumnMethod(a, b, 'add', ans)}
-            </div>
-          `;
-        }
-
-        // Two-digit subtraction with borrowing (e.g. 42 - 17)
-        if (op === 'sub' && a >= 10 && (a % 10) < (b % 10)) {
-          const bT = Math.floor(b / 10) * 10;
-          const bO = b % 10;
-          const afterT = a - bT;
-          const toRound = afterT % 10;
-          const roundVal = afterT - toRound;
-          const remO = bO - toRound;
-          return intro + `
-            <div class="step-card">
-              <div><b>Քայլ առ քայլ (տասնյակը «քանդելով»)․</b></div>
-              ${bT > 0 ? `<div>1) ${a} − ${bT} = <b>${afterT}</b></div>` : ''}
-              <div>${bT > 0 ? '2' : '1'}) ${afterT} − ${toRound} = <b>${roundVal}</b></div>
-              <div>${bT > 0 ? '3' : '2'}) ${roundVal} − ${remO} = <b style="color:#15803d;">${ans}</b></div>
-              ${renderColumnMethod(a, b, 'sub', ans)}
-            </div>
-          `;
-        }
-
-        // Default clean visual
-        return intro + `
-          <div class="step-card">
-            <div>Արդյունքը՝ <b style="color:#15803d; font-size:16px;">${ans}</b></div>
-            ${renderBase10Blocks(ans)}
-          </div>
-        `;
-      }
-
-      /* ============================================================
-         9. DIAGNOSTIC FEEDBACK ANALYZER
-         ============================================================ */
-      function diagnoseWrongAttempt(q, chosen) {
-        if (q.isCompare) {
-          return 'Ուշադի՛ր համեմատիր երկու կողմերը և փորձիր մեկ անգամ էլ։';
-        }
-        const ans = q.answer;
-        const m = q.meta;
-
-        // Classic borrowing error (e.g. 42 - 17 -> 35)
-        if (m.op === 'sub' && m.a >= 10 && m.b >= 10 && (m.a % 10) < (m.b % 10)) {
-          const borrowErr = (Math.floor(m.a / 10) - Math.floor(m.b / 10)) * 10 + Math.abs((m.a % 10) - (m.b % 10));
-          if (chosen === borrowErr) {
-            return 'Ուշադի՛ր․ միավորը փոքր է, պետք է 1 տասնյակ «քանդել» և ավելացնել միավորներին։';
-          }
-        }
-
-        // Sign confusion
-        if (typeof m.a === 'number' && typeof m.b === 'number') {
-          if (m.op === 'sub' && chosen === m.a + m.b) {
-            return 'Ուշադի՛ր նայիր նշանին․ այստեղ հանում է (−), թիվը պետք է փոքրանա։';
-          }
-          if (m.op === 'add' && chosen === Math.abs(m.a - m.b)) {
-            return 'Ուշադի՛ր նայիր նշանին․ այստեղ գումարում է (+), թիվը պետք է մեծանա։';
-          }
-        }
-
-        if (Math.abs(chosen - ans) === 1) {
-          return 'Շատ մոտ էիր, Սոնա․ ընդամենը 1-ով տարբերվեց, մեկ անգամ էլ հաշվի՛ր։';
-        }
-        if (Math.abs(chosen - ans) === 10) {
-          return 'Ուշադի՛ր ստուգիր տասնյակները․ 1 տասնյակով տարբերվեց։';
-        }
-        if (m.op === 'add' && m.a < 10 && m.b < 10 && m.a + m.b > 10) {
-          return `${m.a}-ին քանի՞սն է պակասում, որ դառնա 10։ Փորձիր մեկ անգամ էլ։`;
-        }
-        return 'Ոչինչ, Սոնա՛, նայիր հուշմանը և փորձիր մեկ անգամ էլ։';
-      }
-
-      /* ============================================================
-         10. UI RENDERING & GAME LOOP
-         ============================================================ */
-      const BTN_COLORS = ['ans-rose', 'ans-violet', 'ans-teal', 'ans-blue'];
-
-      function updateHeaderUI() {
-        el.starsCount.textContent = state.stars;
-        el.streakCount.textContent = state.streak;
-        el.soundToggleBtn.textContent = state.soundOn ? '🔊' : '🔇';
-
-        let rank = '👑 Թագուհի Սոնա';
-        if (state.stars >= 80) rank = '👑 Ոսկե Թագուհի';
-        else if (state.stars >= 50) rank = '👑 Թվերի Թագուհի';
-        else if (state.stars >= 25) rank = '👑 Աստղերի Թագուհի';
-        else if (state.stars >= 10) rank = '👑 Իմաստուն Թագուհի';
-        el.rankBadge.textContent = rank;
-
-        // Round progress bar
-        el.roundLabel.textContent = `Փուլ ${Math.min(state.roundIndex + 1, ROUND_SIZE)}/${ROUND_SIZE}`;
-        el.roundSlots.innerHTML = '';
-        for (let i = 0; i < ROUND_SIZE; i++) {
-          const slot = document.createElement('div');
-          slot.className = 'round-slot';
-          if (i < state.roundResults.length) {
-            if (state.roundResults[i] === 'ok') {
-              slot.classList.add('done-ok');
-              slot.textContent = '⭐';
-            } else {
-              slot.classList.add('done-miss');
-              slot.textContent = '•';
-            }
-          } else if (i === state.roundIndex) {
-            slot.classList.add('current');
-          }
-          el.roundSlots.appendChild(slot);
-        }
-      }
-
-      function clearAutoAdvance() {
-        if (state.autoTimer) {
-          clearTimeout(state.autoTimer);
-          state.autoTimer = null;
-        }
-        el.autoBarWrap.classList.add('hidden');
-        el.autoBarFill.style.transition = 'none';
-        el.autoBarFill.style.width = '0%';
-      }
-
-      function startAutoAdvance() {
-        clearAutoAdvance();
-        el.autoBarWrap.classList.remove('hidden');
-        el.autoBarFill.style.transition = 'none';
-        el.autoBarFill.style.width = '0%';
-        void el.autoBarFill.offsetWidth;
-        el.autoBarFill.style.transition = 'width 1.6s linear';
-        el.autoBarFill.style.width = '100%';
-        state.autoTimer = setTimeout(() => {
-          advanceQuestion();
-        }, 1650);
-      }
-
-      function renderQuestion() {
-        clearAutoAdvance();
-        state.currentQ = nextProblemObject();
-        state.attempts = 0;
-        state.resolved = false;
-
-        const q = state.currentQ;
-        el.qBadge.textContent = q.badge;
-        el.qStage.innerHTML = q.stageHtml;
-        el.explainBox.classList.add('hidden');
-        el.postActions.classList.add('hidden');
-        el.hintBtn.classList.remove('hidden');
-
-        if (q.readText) el.readBtn.classList.remove('hidden');
-        else el.readBtn.classList.add('hidden');
-
-        el.optionsGrid.className = q.isCompare ? 'options-grid compare-grid' : 'options-grid';
-        el.optionsGrid.innerHTML = '';
-
-        q.options.forEach((opt, idx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `ans-btn ${BTN_COLORS[idx % BTN_COLORS.length]}`;
-          btn.textContent = opt;
-          btn.dataset.val = String(opt);
-          btn.addEventListener('click', () => handleAnswer(btn, opt));
-          el.optionsGrid.appendChild(btn);
-        });
-
-        updateHeaderUI();
-      }
-
-      function recordTopicStat(topic, isOk) {
-        if (!state.stats[topic]) return;
-        state.stats[topic].total += 1;
-        if (isOk) state.stats[topic].ok += 1;
-      }
-
-      function handleAnswer(btn, chosen) {
-        if (state.resolved) return;
-        const q = state.currentQ;
-        const isCorrect = chosen === q.answer;
-        state.attempts += 1;
-
-        if (isCorrect) {
-          state.resolved = true;
-          vibrate(35);
-          sfx.correct();
-
-          // Disable all buttons, highlight correct
-          el.optionsGrid.querySelectorAll('.ans-btn').forEach(b => {
-            b.disabled = true;
-            if (b === btn) b.classList.add('state-correct');
-            else if (!b.classList.contains('state-wrong-disabled')) b.classList.add('state-faded');
-          });
-
-          el.hintBtn.classList.add('hidden');
-          el.postActions.classList.remove('hidden');
-
-          // Praise
-          if (state.attempts === 2) {
-            el.sonaSpeech.textContent = 'Ապրե՛ս, Սոնա, որ չհանձնվեցիր ու գտար ճիշտ պատասխանը։';
-          } else {
-            el.sonaSpeech.textContent = q.praise;
-          }
-
-          // Stats & adaptive difficulty
-          recordTopicStat(q.topic, true);
-          state.streak += 1;
-          if (state.streak > state.bestStreak) state.bestStreak = state.streak;
-          state.consecCorrect += 1;
-          state.consecMissed = 0;
-          if (state.consecCorrect >= 5) {
-            state.adaptiveTier = 1;
-          }
-          state.roundResults.push('ok');
-          state.roundStars += 1;
-
-          // Star-to-Crown arc animation -> increment star on arrival
-          animateStarToCrown(btn, () => {
-            state.stars += 1;
-            saveState();
-            updateHeaderUI();
-          });
-
-          startAutoAdvance();
-        } else {
-          // Wrong attempt
-          vibrate([30, 40, 30]);
-          sfx.wrong();
-
-          if (state.attempts === 1) {
-            // 1st wrong attempt: disable ONLY clicked button, show diagnostic feedback + hint
-            btn.disabled = true;
-            btn.classList.add('state-wrong-disabled');
-            el.sonaSpeech.textContent = diagnoseWrongAttempt(q, chosen);
-
-            el.explainIcon.textContent = '💡';
-            el.explainTitle.textContent = 'Հուշում Սոնայի համար';
-            el.explainBody.innerHTML = buildHintHtml(q);
-            el.explainBox.classList.remove('hidden');
-          } else {
-            // 2nd wrong attempt: resolve, reveal correct, auto-open full explanation, NO auto-advance
-            state.resolved = true;
-            el.optionsGrid.querySelectorAll('.ans-btn').forEach(b => {
-              b.disabled = true;
-              if (b.dataset.val === String(q.answer)) b.classList.add('state-correct');
-              else if (b === btn) b.classList.add('state-wrong-disabled');
-              else b.classList.add('state-faded');
-            });
-
-            el.hintBtn.classList.add('hidden');
-            el.postActions.classList.remove('hidden');
-            el.sonaSpeech.textContent = 'Արի միասին նայենք բացատրությանը, Սոնա ջան, հաջորդ անգամ անպայման կգտնես։';
-
-            recordTopicStat(q.topic, false);
-            state.streak = 0;
-            state.consecCorrect = 0;
-            state.consecMissed += 1;
-            if (state.consecMissed >= 2) state.adaptiveTier = 0;
-            state.roundResults.push('miss');
-
-            // Schedule spaced retry 3–5 questions later
-            state.retryQueue.push({ question: q, wait: randInt(3, 5) });
-
-            saveState();
-            updateHeaderUI();
-
-            el.explainIcon.textContent = '📖';
-            el.explainTitle.textContent = 'Քայլ առ քայլ բացատրություն';
-            el.explainBody.innerHTML = buildFullExplanationHtml(q);
-            el.explainBox.classList.remove('hidden');
+          const xT = Math.floor(x / 10), xO = x % 10;
+          L.push(`<div class="step"><div>Ունենք <b>${x}</b>, ջնջում ենք <b>${y}</b>-ը ✖</div>${renderBlocks(x, emoji, yT, yO)}<div>Հաշվի՛ր մնացածը՝ ${x} − ${y} = ${R(res)}</div></div>`);
+          if (x >= 10 && y >= 10) {
+            L.push(`<div class="step text-xs sm:text-sm font-bold">Տասնյակներ՝ ${xT * 10} − ${yT * 10} = ${(xT - yT) * 10}<br/>Միավորներ՝ ${xO} − ${yO} = ${xO - yO}<br/>Միասին՝ ${(xT - yT) * 10} + ${xO - yO} = ${R(res)}</div>`);
           }
         }
       }
+      return L.join('');
+    }
 
-      function advanceQuestion() {
-        clearAutoAdvance();
-        state.roundIndex += 1;
-        if (state.roundIndex >= ROUND_SIZE) {
-          // Show Royal Celebration Modal
-          sfx.win();
-          vibrate([60, 50, 60, 50, 120]);
-          launchConfetti();
-          el.roundSummaryText.textContent = `Այս փուլում դու հավաքեցիր ${state.roundStars} ⭐ (${ROUND_SIZE}-ից)։ Ընդամենը ունես ${state.stars} ⭐։`;
-          el.roundModal.classList.remove('hidden');
-        } else {
-          renderQuestion();
+    function compareHtml(q, reveal) {
+      const { L, R, lVal, rVal, lExpr } = q.cmp;
+      const out = [];
+      if (!reveal) {
+        out.push('<div>🐊 Կոկորդիլոսը բերանը միշտ բացում է դեպի <b>մեծ</b> թիվը՝ <b>5 &gt; 3</b>, <b>3 &lt; 5</b>։ Եթե թվերը հավասար են՝ <b>=</b>։</div>');
+        if (lExpr) out.push(`<div class="step">Սկզբում հաշվի՛ր՝ <b>${lExpr} = ?</b></div>`);
+        out.push('<div class="step">Համեմատի՛ր նախ <b>տասնյակները</b>, իսկ եթե հավասար են՝ <b>միավորները</b>։</div>');
+        return out.join('');
+      }
+      if (lExpr) out.push(`<div class="step">Սկզբում հաշվենք՝ ${lExpr} = <b>${lVal}</b></div>`);
+      const lT = Math.floor(lVal / 10), rT = Math.floor(rVal / 10), lO = lVal % 10, rO = rVal % 10;
+      if (lVal === rVal) out.push(`<div class="step">${lVal}-ը և ${rVal}-ը նույն թիվն են։</div>`);
+      else if (lT !== rT) out.push(`<div class="step">Համեմատենք տասնյակները՝ ${lVal}-ում <b>${lT}</b> տասնյակ է, ${rVal}-ում՝ <b>${rT}</b>։ ${renderBlocks(lVal)}${renderBlocks(rVal)}</div>`);
+      else out.push(`<div class="step">Տասնյակները հավասար են (${lT}), համեմատենք միավորները՝ <b>${lO}</b> և <b>${rO}</b>։ ${renderBlocks(lVal)}${renderBlocks(rVal)}</div>`);
+      out.push(`<div class="font-extrabold text-green-600 text-lg text-center">${L} ${q.answer === '>' ? '&gt;' : q.answer === '<' ? '&lt;' : '='} ${R} 🌟</div>`);
+      return out.join('');
+    }
+
+    function buildExplanationHtml(q, isHint) {
+      if (q.kind === 'cmp') return compareHtml(q, !isHint);
+      const emoji = q.itemEmoji || '🌸';
+      const c = q.core, lines = [];
+      if (isHint) {
+        if (!q.rule) lines.push(`<div>👉 Պետք է <b>${c.op === 'add' ? 'գումարել' : 'հանել'}</b>՝ <span class="font-extrabold text-pink-600">${c.x} ${c.op === 'add' ? '+' : '−'} ${c.y}</span></div>`);
+      } else {
+        lines.push(`<div class="bg-pink-50 border border-pink-200 rounded-xl px-3 py-2 font-extrabold text-pink-700 text-center text-base">${q.equation}</div>`);
+      }
+      if (q.rule) {
+        const r = RULES[q.rule];
+        lines.push(`<div>📏 ${r.rule}</div><div class="step">${r.kid(c)}${isHint ? ' = <b class="text-pink-600">?</b>' : ''}</div>`);
+      }
+      lines.push(strategyHtml(c, emoji, !isHint));
+      if (!isHint) lines.push(`<div class="font-extrabold text-green-600 text-lg text-center">Պատասխան՝ ${q.answer} 🌟</div>`);
+      return lines.join('');
+    }
+
+    function classifyError(q, chosen) {
+      if (q.kind === 'cmp') return 'cmp';
+      const v = Number(chosen), c = q.core;
+      if (digitwiseError(c) === v) return 'digit';
+      if (Math.abs(v - q.answer) === 1) return 'off1';
+      if (Math.abs(v - q.answer) === 10) return 'off10';
+      if (v === opConfusion(c)) return c.op === 'sub' ? 'needSub' : 'needAdd';
+      return 'generic';
+    }
+
+    /* ---------- 10. FLOW ---------- */
+    const OPTION_STYLES = ['btn-pink', 'btn-lavender', 'btn-sky', 'btn-mint'];
+    let autoTimer = null;
+
+    function cancelAutoNext() {
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+      el.nextFill.style.transition = 'none'; el.nextFill.style.width = '0%';
+    }
+    function startAutoNext(ms) {
+      cancelAutoNext();
+      void el.nextFill.offsetWidth;
+      el.nextFill.style.transition = `width ${ms}ms linear`; el.nextFill.style.width = '100%';
+      autoTimer = setTimeout(() => { autoTimer = null; renderQuestion(); }, ms);
+    }
+
+    function renderQuestion() {
+      cancelAutoNext();
+      if (state.session.length >= SESSION_LEN) state.session = [];
+      const q = state.current = generateQuestion();
+      state.attempts = 0; state.locked = false;
+
+      el.questionTag.textContent = (q.isReview ? '🔁 Կրկնենք · ' : '') + q.tag;
+      el.questionDisplay.innerHTML = q.displayHtml;
+      if (q.category === 'word' || q.kind === 'cmp') { el.questionEmojiBanner.textContent = q.emoji; el.questionEmojiBanner.classList.remove('hidden'); }
+      else el.questionEmojiBanner.classList.add('hidden');
+      el.speakBtn.classList.toggle('hidden', !(q.speakText && hyVoice));
+
+      el.postAnswerActions.classList.add('hidden'); el.postAnswerActions.classList.remove('flex');
+      el.explanationBox.classList.add('hidden');
+      el.hintBtn.classList.remove('hidden');
+
+      const isCmp = q.kind === 'cmp';
+      el.optionsGrid.className = `grid ${isCmp ? 'grid-cols-3' : 'grid-cols-2'} gap-3 sm:gap-4 mt-1`;
+      el.optionsGrid.innerHTML = '';
+      q.options.forEach((val, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.dataset.val = String(val);
+        b.className = `option-btn btn-3d ${OPTION_STYLES[i % 4]} min-h-[68px] sm:min-h-[76px] rounded-2xl ${isCmp ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl'} font-extrabold flex items-center justify-center`;
+        b.textContent = String(val);
+        b.setAttribute('aria-label', isCmp ? ({ '>': 'մեծ է', '<': 'փոքր է', '=': 'հավասար է' })[val] : String(val));
+        b.addEventListener('click', () => handleOptionClick(b));
+        el.optionsGrid.appendChild(b);
+      });
+      renderProgress();
+    }
+
+    function handleOptionClick(btn) {
+      if (state.locked || btn.disabled) return;
+      const q = state.current;
+      const chosen = btn.dataset.val;
+      if (chosen === String(q.answer)) { finalize(btn, state.attempts === 0 ? 'first' : 'second'); return; }
+
+      state.attempts++;
+      btn.disabled = true; btn.classList.add('btn-option-wrong');
+      buzz(60);
+      if (state.attempts === 1 && state.streak > 0) { state.streak = 0; updateHeaderUI(); }
+      if (state.attempts === 1) {
+        sounds.wrong();
+        setSonaMessage(ERROR_MSG[classifyError(q, chosen)]);
+        showExplanation(true);
+      } else {
+        finalize(null, 'miss');
+      }
+    }
+
+    function finalize(btn, outcome) {
+      state.locked = true;
+      const q = state.current;
+      el.optionsGrid.querySelectorAll('.option-btn').forEach(b => {
+        b.disabled = true;
+        if (b.dataset.val === String(q.answer)) b.classList.add('btn-option-correct');
+        else if (!b.classList.contains('btn-option-wrong')) b.classList.add('btn-option-dim');
+      });
+      el.hintBtn.classList.add('hidden');
+      el.postAnswerActions.classList.remove('hidden'); el.postAnswerActions.classList.add('flex');
+
+      // Stats, stars, streak
+      const s = state.stats[q.category]; s.n++; s[outcome]++;
+      if (outcome !== 'miss') state.stars++;
+      if (outcome === 'first') { state.streak++; if (state.streak > state.bestStreak) state.bestStreak = state.streak; }
+      else state.streak = 0;
+      state.session.push(outcome);
+      if (outcome !== 'first' && !q.isReview && state.reviewQueue.length < 5) state.reviewQueue.push({ q, due: 3 });
+
+      // Adaptive level (ranges 20 and 50)
+      let levelMsg = null;
+      const R = state.maxRange;
+      if (R > 10) {
+        const rec = state.recent[R]; rec.push(outcome); if (rec.length > 6) rec.shift();
+        if (state.levels[R] === 1 && rec.length >= 5 && rec.slice(-5).every(o => o === 'first')) {
+          state.levels[R] = 2; state.recent[R] = [];
+          levelMsg = 'Սոնա ջան, դու այնքան լավ ես հաշվում, որ անցնում ենք դժվար մակարդակի 🌳👑';
+        } else if (state.levels[R] === 2 && rec.slice(-3).filter(o => o === 'miss').length >= 2) {
+          state.levels[R] = 1; state.recent[R] = [];
+          levelMsg = 'Արի մի քիչ էլ վարժվենք հեշտ խնդիրներով, հետո նորից կանցնենք դժվարին 🌱';
         }
       }
+      saveState(); updateHeaderUI(); renderProgress();
 
-      function startNewRound() {
-        state.roundIndex = 0;
-        state.roundResults = [];
-        state.roundStars = 0;
-        el.roundModal.classList.add('hidden');
-        el.sonaSpeech.textContent = 'Նոր փուլը սկսվեց, Թագուհի Սոնա՛։ Հաջողություն 👑';
-        renderQuestion();
+      if (outcome === 'first') { setSonaMessage(pickRandom(CORRECT)); buzz([30, 40, 30]); }
+      else if (outcome === 'second') { setSonaMessage(pickRandom(SECOND_TRY)); buzz(30); }
+      else { setSonaMessage(pickRandom(MISS)); sounds.wrong(); showExplanation(false); }
+      if (levelMsg) setSonaMessage(levelMsg);
+
+      if (state.session.length >= SESSION_LEN) { showSessionEnd(); return; }
+      if (outcome === 'first' && state.streak % 5 === 0) {
+        sounds.fanfare(); launchConfetti();
+        showModal('👑🎉🌟', 'Կեցցե՛ս, թագուհի Սոնա՛', `Դու անընդմեջ ${state.streak} խնդիր լուծեցիր առաջին փորձից։ Քո աստղիկները դարձան ${state.stars} ⭐`, 'Շարունակել խաղը ✨');
+        return;
       }
+      if (outcome === 'first') { sounds.correct(); el.explanationBox.classList.add('hidden'); startAutoNext(levelMsg ? 3200 : 1800); }
+      else if (outcome === 'second') sounds.soft();
+    }
 
-      /* ============================================================
-         11. WEB SPEECH API READER FOR WORD PROBLEMS
-         ============================================================ */
-      function readCurrentProblem() {
-        const q = state.currentQ;
-        if (!q || !q.readText) return;
-        if (!('speechSynthesis' in window)) {
-          el.sonaSpeech.textContent = 'Այս սարքում ձայնային ընթերցումը հասանելի չէ։';
-          return;
-        }
-        window.speechSynthesis.cancel();
-        const voices = window.speechSynthesis.getVoices();
-        const hyVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('hy'));
-        if (!hyVoice) {
-          el.sonaSpeech.textContent = 'Հայերեն ձայնը տեղադրված չէ այս բրաուզերում, կարող ես կարդալ մեծերի օգնությամբ 📖';
-          return;
-        }
-        const utter = new SpeechSynthesisUtterance(q.readText);
-        utter.voice = hyVoice;
-        utter.lang = 'hy-AM';
-        utter.rate = 0.9;
-        window.speechSynthesis.speak(utter);
-      }
+    function showSessionEnd() {
+      const f = state.session.filter(o => o === 'first').length;
+      const sc = state.session.filter(o => o === 'second').length;
+      sounds.fanfare(); launchConfetti();
+      let text = `${SESSION_LEN} խնդրից ${f}-ը լուծեցիր առաջին փորձից ⭐`;
+      if (sc) text += `, ${sc}-ը՝ երկրորդ փորձից 💪`;
+      text += '։ Ժամանակն է մի փոքր հանգստանալու կամ խաղալու ևս 10 խնդիր։';
+      showModal('🏰👑✨', f >= 8 ? 'Հիանալի՜ էր, թագուհի Սոնա՛' : 'Ապրե՛ս, Սոնա ջան', text, 'ԵՒս 10 խնդիր ✨');
+    }
 
-      /* ============================================================
-         12. HIDDEN PARENT CORNER (1.5s LONG-PRESS ON CROWN/PORTRAIT)
-         ============================================================ */
-      let pressTimer = null;
+    function showModal(emoji, title, text, btnText) {
+      cancelAutoNext();
+      el.milestoneEmoji.textContent = emoji; el.milestoneTitle.textContent = title;
+      el.milestoneText.textContent = text; el.closeMilestoneBtn.textContent = btnText;
+      el.milestoneModal.classList.remove('hidden');
+      setTimeout(() => el.closeMilestoneBtn.focus(), 50);
+    }
 
-      function startParentPress() {
-        clearTimeout(pressTimer);
-        pressTimer = setTimeout(() => {
-          openParentModal();
-        }, 1500);
-      }
+    function showExplanation(isHint) {
+      el.explanationIcon.textContent = isHint ? '💡' : '📖';
+      el.explanationTitle.textContent = isHint ? 'Հուշում Սոնայի համար' : 'Բացատրություն';
+      el.explanationContent.innerHTML = buildExplanationHtml(state.current, isHint);
+      el.explanationBox.classList.remove('hidden');
+    }
 
-      function cancelParentPress() {
-        clearTimeout(pressTimer);
-      }
+    /* ---------- 11. READ ALOUD (only if an Armenian voice exists) ---------- */
+    let hyVoice = null;
+    function findVoice() {
+      try {
+        hyVoice = speechSynthesis.getVoices().find(v => /^hy/i.test(v.lang)) || null;
+        if (state.current) el.speakBtn.classList.toggle('hidden', !(state.current.speakText && hyVoice));
+      } catch (e) { hyVoice = null; }
+    }
+    if ('speechSynthesis' in window) { findVoice(); try { speechSynthesis.onvoiceschanged = findVoice; } catch (e) {} }
+    el.speakBtn.addEventListener('click', () => {
+      const q = state.current; if (!q || !q.speakText || !hyVoice) return;
+      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(q.speakText); u.voice = hyVoice; u.lang = hyVoice.lang; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) {}
+    });
 
-      el.parentLongPressArea.addEventListener('pointerdown', startParentPress);
-      el.parentLongPressArea.addEventListener('pointerup', cancelParentPress);
-      el.parentLongPressArea.addEventListener('pointerleave', cancelParentPress);
-      el.parentLongPressArea.addEventListener('pointercancel', cancelParentPress);
-
-      function openParentModal() {
-        state.resetConfirmPending = false;
-        el.resetProgressBtn.textContent = 'Զրոյացնել տվյալները';
-
-        document.querySelectorAll('.diff-pill').forEach(b => {
-          b.classList.toggle('active', b.dataset.diff === state.diffMode);
-        });
-
-        el.parentStatsList.innerHTML = '';
-        Object.keys(TOPICS).forEach(key => {
-          const st = state.stats[key] || { ok: 0, total: 0 };
-          const pct = st.total > 0 ? Math.round((st.ok / st.total) * 100) : null;
-          const isWeak = st.total >= 3 && pct < 70;
-          const row = document.createElement('div');
-          row.className = `parent-stat-row ${isWeak ? 'weak' : ''}`;
-          row.innerHTML = `
-            <span>${TOPICS[key]} ${isWeak ? '⚠️' : ''}</span>
-            <span>${st.total > 0 ? `${st.ok}/${st.total} (${pct}%)` : 'Դեռ չկա'}</span>
-          `;
-          el.parentStatsList.appendChild(row);
-        });
-
-        el.parentModal.classList.remove('hidden');
-      }
-
-      /* ============================================================
-         13. EVENT LISTENERS
-         ============================================================ */
-      document.querySelectorAll('.range-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          sfx.tap();
-          state.maxRange = Number(btn.dataset.range);
-          document.querySelectorAll('.range-pill').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          renderQuestion();
-        });
+    /* ---------- 12. PARENT PANEL ---------- */
+    function renderParentStats() {
+      const rows = CATS.map(c => {
+        const s = state.stats[c];
+        const pct = s.n ? Math.round(s.first / s.n * 100) : null;
+        return { c, s, pct };
       });
+      const weak = rows.filter(r => r.s.n >= 5).sort((a, b) => a.pct - b.pct)[0];
+      const lvlTxt = r => r === 10 ? '—' : (state.levels[r] === 1 ? '🌱 Հեշտ' : '🌳 Դժվար');
+      el.parentStats.innerHTML = `
+        <div class="grid grid-cols-2 gap-2 mb-3">
+          <div class="step"><div class="text-xs text-purple-600">Աստղիկներ</div><div class="font-extrabold text-lg">⭐ ${state.stars}</div></div>
+          <div class="step"><div class="text-xs text-purple-600">Լավագույն շարք</div><div class="font-extrabold text-lg">🔥 ${state.bestStreak}</div></div>
+        </div>
+        <table class="w-full text-sm">
+          <thead><tr class="text-xs text-purple-600 text-left"><th class="py-1 font-bold">Տեսակ</th><th class="py-1 font-bold text-right">Լուծված</th><th class="py-1 font-bold text-right">1-ին փորձից</th><th class="py-1 font-bold text-right">Չստացված</th></tr></thead>
+          <tbody>${rows.map(r => `<tr class="border-t border-purple-100"><td class="py-1.5 pr-2">${CAT_NAMES[r.c]}</td><td class="py-1.5 text-right">${r.s.n}</td><td class="py-1.5 text-right font-bold">${r.pct === null ? '—' : r.pct + '%'}</td><td class="py-1.5 text-right">${r.s.miss}</td></tr>`).join('')}</tbody>
+        </table>
+        <p class="mt-2 text-xs text-purple-700">Մակարդակներ՝ մինչև 20 — ${lvlTxt(20)}, մինչև 50 — ${lvlTxt(50)}։ Մակարդակը փոխվում է ինքնաբերաբար (5 անընդմեջ ճիշտից հետո՝ վեր), կամ սեղմեք 🌱/🌳 կոճակին։</p>
+        ${weak ? `<p class="mt-2 text-sm font-bold text-rose-700">Ամենաշատ դժվարությունը՝ «${CAT_NAMES[weak.c]}» (${weak.pct}% առաջին փորձից)։</p>` : ''}`;
+    }
+    let pressTimer = null;
+    const startPress = () => {
+      clearTimeout(pressTimer);
+      el.parentBtn.textContent = '⏳ Պահեք…';
+      pressTimer = setTimeout(() => { pressTimer = null; el.parentBtn.textContent = '⚙️ Ծնողների համար — սեղմած պահեք'; renderParentStats(); resetArmed = false; el.resetBtn.textContent = 'Զրոյացնել աստղերն ու վիճակագրությունը'; el.parentModal.classList.remove('hidden'); }, 900);
+    };
+    const endPress = () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; el.parentBtn.textContent = '⚙️ Ծնողների համար — սեղմած պահեք'; } };
+    el.parentBtn.addEventListener('pointerdown', startPress);
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => el.parentBtn.addEventListener(ev, endPress));
+    el.parentBtn.addEventListener('contextmenu', e => e.preventDefault());
+    el.closeParentBtn.addEventListener('click', () => el.parentModal.classList.add('hidden'));
+    el.parentModal.addEventListener('click', e => { if (e.target === el.parentModal) el.parentModal.classList.add('hidden'); });
+    let resetArmed = false;
+    el.resetBtn.addEventListener('click', () => {
+      if (!resetArmed) { resetArmed = true; el.resetBtn.textContent = 'Համոզվա՞ծ եք։ Սեղմեք ևս մեկ անգամ'; return; }
+      resetArmed = false;
+      state.stars = 0; state.streak = 0; state.bestStreak = 0; state.stats = blankStats();
+      state.levels = { 10: 1, 20: 1, 50: 1 }; state.recent = { 10: [], 20: [], 50: [] };
+      saveState(); updateHeaderUI(); renderParentStats();
+      el.resetBtn.textContent = 'Զրոյացված է ✓';
+    });
 
-      document.querySelectorAll('.mode-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          sfx.tap();
-          state.mode = btn.dataset.mode;
-          document.querySelectorAll('.mode-pill').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          renderQuestion();
-        });
-      });
+    /* ---------- 13. EVENTS ---------- */
+    function syncPills() {
+      document.querySelectorAll('.range-pill').forEach(b => b.classList.toggle('pill-active', Number(b.dataset.range) === state.maxRange));
+      document.querySelectorAll('.mode-pill').forEach(b => b.classList.toggle('pill-active', b.dataset.mode === state.mode));
+    }
+    document.querySelectorAll('.range-pill').forEach(btn => btn.addEventListener('click', () => {
+      sounds.click(); state.maxRange = Number(btn.dataset.range); state.reviewQueue = [];
+      syncPills(); saveState(); updateHeaderUI(); renderQuestion();
+    }));
+    document.querySelectorAll('.mode-pill').forEach(btn => btn.addEventListener('click', () => {
+      sounds.click(); state.mode = btn.dataset.mode; state.reviewQueue = [];
+      syncPills(); saveState(); renderQuestion();
+    }));
+    el.levelChip.addEventListener('click', () => {
+      sounds.click();
+      const R = state.maxRange; state.levels[R] = state.levels[R] === 1 ? 2 : 1; state.recent[R] = [];
+      saveState(); updateHeaderUI();
+      setSonaMessage(state.levels[R] === 2 ? 'Դժվար մակարդակ 🌳 Հիմա կլինեն տասնյակով անցումներ' : 'Հեշտ մակարդակ 🌱');
+      if (!state.locked && state.attempts === 0) renderQuestion();
+    });
+    el.hintBtn.addEventListener('click', () => { sounds.click(); setSonaMessage(pickRandom(HINT)); showExplanation(true); });
+    el.explainBtn.addEventListener('click', () => { sounds.click(); cancelAutoNext(); showExplanation(false); });
+    el.nextQuestionBtn.addEventListener('click', () => { sounds.click(); renderQuestion(); });
+    el.soundToggleBtn.addEventListener('click', () => { state.soundOn = !state.soundOn; saveState(); updateHeaderUI(); if (state.soundOn) sounds.click(); });
+    el.closeMilestoneBtn.addEventListener('click', () => { sounds.click(); el.milestoneModal.classList.add('hidden'); renderQuestion(); });
 
-      document.querySelectorAll('.diff-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          sfx.tap();
-          state.diffMode = btn.dataset.diff;
-          document.querySelectorAll('.diff-pill').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          saveState();
-        });
-      });
+    /* ---------- 14. INIT ---------- */
+    loadState();
+    syncPills();
+    updateHeaderUI();
+    initSonaAvatar();
+    setSonaMessage(pickRandom(WELCOME));
+    renderQuestion();
 
-      el.soundToggleBtn.addEventListener('click', () => {
-        state.soundOn = !state.soundOn;
-        saveState();
-        updateHeaderUI();
-        if (state.soundOn) sfx.tap();
-      });
-
-      el.hintBtn.addEventListener('click', () => {
-        sfx.tap();
-        el.explainIcon.textContent = '💡';
-        el.explainTitle.textContent = 'Հուշում Սոնայի համար';
-        el.explainBody.innerHTML = buildHintHtml(state.currentQ);
-        el.explainBox.classList.remove('hidden');
-      });
-
-      el.explainBtn.addEventListener('click', () => {
-        sfx.tap();
-        clearAutoAdvance(); // Pause auto-advance so Sona can read/watch explanation
-        el.explainIcon.textContent = '📖';
-        el.explainTitle.textContent = 'Քայլ առ քայլ բացատրություն';
-        el.explainBody.innerHTML = buildFullExplanationHtml(state.currentQ);
-        el.explainBox.classList.remove('hidden');
-      });
-
-      el.nextBtn.addEventListener('click', () => {
-        sfx.tap();
-        advanceQuestion();
-      });
-
-      el.readBtn.addEventListener('click', () => {
-        sfx.tap();
-        readCurrentProblem();
-      });
-
-      el.newRoundBtn.addEventListener('click', () => {
-        sfx.tap();
-        startNewRound();
-      });
-
-      el.closeParentBtn.addEventListener('click', () => {
-        sfx.tap();
-        el.parentModal.classList.add('hidden');
-      });
-
-      el.resetProgressBtn.addEventListener('click', () => {
-        if (!state.resetConfirmPending) {
-          state.resetConfirmPending = true;
-          el.resetProgressBtn.textContent = 'Սեղմիր ևս մեկ անգամ՝ հաստատելու համար';
-          return;
-        }
-        state.stars = 0;
-        state.streak = 0;
-        state.bestStreak = 0;
-        Object.keys(state.stats).forEach(k => { state.stats[k] = { ok: 0, total: 0 }; });
-        saveState();
-        updateHeaderUI();
-        openParentModal();
-      });
-
-      /* ============================================================
-         14. BOOTSTRAP
-         ============================================================ */
-      loadState();
-      updateHeaderUI();
-      renderQuestion();
-    })();
+    if (location.hash === '#selftest') {
+      window.__sona = { state, generateQuestion, buildExplanationHtml, classifyError, renderQuestion };
+    }
+  })();
   </script>
 </body>
 </html>
