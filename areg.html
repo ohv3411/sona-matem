@@ -3,39 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#fff7ed" />
+  <meta name="theme-color" content="#e11d48" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Արեգի ուրախ աբակը և տորթերը 🎂🧮</title>
+  <title>Արեգի և Սպայդերմենի Սուպեր Աբակը 🎂🕷️</title>
 
+  <!-- Noto Sans Armenian Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
+    /* =========================================================================
+       1. THEME TOKENS & ANDROID 100dvh FIXED VIEWPORT
+       ========================================================================= */
     :root {
-      --bg1: #fff9ec;
-      --bg2: #fef2f8;
-      --bg3: #eef7ff;
-      --ink: #2b2142;
-      --card: rgba(255, 255, 255, 0.94);
-      --border: #f5d7b2;
-      --wood1: #c97a3a;
-      --wood2: #8c481c;
-      --wood-dark: #5c2d0f;
-      --beam: #6b3410;
+      --spidey-red: #e11d48;
+      --spidey-red-dark: #9f1239;
+      --spidey-blue: #1d4ed8;
+      --spidey-blue-dark: #1e3a8a;
+      --spidey-dark: #1e1b4b;
       --gold1: #fde047;
       --gold2: #f59e0b;
-      --accent: #ff6b6b;
-      --green1: #4ade80;
-      --green2: #16a34a;
-      --blue1: #38bdf8;
-      --blue2: #2563eb;
-      --purple1: #c084fc;
-      --purple2: #7c3aed;
-      --pink1: #f472b6;
-      --pink2: #db2777;
-      --orange1: #fb923c;
-      --orange2: #ea580c;
+      --gold-dark: #b45309;
+      --bg1: #fff5f7;
+      --bg2: #eff6ff;
+      --bg3: #fffbeb;
+      --card: rgba(255, 255, 255, 0.96);
+      --wood1: #c2410c;
+      --wood2: #7c2d12;
+      --bead-red: linear-gradient(180deg, #ff4d6d 0%, #e11d48 62%, #9f1239 100%);
+      --bead-blue: linear-gradient(180deg, #38bdf8 0%, #1d4ed8 62%, #172554 100%);
+      --bead-gold: linear-gradient(180deg, #fde047 0%, #f59e0b 62%, #b45309 100%);
     }
 
     * {
@@ -43,6 +41,7 @@
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     html, body {
@@ -52,9 +51,10 @@
       height: 100dvh;
       max-height: 100dvh;
       overflow: hidden;
+      overscroll-behavior: none;
       font-family: 'Noto Sans Armenian', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: linear-gradient(165deg, var(--bg1) 0%, var(--bg2) 52%, var(--bg3) 100%);
-      color: var(--ink);
+      color: var(--spidey-dark);
       touch-action: manipulation;
     }
 
@@ -69,21 +69,37 @@
       z-index: 120;
     }
 
-    /* Main Android-first 100dvh shell */
+    /* Subtle SVG Spider-Web corner overlays */
+    .web-corner {
+      position: fixed;
+      width: 125px;
+      height: 125px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.28;
+    }
+    .web-tr { top: 0; right: 0; }
+    .web-bl { bottom: 0; left: 0; transform: rotate(180deg); }
+
+    /* Main Android mobile container */
     .app {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 520px;
+      max-width: 500px;
       height: 100dvh;
+      max-height: 100dvh;
       margin: 0 auto;
-      padding: max(6px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom));
+      padding: max(6px, env(safe-area-inset-top)) 9px max(7px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
+      overflow: hidden;
     }
 
-    /* 1. TOP BAR */
+    /* =========================================================================
+       2. TOP BAR
+       ========================================================================= */
     .topbar {
       flex: 0 0 auto;
       display: flex;
@@ -91,47 +107,40 @@
       justify-content: space-between;
       gap: 6px;
       background: var(--card);
-      border: 2px solid #fde68a;
+      border: 2px solid #fca5a5;
       border-radius: 18px;
       padding: 5px 8px;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.12);
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.12);
     }
 
-    .topbar-left {
+    .topbar-left, .topbar-right {
       display: flex;
       align-items: center;
       gap: 6px;
-      min-width: 0;
     }
 
     .pill-stat {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 13px;
       font-weight: 900;
       font-size: 14px;
       border: 2px solid transparent;
       cursor: pointer;
-      transition: transform 0.12s ease;
+      transition: transform 0.12s;
     }
-    .pill-stat:active { transform: scale(0.93); }
-    .pill-star { background: #fef9c3; border-color: #fde047; color: #92400e; }
-    .pill-gift { background: #fdf2f8; border-color: #fbcfe8; color: #be185d; }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .pill-stat:active { transform: scale(0.92); }
+    .pill-star { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+    .pill-gift { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
 
     .icon-btn {
       width: 36px;
       height: 36px;
       border-radius: 12px;
-      border: 2px solid #e9d5ff;
-      background: #faf5ff;
+      border: 2px solid #fecdd3;
+      background: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -141,31 +150,33 @@
     }
     .icon-btn:active { transform: scale(0.9); }
 
-    /* 2. AREG HERO + 5-STAR ADVENTURE TRACK */
+    /* =========================================================================
+       3. HERO BAR (AREG AVATAR + 5-STAR TRACK)
+       ========================================================================= */
     .hero {
       flex: 0 0 auto;
       display: flex;
       align-items: center;
       gap: 10px;
       background: var(--card);
-      border: 2px solid #fed7aa;
+      border: 2px solid #fecdd3;
       border-radius: 22px;
       padding: 6px 10px;
-      box-shadow: 0 5px 14px rgba(234, 88, 12, 0.1);
+      box-shadow: 0 5px 14px rgba(225, 29, 72, 0.1);
     }
 
     .avatar-ring {
       position: relative;
-      width: 62px;
-      height: 62px;
-      flex: 0 0 62px;
+      width: 60px;
+      height: 60px;
+      flex: 0 0 60px;
       border-radius: 50%;
       padding: 3px;
-      background: conic-gradient(from 0deg, #fde047, #fb923c, #f472b6, #38bdf8, #4ade80, #fde047);
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background: conic-gradient(from 0deg, var(--spidey-red), var(--gold1), var(--spidey-blue), #fb7185, var(--spidey-red));
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.34);
+      cursor: pointer;
     }
-    .avatar-ring.pop { animation: avatarPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .avatar-ring.pop { animation: avatarPop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1); }
     @keyframes avatarPop {
       0% { transform: scale(1); }
       40% { transform: scale(1.16) rotate(-5deg); }
@@ -178,21 +189,15 @@
       height: 100%;
       border-radius: 50%;
       overflow: hidden;
-      background: #fef3c7;
+      background: #eff6ff;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
     }
-    .avatar-inner img {
+    .avatar-inner img, .avatar-inner svg {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
-    }
-    .avatar-inner svg {
-      width: 100%;
-      height: 100%;
       display: block;
     }
 
@@ -204,19 +209,12 @@
       gap: 4px;
     }
 
-    .hero-msg-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
     .hero-msg {
       margin: 0;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
-      line-height: 1.25;
-      color: var(--ink);
+      line-height: 1.24;
+      color: var(--spidey-dark);
       overflow: hidden;
       text-overflow: ellipsis;
       display: -webkit-box;
@@ -224,13 +222,12 @@
       -webkit-box-orient: vertical;
     }
 
-    /* 5-star path to treasure chest */
     .track {
       display: flex;
       align-items: center;
       gap: 4px;
-      background: #fffbeb;
-      border: 1.5px solid #fde68a;
+      background: #fff5f5;
+      border: 1.5px solid #fecdd3;
       border-radius: 12px;
       padding: 3px 7px;
     }
@@ -239,34 +236,63 @@
       text-align: center;
       font-size: 17px;
       line-height: 1;
-      filter: grayscale(1) opacity(0.32);
+      filter: grayscale(1) opacity(0.3);
       transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s;
     }
     .track-star.lit {
       filter: none;
-      transform: scale(1.14);
+      transform: scale(1.15);
     }
     .track-chest {
       font-size: 19px;
       line-height: 1;
-      margin-left: 2px;
+      animation: chestIdle 2.2s ease-in-out infinite;
     }
-    .track-chest.ready { animation: chestWiggle 0.7s infinite; }
+    .track-chest.ready { animation: chestWiggle 0.65s infinite; }
+    @keyframes chestIdle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
     @keyframes chestWiggle {
-      0%,100% { transform: rotate(0) scale(1); }
-      25% { transform: rotate(-10deg) scale(1.15); }
-      75% { transform: rotate(10deg) scale(1.15); }
+      0%, 100% { transform: rotate(0) scale(1); }
+      25% { transform: rotate(-12deg) scale(1.18); }
+      75% { transform: rotate(12deg) scale(1.18); }
     }
 
-    /* 3. MAIN STAGE CARD */
+    /* =========================================================================
+       4. SWINGING SPIDER-MAN SVG ANIMATION
+       ========================================================================= */
+    .spidey-swinger {
+      position: fixed;
+      top: -20px;
+      left: -130px;
+      width: 115px;
+      height: 145px;
+      pointer-events: none;
+      z-index: 115;
+      opacity: 0;
+    }
+    .spidey-swinger.swing-active {
+      animation: spideyArc 1.35s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+    }
+    @keyframes spideyArc {
+      0%   { opacity: 1; transform: translate(0, 0) rotate(22deg) scale(0.9); }
+      35%  { opacity: 1; transform: translate(42vw, 22vh) rotate(-8deg) scale(1.05); }
+      70%  { opacity: 1; transform: translate(82vw, 10vh) rotate(-24deg) scale(1); }
+      100% { opacity: 0; transform: translate(122vw, -12vh) rotate(-35deg) scale(0.85); }
+    }
+
+    /* =========================================================================
+       5. MAIN STAGE CARD
+       ========================================================================= */
     .stage-card {
       flex: 1 1 auto;
       min-height: 0;
       background: var(--card);
-      border: 2.5px solid #e9d5ff;
-      border-radius: 26px;
-      padding: 8px 10px 10px;
-      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.11);
+      border: 2.5px solid #fca5a5;
+      border-radius: 24px;
+      padding: 8px 10px 9px;
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.1);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -286,12 +312,13 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: #f3e8ff;
-      color: #6b21a8;
+      background: #ffe4e6;
+      color: #9f1239;
       border-radius: 999px;
       padding: 4px 11px;
       font-size: 12.5px;
       font-weight: 800;
+      border: 1.5px solid #fecdd3;
     }
 
     .stage-tools {
@@ -310,14 +337,14 @@
       border: 2px solid #fcd34d;
       background: #fef3c7;
       color: #92400e;
+      font-family: inherit;
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
     }
     .tool-pill:active { transform: scale(0.93); }
-    .tool-pill.blue { border-color: #7dd3fc; background: #e0f2fe; color: #0369a1; }
+    .tool-pill.blue { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
 
-    /* Interactive visual area */
     .visual-zone {
       flex: 1 1 auto;
       min-height: 0;
@@ -329,7 +356,7 @@
       overflow: hidden;
     }
 
-    /* ----- BIRTHDAY CAKE & CANDLES MODE ----- */
+    /* ----- MODE 1: SPIDER-MAN BIRTHDAY CAKE & CANDLES ----- */
     .cake-wrap {
       width: 100%;
       height: 100%;
@@ -337,48 +364,38 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      position: relative;
     }
     .cake-svg {
       width: 100%;
-      max-width: 340px;
+      max-width: 335px;
       height: 100%;
-      max-height: 235px;
+      max-height: 228px;
       overflow: visible;
     }
-    .candle-hit {
-      cursor: pointer;
-    }
+    .candle-hit { cursor: pointer; }
     .candle-flame {
       transform-box: fill-box;
       transform-origin: center bottom;
-      animation: flameFlicker 0.6s ease-in-out infinite alternate;
+      animation: flameFlicker 0.55s ease-in-out infinite alternate;
     }
     @keyframes flameFlicker {
       0% { transform: scale(1, 1) rotate(-3deg); }
-      50% { transform: scale(1.07, 0.94) rotate(2deg); }
-      100% { transform: scale(0.96, 1.08) rotate(-2deg); }
+      50% { transform: scale(1.08, 0.94) rotate(2deg); }
+      100% { transform: scale(0.95, 1.09) rotate(-2deg); }
     }
-    .candle-blown .candle-flame {
-      display: none;
-    }
-    .candle-smoke {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .candle-blown .candle-smoke {
-      animation: puffUp 0.9s ease-out forwards;
-    }
+    .candle-blown .candle-flame { display: none; }
+    .candle-smoke { opacity: 0; pointer-events: none; }
+    .candle-blown .candle-smoke { animation: puffUp 0.85s ease-out forwards; }
     @keyframes puffUp {
       0% { opacity: 0.95; transform: translateY(0) scale(0.6); }
-      100% { opacity: 0; transform: translateY(-22px) scale(1.4); }
+      100% { opacity: 0; transform: translateY(-22px) scale(1.45); }
     }
     .candle-badge {
       opacity: 0;
       transform-box: fill-box;
       transform-origin: center;
+      transform: scale(0.25);
       transition: opacity 0.2s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-      transform: scale(0.3);
     }
     .candle-blown .candle-badge,
     .hint-show .candle-badge {
@@ -386,32 +403,32 @@
       transform: scale(1);
     }
     .tap-guide {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
-      color: #c2410c;
-      background: #ffedd5;
-      border: 1.5px solid #fdba74;
+      color: #9f1239;
+      background: #ffe4e6;
+      border: 1.5px solid #fecdd3;
       border-radius: 999px;
       padding: 2px 10px;
       margin-top: 2px;
       animation: softPulse 1.8s ease-in-out infinite;
     }
     @keyframes softPulse {
-      0%,100% { transform: scale(1); }
+      0%, 100% { transform: scale(1); }
       50% { transform: scale(1.04); }
     }
 
-    /* ----- CAKES TABLE & STORIES MODE ----- */
+    /* ----- MODE 2: CAKES PLATE & SPIDER-MAN STORIES ----- */
     .story-banner {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
-      color: #9d174d;
-      background: #fce7f3;
-      border: 1.5px solid #fbcfe8;
+      color: #991b1b;
+      background: #fee2e2;
+      border: 1.5px solid #fca5a5;
       border-radius: 14px;
       padding: 4px 10px;
       margin-bottom: 6px;
@@ -420,12 +437,12 @@
 
     .cakes-plate {
       width: 100%;
-      max-width: 350px;
+      max-width: 345px;
       background: radial-gradient(ellipse at center, #ffffff 0%, #fff1f2 82%, #ffe4e6 100%);
-      border: 3px solid #fda4af;
-      border-radius: 26px;
+      border: 3px solid #fca5a5;
+      border-radius: 24px;
       padding: 10px 8px;
-      box-shadow: inset 0 -5px 0 rgba(244, 63, 94, 0.1), 0 6px 14px rgba(244, 63, 94, 0.12);
+      box-shadow: inset 0 -5px 0 rgba(225, 29, 72, 0.08), 0 6px 14px rgba(225, 29, 72, 0.1);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -435,43 +452,43 @@
 
     .cake-item {
       position: relative;
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 16px;
       background: #fff;
       border: 2px solid #fecdd3;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 33px;
+      font-size: 31px;
       cursor: pointer;
       box-shadow: 0 3px 0 #fda4af;
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s;
     }
     .cake-item.compact {
-      width: 48px;
-      height: 48px;
-      font-size: 29px;
+      width: 45px;
+      height: 45px;
+      font-size: 27px;
     }
     .cake-item:active { transform: scale(0.9); }
     .cake-item.counted {
-      background: #fef9c3;
+      background: #fffbeb;
       border-color: #f59e0b;
       box-shadow: 0 3px 0 #d97706;
       transform: scale(1.07);
     }
     .cake-item.arriving {
       animation: slideInCake 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-      border-color: #34d399;
+      border-color: #10b981;
       background: #ecfdf5;
-      box-shadow: 0 3px 0 #10b981;
+      box-shadow: 0 3px 0 #059669;
     }
     @keyframes slideInCake {
-      0% { opacity: 0; transform: translateX(42px) scale(0.5) rotate(12deg); }
+      0% { opacity: 0; transform: translateX(44px) scale(0.45) rotate(12deg); }
       100% { opacity: 1; transform: translateX(0) scale(1) rotate(0); }
     }
     .cake-item.eaten {
-      opacity: 0.32;
+      opacity: 0.3;
       filter: grayscale(0.5);
       pointer-events: none;
       animation: eatPop 0.6s ease both;
@@ -488,7 +505,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 21px;
     }
     .cake-item .num-dot {
       position: absolute;
@@ -497,7 +514,7 @@
       min-width: 22px;
       height: 22px;
       border-radius: 999px;
-      background: #ec4899;
+      background: var(--spidey-red);
       color: #fff;
       font-size: 12.5px;
       font-weight: 900;
@@ -505,7 +522,7 @@
       align-items: center;
       justify-content: center;
       border: 2px solid #fff;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
       animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     @keyframes popIn {
@@ -513,7 +530,7 @@
       100% { transform: scale(1); }
     }
 
-    /* ----- SOROBAN ABACUS (PERCENTAGE RESPONSIVE) ----- */
+    /* ----- MODES 3, 4, 5, 6: SPIDER-MAN SOROBAN ABACUS ----- */
     .soroban-area {
       width: 100%;
       height: 100%;
@@ -529,20 +546,20 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      background: #fffbeb;
-      border: 2.5px solid #fde047;
+      gap: 5px;
+      background: #fff5f5;
+      border: 2.5px solid var(--spidey-red);
       border-radius: 22px;
       padding: 8px 12px;
-      min-width: 96px;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
+      min-width: 94px;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.15);
     }
     .target-big-num {
-      font-size: clamp(44px, 11vw, 58px);
+      font-size: clamp(42px, 11vw, 56px);
       font-weight: 900;
       line-height: 1;
-      color: #c2410c;
-      text-shadow: 0 3px 0 #fed7aa;
+      color: var(--spidey-red);
+      text-shadow: 0 3px 0 #fecdd3;
     }
     .target-mini-cakes {
       display: flex;
@@ -557,24 +574,22 @@
     .soroban-frame {
       position: relative;
       height: 100%;
-      max-height: 245px;
-      min-height: 175px;
-      width: 148px;
-      background: linear-gradient(180deg, #fffdf7 0%, #fef3c7 100%);
+      max-height: 240px;
+      min-height: 170px;
+      width: 146px;
+      background: linear-gradient(180deg, #fffdfa 0%, #eff6ff 100%);
       border: 9px solid var(--wood1);
       border-radius: 20px;
       box-shadow:
         inset 0 0 0 3px var(--wood2),
-        0 8px 0 var(--wood-dark),
-        0 14px 24px rgba(92, 45, 15, 0.22);
+        0 8px 0 var(--spidey-dark),
+        0 14px 24px rgba(30, 27, 75, 0.22);
       display: flex;
       justify-content: space-evenly;
       overflow: hidden;
       touch-action: none;
     }
-    .soroban-frame.two-rods {
-      width: 248px;
-    }
+    .soroban-frame.two-rods { width: 244px; }
 
     .soroban-beam {
       position: absolute;
@@ -582,7 +597,7 @@
       right: 0;
       top: 31%;
       height: 12px;
-      background: linear-gradient(180deg, #9a4d1d 0%, var(--beam) 60%, #4d2208 100%);
+      background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 65%, #172554 100%);
       z-index: 6;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
       display: flex;
@@ -593,8 +608,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #fef9c3;
-      box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+      background: #fde047;
+      box-shadow: 0 0 4px rgba(255, 255, 255, 0.85);
     }
 
     .rod {
@@ -612,7 +627,7 @@
       bottom: 0;
       width: 8px;
       transform: translateX(-50%);
-      background: linear-gradient(90deg, #b45309, #fde68a, #92400e);
+      background: linear-gradient(90deg, #1d4ed8, #93c5fd, #1e40af);
       border-radius: 4px;
       z-index: 1;
     }
@@ -620,10 +635,10 @@
     .bead {
       position: absolute;
       left: 50%;
-      width: 78px;
+      width: 76px;
       height: 12.2%;
-      min-height: 24px;
-      max-height: 31px;
+      min-height: 23px;
+      max-height: 30px;
       transform: translateX(-50%);
       border-radius: 999px / 65%;
       z-index: 5;
@@ -633,7 +648,7 @@
       justify-content: center;
       font-weight: 900;
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.95);
+      color: rgba(255, 255, 255, 0.96);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
       transition: top 0.18s cubic-bezier(0.34, 1.45, 0.64, 1), box-shadow 0.18s, filter 0.18s;
       box-shadow:
@@ -653,83 +668,85 @@
       pointer-events: none;
     }
     .bead-5 {
-      background: linear-gradient(180deg, #fde047 0%, #f59e0b 60%, #b45309 100%);
+      background: var(--bead-gold);
       color: #5c2d0f;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
     }
-    .bead-1-0 { background: linear-gradient(180deg, #fb7185 0%, #e11d48 65%, #9f1239 100%); }
-    .bead-1-1 { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 65%, #075985 100%); }
-    .bead-1-2 { background: linear-gradient(180deg, #4ade80 0%, #16a34a 65%, #166534 100%); }
-    .bead-1-3 { background: linear-gradient(180deg, #c084fc 0%, #9333ea 65%, #581c87 100%); }
+    .bead-1-0 { background: var(--bead-red); }
+    .bead-1-1 { background: var(--bead-blue); }
+    .bead-1-2 { background: var(--bead-red); }
+    .bead-1-3 { background: var(--bead-blue); }
 
     .bead.active {
       box-shadow:
         inset 0 4px 6px rgba(255, 255, 255, 0.65),
         inset 0 -4px 6px rgba(0, 0, 0, 0.25),
-        0 0 0 2.5px rgba(255, 255, 255, 0.8),
-        0 4px 12px rgba(245, 158, 11, 0.45);
+        0 0 0 2.5px rgba(255, 255, 255, 0.85),
+        0 4px 12px rgba(225, 29, 72, 0.45);
     }
     .bead.hint-glow {
-      animation: beadHint 0.8s ease-in-out infinite alternate;
+      animation: beadHint 0.75s ease-in-out infinite alternate;
     }
     @keyframes beadHint {
       0% { filter: brightness(1); box-shadow: 0 0 0 3px #fde047, 0 0 12px #f59e0b; }
-      100% { filter: brightness(1.2); box-shadow: 0 0 0 6px #fef08a, 0 0 22px #f59e0b; }
+      100% { filter: brightness(1.22); box-shadow: 0 0 0 6px #fef08a, 0 0 22px #f59e0b; }
     }
 
-    /* Flash curtain & timer */
+    /* Flash curtain & shrinking bar */
     .flash-curtain {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+      background: linear-gradient(135deg, var(--spidey-red) 0%, var(--spidey-blue) 100%);
       z-index: 20;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       color: #fff;
       font-weight: 900;
       cursor: pointer;
     }
     .flash-bar-wrap {
-      width: 150px;
+      width: 146px;
       height: 8px;
       border-radius: 999px;
-      background: #e9d5ff;
+      background: #e2e8f0;
       overflow: hidden;
       margin-top: 6px;
     }
     .flash-bar {
       height: 100%;
       width: 100%;
-      background: linear-gradient(90deg, #f43f5e, #f59e0b, #10b981);
+      background: linear-gradient(90deg, var(--spidey-red), var(--gold2), #10b981);
       border-radius: 999px;
     }
 
-    /* Free play controls */
+    /* Free play bar */
     .free-bar {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
-      padding-top: 4px;
+      padding-top: 2px;
     }
     .free-num-box {
       background: linear-gradient(135deg, #fef08a, #fde047);
       border: 3px solid #f59e0b;
-      border-radius: 20px;
-      padding: 4px 18px;
-      font-size: 38px;
+      border-radius: 18px;
+      padding: 3px 16px;
+      font-size: 36px;
       font-weight: 900;
       color: #78350f;
-      min-width: 84px;
+      min-width: 80px;
       text-align: center;
       box-shadow: 0 4px 0 #d97706;
     }
 
-    /* ----- ANSWERS & ACTION BUTTONS ----- */
+    /* =========================================================================
+       6. ANSWERS & 3D ACTION BUTTONS
+       ========================================================================= */
     .controls-zone {
       flex: 0 0 auto;
       display: flex;
@@ -759,27 +776,27 @@
     .btn-3d:active:not(:disabled) { transform: translateY(4px); }
 
     .opt-btn {
-      height: 58px;
-      font-size: 30px;
+      height: 56px;
+      font-size: 29px;
       color: #fff;
       text-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
     }
-    .opt-0 { background: linear-gradient(180deg, var(--pink1), var(--pink2)); box-shadow: 0 5px 0 #9d174d; }
-    .opt-1 { background: linear-gradient(180deg, var(--blue1), var(--blue2)); box-shadow: 0 5px 0 #1e40af; }
-    .opt-2 { background: linear-gradient(180deg, var(--orange1), var(--orange2)); box-shadow: 0 5px 0 #9a3412; }
-    .opt-3 { background: linear-gradient(180deg, var(--purple1), var(--purple2)); box-shadow: 0 5px 0 #5b21b6; }
+    .opt-0 { background: linear-gradient(180deg, var(--spidey-red), #be123c); box-shadow: 0 5px 0 #881337; }
+    .opt-1 { background: linear-gradient(180deg, var(--spidey-blue), #1e40af); box-shadow: 0 5px 0 #1e3a8a; }
+    .opt-2 { background: linear-gradient(180deg, #fbbf24, #d97706); box-shadow: 0 5px 0 #92400e; }
+    .opt-3 { background: linear-gradient(180deg, #0ea5e9, #0369a1); box-shadow: 0 5px 0 #0c4a6e; }
     .opt-btn:active:not(:disabled) { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.28); }
 
     .opt-correct {
-      background: linear-gradient(180deg, var(--green1), var(--green2)) !important;
+      background: linear-gradient(180deg, #4ade80, #16a34a) !important;
       box-shadow: 0 5px 0 #14532d, 0 0 18px rgba(34, 197, 94, 0.55) !important;
       animation: popBounce 0.45s ease;
     }
     .opt-wrong {
-      background: #e2e8f0 !important;
-      color: #94a3b8 !important;
+      background: #cbd5e1 !important;
+      color: #64748b !important;
       text-shadow: none !important;
-      box-shadow: 0 2px 0 #cbd5e1 !important;
+      box-shadow: 0 2px 0 #94a3b8 !important;
       animation: gentleShake 0.35s ease;
     }
     .opt-dim { opacity: 0.38; }
@@ -791,83 +808,86 @@
       100% { transform: scale(1); }
     }
     @keyframes gentleShake {
-      0%,100% { transform: translateX(0); }
+      0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
       75% { transform: translateX(6px); }
     }
 
     .btn-green {
-      background: linear-gradient(180deg, var(--green1), var(--green2));
+      background: linear-gradient(180deg, #4ade80, #16a34a);
       box-shadow: 0 5px 0 #14532d;
       color: #fff;
-      height: 54px;
-      font-size: 20px;
+      height: 52px;
+      font-size: 19px;
       padding: 0 18px;
     }
     .btn-blue {
-      background: linear-gradient(180deg, var(--blue1), var(--blue2));
-      box-shadow: 0 5px 0 #1e40af;
+      background: linear-gradient(180deg, var(--spidey-blue), #1e40af);
+      box-shadow: 0 5px 0 #1e3a8a;
       color: #fff;
       height: 52px;
       font-size: 17px;
-      padding: 0 16px;
+      padding: 0 14px;
     }
     .btn-gold {
       background: linear-gradient(180deg, var(--gold1), var(--gold2));
-      box-shadow: 0 5px 0 #b45309;
+      box-shadow: 0 5px 0 var(--gold-dark);
       color: #5c2d0f;
-      height: 48px;
-      font-size: 16px;
-      padding: 0 14px;
+      height: 46px;
+      font-size: 14px;
+      padding: 0 12px;
     }
-
     .check-pulse { animation: softPulse 1.2s ease-in-out infinite; }
 
-    /* 4. BOTTOM 6-MODE DOCK */
+    /* =========================================================================
+       7. BOTTOM 6-MODE DOCK
+       ========================================================================= */
     .dock {
       flex: 0 0 auto;
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 5px;
+      gap: 4px;
       background: var(--card);
-      border: 2px solid #fbcfe8;
+      border: 2px solid #fecdd3;
       border-radius: 20px;
       padding: 5px;
-      box-shadow: 0 4px 14px rgba(219, 39, 119, 0.12);
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.12);
     }
 
     .dock-btn {
       border: 2px solid transparent;
-      background: #fdf4ff;
+      background: #fff5f5;
       border-radius: 14px;
-      padding: 5px 2px;
-      min-height: 54px;
+      padding: 4px 2px;
+      min-height: 52px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 2px;
       cursor: pointer;
-      color: #581c87;
+      color: var(--spidey-dark);
       font-family: inherit;
       transition: transform 0.12s, background 0.18s;
     }
     .dock-btn:active { transform: scale(0.92); }
-    .dock-btn .ico { font-size: 23px; line-height: 1; }
-    .dock-btn .lbl { font-size: 10px; font-weight: 800; line-height: 1.05; white-space: nowrap; }
+    .dock-btn .ico { font-size: 22px; line-height: 1; }
+    .dock-btn .lbl { font-size: 9.5px; font-weight: 800; line-height: 1.05; white-space: nowrap; }
     .dock-btn.active {
-      background: linear-gradient(135deg, #ff6b6b 0%, #f59e0b 100%);
+      background: linear-gradient(135deg, var(--spidey-red) 0%, var(--spidey-blue) 100%);
       color: #fff;
-      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.35);
       transform: translateY(-2px);
     }
 
-    /* ----- MODALS (CELEBRATION, ALBUM, PARENTS) ----- */
+    /* =========================================================================
+       8. MODALS (CELEBRATION, STICKER ALBUM, PARENT PANEL)
+       ========================================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(43, 33, 66, 0.58);
+      background: rgba(30, 27, 75, 0.65);
       backdrop-filter: blur(5px);
       display: flex;
       align-items: center;
@@ -881,24 +901,23 @@
       max-height: 92dvh;
       overflow-y: auto;
       background: #fff;
-      border: 4px solid #fde047;
-      border-radius: 30px;
+      border: 4px solid var(--spidey-red);
+      border-radius: 28px;
       padding: 18px 16px;
       text-align: center;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.3);
-      animation: modalIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.32);
+      animation: modalIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
       position: relative;
     }
     @keyframes modalIn {
-      0% { transform: scale(0.72) translateY(24px); opacity: 0; }
+      0% { transform: scale(0.75) translateY(22px); opacity: 0; }
       100% { transform: scale(1) translateY(0); opacity: 1; }
     }
 
-    /* Celebration hero with sunburst */
     .win-stage {
       position: relative;
-      width: 158px;
-      height: 158px;
+      width: 156px;
+      height: 156px;
       margin: 4px auto 8px;
       display: flex;
       align-items: center;
@@ -908,7 +927,7 @@
       position: absolute;
       inset: -14px;
       border-radius: 50%;
-      background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.45) 0deg 15deg, rgba(251, 146, 60, 0.08) 15deg 30deg);
+      background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.55) 0deg 15deg, rgba(225, 29, 72, 0.1) 15deg 30deg);
       animation: spinRays 12s linear infinite;
     }
     @keyframes spinRays { to { transform: rotate(360deg); } }
@@ -916,19 +935,19 @@
     .win-avatar {
       position: relative;
       z-index: 2;
-      width: 136px;
-      height: 136px;
+      width: 134px;
+      height: 134px;
       border-radius: 50%;
       padding: 5px;
-      background: conic-gradient(#fde047, #f59e0b, #fb7185, #38bdf8, #fde047);
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.45);
+      background: conic-gradient(var(--spidey-red), var(--gold1), var(--spidey-blue), #fb7185, var(--spidey-red));
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.45);
     }
     .win-avatar-inner {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       overflow: hidden;
-      background: #fef3c7;
+      background: #eff6ff;
     }
     .win-avatar-inner img, .win-avatar-inner svg {
       width: 100%;
@@ -937,41 +956,29 @@
       display: block;
     }
 
-    .win-title {
-      margin: 4px 0;
-      font-size: 22px;
-      font-weight: 900;
-      color: #c2410c;
-    }
-    .win-sub {
-      margin: 0 0 10px;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #4c1d95;
-    }
+    .win-title { margin: 4px 0; font-size: 20px; font-weight: 900; color: var(--spidey-red); }
+    .win-sub { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--spidey-blue); }
     .new-sticker-box {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      background: #fffbeb;
-      border: 2.5px dashed #f59e0b;
+      background: #fff5f5;
+      border: 2.5px dashed var(--spidey-red);
       border-radius: 20px;
       padding: 8px 20px;
       margin-bottom: 12px;
     }
     .new-sticker-emoji {
-      font-size: 52px;
+      font-size: 50px;
       line-height: 1.1;
-      animation: popBounce 0.8s ease infinite;
+      animation: popBounce 0.85s ease infinite;
     }
-
     .win-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    /* Sticker album grid */
     .album-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -981,29 +988,26 @@
     .sticker-cell {
       aspect-ratio: 1;
       border-radius: 16px;
-      border: 2px solid #fde68a;
-      background: #fffbeb;
+      border: 2px solid #fca5a5;
+      background: #fff5f5;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
+      font-size: 31px;
       cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .sticker-cell.locked {
       background: #f1f5f9;
-      border-color: #e2e8f0;
+      border-color: #cbd5e1;
       filter: grayscale(1) opacity(0.32);
       cursor: default;
     }
 
-    /* Parent panel */
-    .parent-card {
-      border-color: #c084fc;
-      text-align: left;
-    }
+    .parent-card { border-color: var(--spidey-blue); text-align: left; }
     .parent-section {
-      background: #faf5ff;
-      border: 1.5px solid #e9d5ff;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
       border-radius: 16px;
       padding: 10px;
       margin-bottom: 10px;
@@ -1011,30 +1015,27 @@
     .parent-label {
       font-size: 12.5px;
       font-weight: 800;
-      color: #6b21a8;
+      color: #1d4ed8;
       margin-bottom: 6px;
       display: block;
     }
-    .seg-row {
-      display: flex;
-      gap: 6px;
-    }
+    .seg-row { display: flex; gap: 6px; }
     .seg-btn {
       flex: 1;
-      min-height: 38px;
+      min-height: 36px;
       border-radius: 12px;
-      border: 2px solid #d8b4fe;
+      border: 2px solid #93c5fd;
       background: #fff;
-      color: #581c87;
+      color: #1d4ed8;
       font-family: inherit;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
     }
     .seg-btn.active {
-      background: #7c3aed;
+      background: var(--spidey-blue);
       color: #fff;
-      border-color: #6d28d9;
+      border-color: var(--spidey-blue-dark);
     }
 
     .avatar-slots {
@@ -1047,40 +1048,78 @@
       align-items: center;
       gap: 8px;
       background: #fff;
-      border: 1.5px solid #e9d5ff;
+      border: 1.5px solid #bfdbfe;
       border-radius: 14px;
       padding: 6px;
       cursor: pointer;
     }
     .slot-thumb {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       overflow: hidden;
-      background: #fef3c7;
-      flex: 0 0 44px;
-      border: 2px solid #fbbf24;
+      background: #eff6ff;
+      flex: 0 0 42px;
+      border: 2px solid var(--spidey-red);
     }
     .slot-thumb img, .slot-thumb svg { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .slot-info { font-size: 12px; font-weight: 800; color: #3b0764; line-height: 1.2; }
-    .slot-sub { font-size: 10.5px; font-weight: 600; color: #7e22ce; }
+    .slot-info { font-size: 11.5px; font-weight: 800; color: var(--spidey-dark); line-height: 1.2; }
+    .slot-sub { font-size: 10px; font-weight: 700; color: #2563eb; }
 
-    /* Compact screens (360x640 Android) */
+    /* Compact media query for small Android screens (360x640, max-height: 690px) */
     @media (max-height: 690px) {
-      .app { gap: 5px; }
-      .hero { padding: 4px 8px; }
-      .avatar-ring { width: 52px; height: 52px; flex: 0 0 52px; }
-      .hero-msg { font-size: 12.5px; }
-      .opt-btn { height: 50px; font-size: 26px; }
-      .dock-btn { min-height: 48px; }
-      .dock-btn .ico { font-size: 20px; }
-      .cake-item { width: 46px; height: 46px; font-size: 28px; }
-      .soroban-frame { min-height: 155px; max-height: 205px; }
+      .app { gap: 4px; padding: 4px 7px 5px; }
+      .topbar { padding: 4px 6px; }
+      .hero { padding: 4px 8px; gap: 8px; }
+      .avatar-ring { width: 50px; height: 50px; flex: 0 0 50px; }
+      .hero-msg { font-size: 12px; }
+      .stage-card { padding: 6px 8px 7px; gap: 4px; }
+      .opt-btn { height: 48px; font-size: 25px; }
+      .btn-green { height: 46px; font-size: 17px; }
+      .dock-btn { min-height: 46px; }
+      .dock-btn .ico { font-size: 19px; }
+      .cake-item { width: 44px; height: 44px; font-size: 26px; }
+      .soroban-frame { min-height: 150px; max-height: 196px; }
     }
   </style>
 </head>
 <body>
   <canvas id="fxCanvas"></canvas>
+
+  <!-- Subtle Spider-Web corner overlays -->
+  <svg class="web-corner web-tr" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M100,0 L0,0 M100,0 L12,38 M100,0 L35,68 M100,0 L65,90 M100,0 L100,100" stroke="#e11d48" stroke-width="1.2" fill="none"/>
+    <path d="M75,0 Q76,20 100,25 M50,0 Q55,38 100,50 M22,0 Q34,58 100,78" stroke="#1d4ed8" stroke-width="1.1" fill="none"/>
+  </svg>
+  <svg class="web-corner web-bl" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M100,0 L0,0 M100,0 L12,38 M100,0 L35,68 M100,0 L65,90 M100,0 L100,100" stroke="#1d4ed8" stroke-width="1.2" fill="none"/>
+    <path d="M75,0 Q76,20 100,25 M50,0 Q55,38 100,50 M22,0 Q34,58 100,78" stroke="#e11d48" stroke-width="1.1" fill="none"/>
+  </svg>
+
+  <!-- Swinging Spider-Man SVG animation -->
+  <div id="spideySwinger" class="spidey-swinger" aria-hidden="true">
+    <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+      <!-- Web thread -->
+      <line x1="65" y1="0" x2="62" y2="62" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+      <line x1="65" y1="0" x2="62" y2="62" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <!-- Legs -->
+      <path d="M52,102 L34,128 L44,136" fill="none" stroke="#1d4ed8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M68,102 L86,120 L74,134" fill="none" stroke="#1d4ed8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Torso -->
+      <ellipse cx="60" cy="88" rx="16" ry="20" fill="#e11d48" stroke="#1e3a8a" stroke-width="2"/>
+      <!-- Arm holding web -->
+      <path d="M58,74 L62,56" stroke="#e11d48" stroke-width="8" stroke-linecap="round"/>
+      <!-- Other arm waving -->
+      <path d="M72,82 L94,72" stroke="#e11d48" stroke-width="8" stroke-linecap="round"/>
+      <!-- Spider emblem -->
+      <circle cx="60" cy="88" r="4" fill="#1e1b4b"/>
+      <!-- Head / Mask -->
+      <circle cx="58" cy="58" r="18" fill="#e11d48" stroke="#1e1b4b" stroke-width="2"/>
+      <path d="M40,58 Q58,48 76,58 M58,40 L58,76" stroke="#1e1b4b" stroke-width="1.2" opacity="0.55" fill="none"/>
+      <ellipse cx="51" cy="57" rx="5.5" ry="7.5" fill="#ffffff" stroke="#1e1b4b" stroke-width="2" transform="rotate(-16 51 57)"/>
+      <ellipse cx="65" cy="57" rx="5.5" ry="7.5" fill="#ffffff" stroke="#1e1b4b" stroke-width="2" transform="rotate(16 65 57)"/>
+    </svg>
+  </div>
 
   <div class="app">
     <!-- 1. TOP BAR -->
@@ -1098,19 +1137,17 @@
       <div class="topbar-right">
         <button id="soundBtn" type="button" class="icon-btn" aria-label="Ձայն">🔊</button>
         <button id="fsBtn" type="button" class="icon-btn" aria-label="Լիէկրան">⛶</button>
-        <button id="parentBtn" type="button" class="icon-btn" aria-label="Ծնողների համար" title="Սեղմած պահեք 1 վայրկյան" style="touch-action:none">⚙️</button>
+        <button id="parentBtn" type="button" class="icon-btn" aria-label="Ծնողների համար" title="Սեղմած պահեք" style="touch-action:none">⚙️</button>
       </div>
     </header>
 
-    <!-- 2. AREG AVATAR + 5-STAR TRACK -->
+    <!-- 2. HERO BAR (AREG + 5-STAR ADVENTURE TRACK) -->
     <section class="hero">
-      <div id="avatarRing" class="avatar-ring">
+      <div id="avatarRing" class="avatar-ring" title="Արեգ">
         <div id="heroAvatar" class="avatar-inner"></div>
       </div>
       <div class="hero-body">
-        <div class="hero-msg-row">
-          <p id="heroMsg" class="hero-msg" aria-live="polite">Բարև, Արե՛գ ջան 🎂 Հաշվե՞նք տորթի մոմերը։</p>
-        </div>
+        <p id="heroMsg" class="hero-msg" aria-live="polite">Բարև, Արե՛գ սուպերհերոս 🕷️ Հաշվե՞նք տորթի մոմերը։</p>
         <div class="track" aria-label="Առաջընթաց">
           <span class="track-star" data-idx="0">⭐</span>
           <span class="track-star" data-idx="1">⭐</span>
@@ -1125,7 +1162,7 @@
     <!-- 3. MAIN INTERACTIVE STAGE -->
     <main class="stage-card">
       <div class="stage-head">
-        <div id="modeChip" class="mode-chip">🎂 Տորթի մոմերը</div>
+        <div id="modeChip" class="mode-chip">🎂 Սարդ-Տորթի մոմերը</div>
         <div class="stage-tools">
           <button id="peekBtn" type="button" class="tool-pill blue hidden">👁️ Նորից տես</button>
           <button id="hintBtn" type="button" class="tool-pill">💡 Հուշում</button>
@@ -1159,7 +1196,7 @@
     </nav>
   </div>
 
-  <!-- CELEBRATION MODAL -->
+  <!-- CELEBRATION MODAL (EVERY 5 STARS) -->
   <div id="winModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="win-stage">
@@ -1168,11 +1205,11 @@
           <div id="winAvatarSlot" class="win-avatar-inner"></div>
         </div>
       </div>
-      <h2 id="winTitle" class="win-title">Կեցցե՛ս, Արե՛գ ջան 👑</h2>
-      <p id="winSub" class="win-sub">Դու հավաքեցիր 5 աստղիկ և բացեցիր նոր պիտակ։</p>
+      <h2 id="winTitle" class="win-title">Կեցցե՛ս, Արե՛գ սուպերհերոս 👑🕸️</h2>
+      <p id="winSub" class="win-sub">Դու հաղթեցիր 5 խնդիր և բացեցիր նոր պիտակ 🎁</p>
       <div class="new-sticker-box">
-        <div id="winStickerEmoji" class="new-sticker-emoji">🎂</div>
-        <div id="winStickerName" style="font-size:12.5px;font-weight:800;color:#92400e">Նոր պիտակ</div>
+        <div id="winStickerEmoji" class="new-sticker-emoji">🕷️</div>
+        <div id="winStickerName" style="font-size:12.5px;font-weight:800;color:#b91c1c">Նոր պիտակ</div>
       </div>
       <div class="win-actions">
         <button id="replaySameBtn" type="button" class="btn-3d btn-green">🔄 Նորից</button>
@@ -1181,24 +1218,24 @@
     </div>
   </div>
 
-  <!-- STICKER ALBUM MODAL -->
+  <!-- STICKER ALBUM MODAL (24 STICKERS) -->
   <div id="albumModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-        <h2 style="margin:0;font-size:18px;font-weight:900;color:#be185d">🎁 Արեգի պիտակները</h2>
+        <h2 style="margin:0;font-size:18px;font-weight:900;color:#be123c">🎁 Արեգի պիտակները</h2>
         <button id="closeAlbumBtn" type="button" class="icon-btn">✕</button>
       </div>
-      <p style="margin:0;font-size:12.5px;font-weight:700;color:#6b21a8">Հպվի՛ր բացված պիտակին՝ լսելու ուրախ ձայն 🎵</p>
+      <p style="margin:0;font-size:12.5px;font-weight:700;color:#1e3a8a">Հպվի՛ր բացված պիտակին՝ լսելու ուրախ ձայն 🎵</p>
       <div id="albumGrid" class="album-grid"></div>
       <button id="closeAlbumBtn2" type="button" class="btn-3d btn-green" style="width:100%">Շարունակել խաղը ✨</button>
     </div>
   </div>
 
-  <!-- PARENT PANEL MODAL -->
+  <!-- PARENT PANEL MODAL (0.9s LONG-PRESS ON ⚙️) -->
   <div id="parentModal" class="modal-backdrop hidden">
     <div class="modal-card parent-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-        <h2 style="margin:0;font-size:17px;font-weight:900;color:#581c87">⚙️ Ծնողների համար (Արեգ)</h2>
+        <h2 style="margin:0;font-size:17px;font-weight:900;color:#1e3a8a">⚙️ Ծնողների համար (Արեգ)</h2>
         <button id="closeParentBtn" type="button" class="icon-btn">✕</button>
       </div>
 
@@ -1219,7 +1256,7 @@
           <button type="button" class="seg-btn" data-val="2000">Միջին</button>
           <button type="button" class="seg-btn" data-val="1200">Արագ</button>
         </div>
-        <button id="toggleFiveBtn" type="button" class="seg-btn" style="width:100%">5-ի ուլունքի թիվը՝ Միացված</button>
+        <button id="toggleFiveBtn" type="button" class="seg-btn" style="width:100%">5-ի ուլունքի թիվը՝ Միացված ✓</button>
       </div>
 
       <div class="parent-section">
@@ -1230,7 +1267,7 @@
       </div>
 
       <div class="parent-section" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <div id="parentStatsTxt" style="font-size:12.5px;font-weight:700;color:#4c1d95"></div>
+        <div id="parentStatsTxt" style="font-size:12px;font-weight:700;color:#1e3a8a"></div>
         <button id="resetProgressBtn" type="button" class="seg-btn" style="flex:0 0 auto;padding:0 12px;color:#be123c;border-color:#fda4af">Զրոյացնել</button>
       </div>
     </div>
@@ -1240,31 +1277,33 @@
   (function () {
     'use strict';
 
-    /* ---------- 1. CONFIG & STATE ---------- */
-    const STORE_KEY = 'areg_abacus_cakes_v1';
-    const PHOTO_PREFIX = 'areg_avatar_photo_';
+    /* =========================================================================
+       1. CONFIGURATION & PERSISTENT STATE
+       ========================================================================= */
+    const STORE_KEY = 'areg_spidey_abacus_v1';
+    const PHOTO_PREFIX = 'areg_spidey_photo_';
     const ROUND_TARGET = 5;
 
     const STICKERS = [
-      { e: '🎂', n: 'Ծննդյան տորթ' }, { e: '🧁', n: 'Համեղ քափքեյք' },
+      { e: '🕷️', n: 'Սպայդերմեն' }, { e: '🕸️', n: 'Սարդոստայն' },
+      { e: '🎂', n: 'Սարդ-Տորթ' }, { e: '🧁', n: 'Համեղ քափքեյք' },
       { e: '🍰', n: 'Ելակով կտոր' }, { e: '🍩', n: 'Գունավոր դոնաթ' },
-      { e: '🍓', n: 'Քաղցր ելակ' }, { e: '🎈', n: 'Կարմիր փուչիկ' },
-      { e: '👑', n: 'Ոսկե թագ' }, { e: '🦁', n: 'Քաջ առյուծիկ' },
-      { e: '🚀', n: 'Արագ հրթիռ' }, { e: '🐶', n: 'Ուրախ շնիկ' },
+      { e: '🦸', n: 'Սուպերհերոս' }, { e: '👑', n: 'Ոսկե թագ' },
+      { e: '🚀', n: 'Արագ հրթիռ' }, { e: '🦁', n: 'Քաջ առյուծիկ' },
+      { e: '🦖', n: 'Բարի դինոզավր' }, { e: '🚗', n: 'Սպայդեր-մեքենա' },
+      { e: '🎈', n: 'Կարմիր փուչիկ' }, { e: '🏆', n: 'Չեմպիոնի գավաթ' },
+      { e: '🍓', n: 'Քաղցր ելակ' }, { e: '🐶', n: 'Ուրախ շնիկ' },
       { e: '🐼', n: 'Բարի պանդա' }, { e: '🦊', n: 'Խելացի աղվեսիկ' },
-      { e: '🦖', n: 'Բարի դինոզավր' }, { e: '🚗', n: 'Կարմիր մեքենա' },
       { e: '🚂', n: 'Ուրախ գնացք' }, { e: '🦋', n: 'Գունավոր թիթեռ' },
-      { e: '🐝', n: 'Աշխատասեր մեղու' }, { e: '🐬', n: 'Խաղասեր դելֆին' },
-      { e: '🍦', n: 'Պաղպաղակ' }, { e: '🍭', n: 'Գունավոր կոնֆետ' },
-      { e: '🌟', n: 'Պայծառ աստղ' }, { e: '🌈', n: 'Ծիածան' },
-      { e: '🎁', n: 'Կախարդական նվեր' }, { e: '🏆', n: 'Չեմպիոնի գավաթ' }
+      { e: '🐬', n: 'Խաղասեր դելֆին' }, { e: '🍦', n: 'Պաղպաղակ' },
+      { e: '🌟', n: 'Պայծառ աստղ' }, { e: '🎁', n: 'Կախարդական նվեր' }
     ];
 
     const MOODS = [
-      { key: 'happy', label: 'Ուրախ', files: ['./areg-happy.jpg', './areg-happy.png', './areg-happy.jpeg', './762e8ade.jpeg'] },
-      { key: 'think', label: 'Մտածում է', files: ['./areg-think.jpg', './areg-think.png', './areg-think.jpeg', './ac241408.jpeg'] },
-      { key: 'oops',  label: 'Ոգևորող 👍', files: ['./areg-oops.jpg', './areg-oops.png', './areg-oops.jpeg', './bc2aa2e9.jpeg'] },
-      { key: 'win',   label: 'Հաղթանակ 👑', files: ['./areg-win.jpg', './areg-win.png', './areg-win.jpeg', './f6e95f61.jpeg'] }
+      { key: 'happy', label: 'Ուրախ 🕷️', files: ['./areg-happy.jpg', './areg-happy.png', './areg-happy.jpeg'] },
+      { key: 'think', label: 'Մտածում է 💡', files: ['./areg-think.jpg', './areg-think.png', './areg-think.jpeg'] },
+      { key: 'oops',  label: 'Ոգևորող 👍', files: ['./areg-oops.jpg', './areg-oops.png', './areg-oops.jpeg'] },
+      { key: 'win',   label: 'Հաղթանակ 👑', files: ['./areg-win.jpg', './areg-win.png', './areg-win.jpeg'] }
     ];
 
     const state = {
@@ -1282,7 +1321,7 @@
       q: null,
       attempts: 0,
       locked: false,
-      abacus: [0, 0], // value per rod 0..9
+      abacus: [0, 0],
       lastAnswer: null
     };
 
@@ -1291,18 +1330,17 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
-        if (raw) {
-          const d = JSON.parse(raw);
-          if (['candles', 'cakes', 'read', 'build', 'flash', 'free'].includes(d.mode)) state.mode = d.mode;
-          if ([4, 5, 9, 10].includes(d.maxRange)) state.maxRange = d.maxRange;
-          if ([3000, 2000, 1200].includes(d.flashMs)) state.flashMs = d.flashMs;
-          if (typeof d.showFiveLabel === 'boolean') state.showFiveLabel = d.showFiveLabel;
-          if (typeof d.soundOn === 'boolean') state.soundOn = d.soundOn;
-          if (typeof d.stars === 'number') state.stars = d.stars;
-          if (typeof d.roundStars === 'number') state.roundStars = d.roundStars % ROUND_TARGET;
-          if (typeof d.solvedCount === 'number') state.solvedCount = d.solvedCount;
-          if (Array.isArray(d.unlocked)) state.unlocked = d.unlocked;
-        }
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (['candles', 'cakes', 'read', 'build', 'flash', 'free'].includes(d.mode)) state.mode = d.mode;
+        if ([4, 5, 9, 10].includes(d.maxRange)) state.maxRange = d.maxRange;
+        if ([3000, 2000, 1200].includes(d.flashMs)) state.flashMs = d.flashMs;
+        if (typeof d.showFiveLabel === 'boolean') state.showFiveLabel = d.showFiveLabel;
+        if (typeof d.soundOn === 'boolean') state.soundOn = d.soundOn;
+        if (typeof d.stars === 'number') state.stars = d.stars;
+        if (typeof d.roundStars === 'number') state.roundStars = d.roundStars % ROUND_TARGET;
+        if (typeof d.solvedCount === 'number') state.solvedCount = d.solvedCount;
+        if (Array.isArray(d.unlocked)) state.unlocked = d.unlocked;
       } catch (e) {}
     }
 
@@ -1322,7 +1360,9 @@
       } catch (e) {}
     }
 
-    /* ---------- 2. DOM REFS ---------- */
+    /* =========================================================================
+       2. DOM REFERENCES
+       ========================================================================= */
     const $ = id => document.getElementById(id);
     const el = {
       starsTotal: $('starsTotal'),
@@ -1342,6 +1382,7 @@
       visualZone: $('visualZone'),
       controlsZone: $('controlsZone'),
       dockBtns: Array.from(document.querySelectorAll('.dock-btn')),
+      spideySwinger: $('spideySwinger'),
       winModal: $('winModal'),
       winAvatarSlot: $('winAvatarSlot'),
       winTitle: $('winTitle'),
@@ -1367,7 +1408,9 @@
       fxCanvas: $('fxCanvas')
     };
 
-    /* ---------- 3. WEB AUDIO SYNTH & VIBRATION ---------- */
+    /* =========================================================================
+       3. WEB AUDIO API SYNTHESIZER (WOOD BEAD, SCALE, THWIP!, FANFARE)
+       ========================================================================= */
     let audioCtx = null;
     function getCtx() {
       if (!audioCtx) {
@@ -1407,19 +1450,36 @@
         tone(f, 0.18, 'triangle', 0, 0.16);
         tone(f * 2, 0.12, 'sine', 0.02, 0.06);
       },
-      blow(n) {
-        this.count(n);
+      thwip() {
+        if (!state.soundOn) return;
+        const ctx = getCtx();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(1150, t);
+        o.frequency.exponentialRampToValueAtTime(240, t + 0.11);
+        o.frequency.exponentialRampToValueAtTime(760, t + 0.19);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.exponentialRampToValueAtTime(0.11, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.21);
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start(t);
+        o.stop(t + 0.23);
       },
       click() { tone(540, 0.055, 'triangle', 0, 0.08); },
       ok() {
-        tone(523.25, 0.14, 'sine', 0, 0.15);
-        tone(659.25, 0.14, 'sine', 0.08, 0.15);
-        tone(783.99, 0.16, 'sine', 0.16, 0.15);
-        tone(1046.5, 0.3, 'triangle', 0.24, 0.16);
+        this.thwip();
+        tone(523.25, 0.13, 'sine', 0.08, 0.14);
+        tone(659.25, 0.13, 'sine', 0.16, 0.14);
+        tone(783.99, 0.16, 'sine', 0.24, 0.15);
+        tone(1046.5, 0.3, 'triangle', 0.32, 0.16);
       },
       oops() {
         tone(320, 0.15, 'sine', 0, 0.1);
-        tone(270, 0.2, 'sine', 0.11, 0.09);
+        tone(265, 0.2, 'sine', 0.11, 0.09);
       },
       fanfare() {
         [[523.25, 0.13, 0], [659.25, 0.13, 0.11], [783.99, 0.13, 0.22],
@@ -1432,7 +1492,15 @@
       try { if (state.soundOn && navigator.vibrate) navigator.vibrate(p); } catch (e) {}
     }
 
-    /* ---------- 4. CONFETTI & FIREWORKS CANVAS ---------- */
+    function triggerSpideySwing() {
+      el.spideySwinger.classList.remove('swing-active');
+      void el.spideySwinger.offsetWidth;
+      el.spideySwinger.classList.add('swing-active');
+    }
+
+    /* =========================================================================
+       4. FULL-SCREEN CONFETTI & FIREWORKS CANVAS
+       ========================================================================= */
     let particles = [], fxRaf = null;
     function resizeFx() {
       el.fxCanvas.width = window.innerWidth;
@@ -1443,10 +1511,10 @@
 
     function launchFireworks(big = false) {
       resizeFx();
-      const colors = ['#ff6b6b', '#fde047', '#4ade80', '#38bdf8', '#c084fc', '#f472b6', '#fb923c'];
-      const count = big ? 115 : 32;
+      const colors = ['#e11d48', '#1d4ed8', '#fde047', '#4ade80', '#38bdf8', '#f59e0b', '#ffffff'];
+      const count = big ? 115 : 34;
       const cx = el.fxCanvas.width / 2;
-      const cy = big ? el.fxCanvas.height * 0.36 : el.fxCanvas.height * 0.5;
+      const cy = big ? el.fxCanvas.height * 0.36 : el.fxCanvas.height * 0.48;
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
         const spd = big ? (2.5 + Math.random() * 8) : (2 + Math.random() * 5.5);
@@ -1490,14 +1558,16 @@
       fxRaf = particles.length ? requestAnimationFrame(animateFx) : null;
     }
 
-    /* ---------- 5. AREG 4 DYNAMIC AVATARS (SVG FALLBACK + FILE/LOCALSTORAGE) ---------- */
+    /* =========================================================================
+       5. 4 DYNAMIC AVATARS FOR AREG (SVG FALLBACK + AUTO-PROBE + UPLOADS)
+       ========================================================================= */
     function fallbackSvg(mood) {
       const bg = {
-        happy: ['#bae6fd', '#fef08a'],
+        happy: ['#fecdd3', '#bae6fd'],
         think: ['#ddd6fe', '#e0f2fe'],
         oops:  ['#fed7aa', '#d1fae5'],
-        win:   ['#fef08a', '#fb923c']
-      }[mood] || ['#bae6fd', '#fef08a'];
+        win:   ['#fef08a', '#fda4af']
+      }[mood] || ['#fecdd3', '#bae6fd'];
 
       const mouth = mood === 'think'
         ? '<path d="M53 69 Q60 73 67 68" fill="none" stroke="#b91c1c" stroke-width="2.6" stroke-linecap="round"/>'
@@ -1506,23 +1576,29 @@
           : '<path d="M50 66 Q60 75 70 66" fill="none" stroke="#c2410c" stroke-width="2.8" stroke-linecap="round"/>';
 
       const extra = mood === 'win'
-        ? '<path d="M36 31 L43 17 L53 26 L60 13 L67 26 L77 17 L84 31 Z" fill="#facc15" stroke="#b45309" stroke-width="2"/><text x="14" y="42" font-size="14">✨</text><text x="92" y="40" font-size="14">🎉</text>'
+        ? '<path d="M36 31 L43 17 L53 26 L60 13 L67 26 L77 17 L84 31 Z" fill="#facc15" stroke="#b45309" stroke-width="2"/><text x="12" y="42" font-size="15">🕸️</text><text x="90" y="42" font-size="15">🎉</text>'
         : mood === 'think'
-          ? '<text x="86" y="34" font-size="18">💡</text><text x="12" y="44" font-size="13">🧮</text>'
+          ? '<text x="86" y="34" font-size="18">💡</text><text x="12" y="44" font-size="14">🧮</text>'
           : mood === 'oops'
-            ? '<text x="84" y="88" font-size="22">👍</text><text x="14" y="36" font-size="13">💛</text>'
-            : '<text x="85" y="78" font-size="22">👋</text><text x="14" y="36" font-size="13">✨</text>';
+            ? '<text x="84" y="88" font-size="22">👍</text><text x="12" y="36" font-size="14">🕷️</text>'
+            : '<text x="85" y="78" font-size="22">👋</text><text x="12" y="36" font-size="15">🕷️</text>';
 
       return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs><linearGradient id="bg_${mood}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg[0]}"/><stop offset="100%" stop-color="${bg[1]}"/></linearGradient></defs>
         <rect width="120" height="120" fill="url(#bg_${mood})"/>
-        <path d="M22 120 C26 92, 42 86, 60 86 C78 86, 94 92, 98 120 Z" fill="#1e3a5f"/>
-        <path d="M48 86 L60 105 L72 86 Z" fill="#e7dcc8"/>
+        <!-- Spider-Man inspired red & blue superhero suit -->
+        <path d="M20 120 C25 92, 42 86, 60 86 C78 86, 95 92, 100 120 Z" fill="#1d4ed8"/>
+        <path d="M44 87 L60 112 L76 87 Z" fill="#e11d48"/>
+        <circle cx="60" cy="101" r="4" fill="#1e1b4b"/>
+        <!-- Neck & Ears -->
         <rect x="52" y="78" width="16" height="13" rx="6" fill="#f5d0b5"/>
         <circle cx="34" cy="59" r="6" fill="#f5d0b5"/><circle cx="86" cy="59" r="6" fill="#f5d0b5"/>
+        <!-- Face -->
         <circle cx="60" cy="57" r="26" fill="#ffe1c9"/>
+        <!-- Dark short hair -->
         <path d="M34 52 C34 30, 86 30, 86 52 C79 41, 70 43, 60 40 C50 43, 41 41, 34 52 Z" fill="#3a2318"/>
         <path d="M44 46 L48 37 M56 44 L59 35 M68 45 L72 37" stroke="#3a2318" stroke-width="3" stroke-linecap="round"/>
+        <!-- Rosy cheeks & bright eyes -->
         <circle cx="45" cy="63" r="4.5" fill="#fda4af" opacity="0.55"/>
         <circle cx="75" cy="63" r="4.5" fill="#fda4af" opacity="0.55"/>
         <circle cx="50" cy="55" r="4.2" fill="#2b1810"/><circle cx="70" cy="55" r="4.2" fill="#2b1810"/>
@@ -1560,11 +1636,8 @@
 
     function renderAvatarInto(container, mood) {
       const src = avatarSrc[mood] || avatarSrc.happy;
-      if (src) {
-        container.innerHTML = `<img src="${src}" alt="Արեգ" />`;
-      } else {
-        container.innerHTML = fallbackSvg(mood);
-      }
+      if (src) container.innerHTML = `<img src="${src}" alt="Արեգ" />`;
+      else container.innerHTML = fallbackSvg(mood);
     }
 
     function setMood(mood, msg) {
@@ -1576,7 +1649,9 @@
       if (msg) el.heroMsg.textContent = msg;
     }
 
-    /* ---------- 6. MESSAGES FOR AREG ---------- */
+    /* =========================================================================
+       6. HELPERS & EASTERN ARMENIAN MESSAGES
+       ========================================================================= */
     const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
     const pick = arr => arr[Math.floor(Math.random() * arr.length)];
     const shuffle = arr => {
@@ -1589,24 +1664,22 @@
     };
 
     const PRAISE = [
-      'Ապրե՛ս, Արե՛գ ջան 🌟',
-      'Կեցցե՛ս, Արե՛գ, շատ խելացի ես 🎂',
-      'Հրաշալի՜ է, Արե՛գ ջան ✨',
-      'Ճի՛շտ է, Արե՛գ, սուպե՜ր է 🚀',
-      'Բրավո՜, Արե՛գ ջան 👏🌟'
+      'Ապրե՛ս, Արե՛գ սուպերհերոս 🕷️🌟',
+      'Կեցցե՛ս, Արե՛գ ջան, հրաշալի՛ է 🕸️',
+      'Ճի՛շտ է, Արե՛գ, Սպայդերմենն ուրախ է 🎂',
+      'Սուպե՜ր է, Արե՛գ ջան 🚀⭐'
     ];
     const ENCOURAGE = [
       'Մի անգամ էլ փորձի՛ր, Արե՛գ ջան 👍',
       'Մոտ էիր, Արե՛գ, հաշվի՛ր մատիկով 👆',
-      'Ոչինչ, Արե՛գ ջան, նայի՛ր ու գտի՛ր 💛'
+      'Ոչինչ, սուպերհերոս, նայի՛ր ու գտի՛ր 💛'
     ];
     const WIN_TITLES = [
-      'Կեցցե՛ս, Արե՛գ ջան 👑',
-      'Հաղթանակ, Արե՛գ ջան 🏆',
-      'Սուպեր չեմպիոն Արե՛գ 🌟'
+      'Կեցցե՛ս, Արե՛գ սուպերհերոս 👑🕸️',
+      'Սուպեր հաղթանակ, Արե՛գ ջան 🏆🕷️',
+      'Չեմպիոն Արե՛գ 👑🌟'
     ];
 
-    /* ---------- 7. HEADER & TRACK UI ---------- */
     function syncHeader() {
       el.starsTotal.textContent = state.stars;
       el.stickersCount.textContent = `${state.unlocked.length}/${STICKERS.length}`;
@@ -1635,7 +1708,9 @@
       return n;
     }
 
-    /* ---------- 8. SOROBAN RENDERER (REAL BEAD MECHANICS) ---------- */
+    /* =========================================================================
+       7. REAL SOROBAN ABACUS (TAP + VERTICAL SWIPE + GROUP MOVEMENT)
+       ========================================================================= */
     function buildSorobanEl({ rods = 1, interactive = false, initial = [0, 0], onChange = null }) {
       state.abacus = [initial[0] || 0, initial[1] || 0];
       const frame = document.createElement('div');
@@ -1654,22 +1729,16 @@
       for (let r = 0; r < rods; r++) {
         const rod = document.createElement('div');
         rod.className = 'rod';
-        rod.dataset.rod = String(r);
 
-        // Upper 5-bead
         const b5 = document.createElement('div');
         b5.className = 'bead bead-5';
-        b5.dataset.role = 'five';
         b5.textContent = state.showFiveLabel ? '5' : '';
         rod.appendChild(b5);
 
-        // 4 lower 1-beads
         const lowers = [];
         for (let i = 0; i < 4; i++) {
           const b1 = document.createElement('div');
           b1.className = `bead bead-1-${i}`;
-          b1.dataset.role = 'one';
-          b1.dataset.idx = String(i);
           rod.appendChild(b1);
           lowers.push(b1);
         }
@@ -1684,17 +1753,12 @@
         const ones = val % 5;
         const { b5, lowers } = rodEls[r];
 
-        // Upper deck: 0%..31%, bead height ~12.2%
         b5.style.top = has5 ? '17.5%' : '4%';
         b5.classList.toggle('active', has5);
 
-        // Lower deck: beam ends ~36%, 4 beads stack neatly
-        // Active beads hug beam: 38.5, 51.5, 64.5, 77.5
-        // Inactive beads rest at bottom: 47.5, 60.5, 73.5, 86.5
         lowers.forEach((b, i) => {
           const isUp = i < ones;
-          const topPct = isUp ? (38.5 + i * 12.6) : (47.5 + i * 12.6);
-          b.style.top = topPct + '%';
+          b.style.top = (isUp ? (38.5 + i * 12.6) : (47.5 + i * 12.6)) + '%';
           b.classList.toggle('active', isUp);
         });
       }
@@ -1704,7 +1768,7 @@
         state.abacus[r] = nextVal;
         positionRod(r);
         sfx.bead();
-        buzz(18);
+        buzz(16);
         if (onChange) onChange(rods === 2 ? state.abacus[0] * 10 + state.abacus[1] : state.abacus[0]);
       }
 
@@ -1712,7 +1776,6 @@
 
       if (interactive) {
         rodEls.forEach(({ b5, lowers }, r) => {
-          // Tap & vertical swipe for 5-bead
           let sy5 = 0, swiped5 = false;
           b5.addEventListener('pointerdown', e => {
             if (state.locked) return;
@@ -1722,7 +1785,7 @@
           b5.addEventListener('pointermove', e => {
             if (state.locked || !b5.hasPointerCapture(e.pointerId) || swiped5) return;
             const dy = e.clientY - sy5;
-            if (Math.abs(dy) > 14) {
+            if (Math.abs(dy) > 13) {
               swiped5 = true;
               const ones = state.abacus[r] % 5;
               setRodValue(r, dy > 0 ? 5 + ones : ones);
@@ -1734,7 +1797,6 @@
             setRodValue(r, cur >= 5 ? cur - 5 : cur + 5);
           });
 
-          // Tap & vertical swipe for lower 1-beads (true soroban group movement)
           lowers.forEach((b, i) => {
             let sy = 0, swiped = false;
             b.addEventListener('pointerdown', e => {
@@ -1745,7 +1807,7 @@
             b.addEventListener('pointermove', e => {
               if (state.locked || !b.hasPointerCapture(e.pointerId) || swiped) return;
               const dy = e.clientY - sy;
-              if (Math.abs(dy) > 14) {
+              if (Math.abs(dy) > 13) {
                 swiped = true;
                 const five = state.abacus[r] >= 5 ? 5 : 0;
                 const nextOnes = dy < 0 ? Math.max(state.abacus[r] % 5, i + 1) : Math.min(state.abacus[r] % 5, i);
@@ -1771,8 +1833,7 @@
         const curOnes = state.abacus[0] % 5;
         b5.classList.toggle('hint-glow', need5 !== cur5);
         lowers.forEach((b, i) => {
-          const shouldGlow = (i < needOnes && i >= curOnes) || (i >= needOnes && i < curOnes);
-          b.classList.toggle('hint-glow', shouldGlow);
+          b.classList.toggle('hint-glow', (i < needOnes && i >= curOnes) || (i >= needOnes && i < curOnes));
         });
       };
 
@@ -1786,25 +1847,19 @@
       return frame;
     }
 
-    /* ---------- 9. BIRTHDAY CAKE & CANDLES SVG ---------- */
-    const CAKE_THEMES = [
-      { top: '#fda4af', icing: '#fff1f2', body1: '#fecdd3', body2: '#fb7185', cream: '#ffffff', berry: '#e11d48', plate: '#bae6fd' },
-      { top: '#fcd34d', icing: '#fef9c3', body1: '#fde68a', body2: '#f59e0b', cream: '#fffbeb', berry: '#dc2626', plate: '#e9d5ff' },
-      { top: '#a78bfa', icing: '#f5f3ff', body1: '#ddd6fe', body2: '#8b5cf6', cream: '#ffffff', berry: '#ec4899', plate: '#bbf7d0' },
-      { top: '#fdba74', icing: '#fff7ed', body1: '#92400e', body2: '#78350f', cream: '#fef3c7', berry: '#ef4444', plate: '#fecdd3' }
-    ];
-    const CANDLE_COLORS = ['#ef4444', '#3b82f6', '#22c55e', '#a855f7', '#ec4899', '#06b6d4', '#f97316', '#eab308', '#14b8a6', '#f43f5e'];
+    /* =========================================================================
+       8. SPIDER-MAN BIRTHDAY CAKE & CANDLES SVG
+       ========================================================================= */
+    const CANDLE_COLORS = ['#ef4444', '#2563eb', '#f59e0b', '#10b981', '#ec4899', '#8b5cf6', '#06b6d4', '#f97316', '#e11d48', '#3b82f6'];
 
-    function renderCakeWithCandles(n) {
-      const th = pick(CAKE_THEMES);
+    function renderSpideyCake(n) {
       let blownCount = 0;
       const blownSet = new Set();
 
       const wrap = document.createElement('div');
       wrap.className = 'cake-wrap';
 
-      // Spread N candles evenly across cake top (x from 54 to 266)
-      const leftX = n <= 4 ? 90 : (n <= 7 ? 68 : 52);
+      const leftX = n <= 4 ? 92 : (n <= 7 ? 68 : 54);
       const rightX = 320 - leftX;
       const step = n === 1 ? 0 : (rightX - leftX) / (n - 1);
       const cw = n <= 6 ? 15 : (n <= 8 ? 13 : 11);
@@ -1813,27 +1868,22 @@
       for (let i = 0; i < n; i++) {
         const cx = n === 1 ? 160 : leftX + i * step;
         const col = CANDLE_COLORS[i % CANDLE_COLORS.length];
-        const yBase = 104 + (i % 2 === 0 ? 0 : 4);
+        const yBase = 103 + (i % 2 === 0 ? 0 : 4);
         candlesSvg += `
           <g class="candle-hit" data-ci="${i}" role="button" aria-label="Մոմ">
             <rect x="${cx - 14}" y="${yBase - 68}" width="28" height="74" fill="transparent"/>
-            <!-- Candle stick -->
             <rect x="${cx - cw / 2}" y="${yBase - 42}" width="${cw}" height="44" rx="4" fill="${col}" stroke="#ffffff" stroke-width="1.5"/>
-            <line x1="${cx - cw / 2 + 1}" y1="${yBase - 30}" x2="${cx + cw / 2 - 1}" y2="${yBase - 22}" stroke="rgba(255,255,255,0.55)" stroke-width="2.5"/>
-            <line x1="${cx - cw / 2 + 1}" y1="${yBase - 16}" x2="${cx + cw / 2 - 1}" y2="${yBase - 8}" stroke="rgba(255,255,255,0.55)" stroke-width="2.5"/>
-            <!-- Wick -->
-            <line x1="${cx}" y1="${yBase - 42}" x2="${cx}" y2="${yBase - 48}" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
-            <!-- Animated Flame -->
+            <line x1="${cx - cw / 2 + 1}" y1="${yBase - 30}" x2="${cx + cw / 2 - 1}" y2="${yBase - 22}" stroke="rgba(255,255,255,0.6)" stroke-width="2.5"/>
+            <line x1="${cx - cw / 2 + 1}" y1="${yBase - 16}" x2="${cx + cw / 2 - 1}" y2="${yBase - 8}" stroke="rgba(255,255,255,0.6)" stroke-width="2.5"/>
+            <line x1="${cx}" y1="${yBase - 42}" x2="${cx}" y2="${yBase - 48}" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
             <g class="candle-flame">
               <ellipse cx="${cx}" cy="${yBase - 57}" rx="7.5" ry="12" fill="#f97316"/>
               <ellipse cx="${cx}" cy="${yBase - 55}" rx="4.5" ry="8" fill="#fde047"/>
               <circle cx="${cx}" cy="${yBase - 53}" r="2.2" fill="#ffffff"/>
             </g>
-            <!-- Blown smoke -->
             <text class="candle-smoke" x="${cx}" y="${yBase - 56}" text-anchor="middle" font-size="14">💨</text>
-            <!-- Counted number badge -->
             <g class="candle-badge">
-              <circle cx="${cx}" cy="${yBase - 62}" r="11.5" fill="#ec4899" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="${cx}" cy="${yBase - 62}" r="11.5" fill="#e11d48" stroke="#ffffff" stroke-width="2"/>
               <text class="candle-num" x="${cx}" y="${yBase - 57.5}" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900">${i + 1}</text>
             </g>
           </g>`;
@@ -1841,19 +1891,26 @@
 
       wrap.innerHTML = `
         <svg class="cake-svg" viewBox="0 0 320 225" xmlns="http://www.w3.org/2000/svg">
-          <!-- Plate -->
-          <ellipse cx="160" cy="204" rx="134" ry="16" fill="${th.plate}" stroke="#94a3b8" stroke-width="2"/>
-          <ellipse cx="160" cy="200" rx="116" ry="11" fill="#ffffff" opacity="0.75"/>
-          <!-- Cake base body -->
-          <rect x="44" y="108" width="232" height="90" rx="22" fill="${th.body1}" stroke="${th.body2}" stroke-width="3"/>
-          <!-- Cream stripe in middle -->
-          <path d="M46 152 Q70 162 94 152 T142 152 T190 152 T238 152 T274 152 L274 166 Q250 176 226 166 T178 166 T130 166 T82 166 T46 166 Z" fill="${th.cream}" opacity="0.9"/>
-          <!-- Top icing & drips -->
-          <path d="M42 114 Q42 96 66 96 L254 96 Q278 96 278 114 L278 124 Q266 140 254 125 Q240 144 226 125 Q212 142 198 124 Q182 145 166 125 Q150 143 136 125 Q120 144 104 125 Q88 142 74 124 Q58 140 42 124 Z" fill="${th.icing}" stroke="${th.top}" stroke-width="2.5"/>
-          <!-- Cute sprinkles & berries -->
-          <circle cx="80" cy="182" r="5" fill="${th.berry}"/><circle cx="120" cy="184" r="4.5" fill="#facc15"/>
-          <circle cx="160" cy="182" r="5" fill="${th.berry}"/><circle cx="200" cy="184" r="4.5" fill="#38bdf8"/>
-          <circle cx="240" cy="182" r="5" fill="${th.berry}"/>
+          <!-- Festive Plate -->
+          <ellipse cx="160" cy="204" rx="134" ry="16" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2.2"/>
+          <ellipse cx="160" cy="200" rx="116" ry="11" fill="#ffffff" opacity="0.82"/>
+          <!-- Spider-Man Red & Blue Cake Body -->
+          <rect x="44" y="108" width="232" height="90" rx="22" fill="#e11d48" stroke="#9f1239" stroke-width="3"/>
+          <!-- Blue bottom tier stripe -->
+          <path d="M46 164 L274 164 L274 178 Q274 196 254 196 L66 196 Q46 196 46 178 Z" fill="#1d4ed8"/>
+          <!-- Spider-web icing lines on cake -->
+          <path d="M46 136 Q160 156 274 136 M80 112 L92 164 M240 112 L228 164" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none"/>
+          <!-- White web-drip icing on top -->
+          <path d="M42 114 Q42 96 66 96 L254 96 Q278 96 278 114 L278 124 Q266 140 254 125 Q240 144 226 125 Q212 142 198 124 Q182 145 166 125 Q150 143 136 125 Q120 144 104 125 Q88 142 74 124 Q58 140 42 124 Z" fill="#fff5f5" stroke="#fecdd3" stroke-width="2.5"/>
+          <!-- Spider-Man Mask Emblem in center -->
+          <g transform="translate(160, 158)">
+            <circle cx="0" cy="0" r="20" fill="#e11d48" stroke="#ffffff" stroke-width="2.5"/>
+            <ellipse cx="-7" cy="-1" rx="5.5" ry="7.5" fill="#ffffff" stroke="#1e1b4b" stroke-width="2" transform="rotate(-15 -7 -1)"/>
+            <ellipse cx="7" cy="-1" rx="5.5" ry="7.5" fill="#ffffff" stroke="#1e1b4b" stroke-width="2" transform="rotate(15 7 -1)"/>
+          </g>
+          <!-- Gold stars on blue stripe -->
+          <text x="86" y="185" font-size="14" text-anchor="middle">⭐</text>
+          <text x="234" y="185" font-size="14" text-anchor="middle">⭐</text>
           ${candlesSvg}
         </svg>
         <div class="tap-guide">👆 Հպվի՛ր մոմերին և հաշվի՛ր</div>
@@ -1868,14 +1925,13 @@
             blownCount++;
             g.querySelector('.candle-num').textContent = String(blownCount);
             g.classList.add('candle-blown');
-            sfx.blow(blownCount);
-            buzz(22);
+            sfx.count(blownCount);
+            buzz(20);
             if (blownCount === n) {
-              setMood('happy', `Ապրե՛ս, Արե՛գ։ Հաշվեցիր բոլորը, հիմա սեղմի՛ր թիվը 👇`);
+              setMood('happy', 'Ապրե՛ս, Արե՛գ 🕷️ Հիմա սեղմի՛ր ճիշտ թիվը 👇');
             }
           } else {
-            const num = Number(g.querySelector('.candle-num').textContent);
-            sfx.count(num);
+            sfx.count(Number(g.querySelector('.candle-num').textContent));
           }
         });
       });
@@ -1883,7 +1939,9 @@
       return wrap;
     }
 
-    /* ---------- 10. CAKES TABLE & STORIES MODE ---------- */
+    /* =========================================================================
+       9. CAKES TABLE & SPIDER-MAN STORIES MODE
+       ========================================================================= */
     const CAKE_EMOJIS = ['🎂', '🧁', '🍰', '🍩', '🍮'];
 
     function renderCakesMode(q) {
@@ -1918,11 +1976,11 @@
             m.className = 'eaten-mark';
             m.textContent = '😋';
             item.appendChild(m);
-          }, 420 + (i - q.answer) * 220);
+          }, 420 + (i - q.answer) * 210);
         } else {
           if (isNew) {
             item.classList.add('arriving');
-            item.style.animationDelay = (0.35 + (i - q.start) * 0.2) + 's';
+            item.style.animationDelay = (0.35 + (i - q.start) * 0.18) + 's';
           }
           item.addEventListener('click', () => {
             if (state.locked) return;
@@ -1934,10 +1992,9 @@
               dot.textContent = String(counted);
               item.appendChild(dot);
               sfx.count(counted);
-              buzz(20);
+              buzz(18);
             } else {
-              const val = Number(item.querySelector('.num-dot').textContent);
-              sfx.count(val);
+              sfx.count(Number(item.querySelector('.num-dot').textContent));
             }
           });
         }
@@ -1969,7 +2026,9 @@
       return wrap;
     }
 
-    /* ---------- 11. QUESTION GENERATION & RENDERING ---------- */
+    /* =========================================================================
+       10. QUESTION ENGINE & GAME FLOW
+       ========================================================================= */
     let flashTimer = null;
     function clearFlashTimer() {
       if (flashTimer) { clearTimeout(flashTimer); flashTimer = null; }
@@ -1985,7 +2044,6 @@
         btn.type = 'button';
         btn.className = `btn-3d opt-btn opt-${idx % 4}`;
         btn.textContent = String(num);
-        btn.dataset.val = String(num);
         btn.addEventListener('click', () => onOptionPick(btn, num, answer));
         grid.appendChild(btn);
       });
@@ -2007,7 +2065,7 @@
         btn.disabled = true;
         btn.classList.add('opt-wrong');
         sfx.oops();
-        buzz(50);
+        buzz(45);
         setMood('oops', pick(ENCOURAGE));
         if (state.attempts >= 2) triggerHint(true);
       }
@@ -2024,13 +2082,14 @@
 
       sfx.ok();
       buzz([25, 35, 25]);
+      triggerSpideySwing();
       launchFireworks(false);
       setMood('happy', pick(PRAISE));
 
       if (state.roundStars >= ROUND_TARGET) {
-        setTimeout(showCelebration, 700);
+        setTimeout(showCelebration, 780);
       } else {
-        setTimeout(() => nextQuestion(), 1150);
+        setTimeout(() => nextQuestion(), 1250);
       }
     }
 
@@ -2048,13 +2107,12 @@
         setMood('think', 'Ահա թվերը տորթերի վրա, Արե՛գ ջան 💡');
       } else if (state.mode === 'read') {
         if (q.abacusEl) q.abacusEl.highlightActive();
-        const five = q.answer >= 5;
-        setMood('think', five
-          ? `Վերևի ոսկե ուլունքը 5 է, հետո հաշվի՛ր ներքևինները 💡`
-          : `Հաշվի՛ր վերև բարձրացած ուլունքները 💡`);
+        setMood('think', q.answer >= 5
+          ? 'Վերևի ոսկե ուլունքը 5 է, հետո հաշվի՛ր ներքևինները 💡'
+          : 'Հաշվի՛ր վերև բարձրացած ուլունքները 💡');
       } else if (state.mode === 'build') {
         if (q.abacusEl) q.abacusEl.highlightTarget(q.answer);
-        setMood('think', 'Շարժի՛ր փայլող ուլունքները դեպի մեջտեղի փայտիկը 💡');
+        setMood('think', 'Շարժի՛ր փայլող ուլունքները դեպի կապույտ փայտիկը 💡');
       } else if (state.mode === 'flash') {
         revealFlashAgain();
       }
@@ -2091,16 +2149,15 @@
       const countMax = state.maxRange;
 
       if (state.mode === 'candles') {
-        el.modeChip.textContent = '🎂 Տորթի մոմերը';
+        el.modeChip.textContent = '🎂 Սարդ-Տորթի մոմերը';
         const ans = pickTarget(countMax);
-        const cake = renderCakeWithCandles(ans);
-        el.visualZone.appendChild(cake);
+        el.visualZone.appendChild(renderSpideyCake(ans));
         state.q = { answer: ans };
         renderOptionButtons(buildOptions(ans, countMax), ans);
-        setMood('think', 'Արե՛գ ջան, քանի՞ մոմ կա տորթի վրա 🎂');
+        setMood('think', 'Արե՛գ ջան, քանի՞ մոմ կա Սարդ-Տորթի վրա 🎂');
 
       } else if (state.mode === 'cakes') {
-        const doStory = countMax >= 4 && Math.random() < 0.5;
+        const doStory = countMax >= 4 && Math.random() < 0.55;
         const emoji = pick(CAKE_EMOJIS);
         let q;
         if (!doStory) {
@@ -2109,15 +2166,15 @@
           q = { answer: ans, emoji, storyType: null, storyLabel: null };
           setMood('think', `Արե՛գ ջան, քանի՞ ${emoji} կա սեղանին։`);
         } else if (Math.random() < 0.5) {
-          el.modeChip.textContent = '🧁 Բերեցին էլի տորթ';
+          el.modeChip.textContent = '🕷️ Սպայդերմենը բերեց';
           const ans = rand(2, countMax);
           const start = rand(1, ans - 1);
           const added = ans - start;
           q = {
             answer: ans, start, emoji, storyType: 'add',
-            storyLabel: `Կար ${start} հատ, բերեցին ևս ${added}-ը 🍽️`
+            storyLabel: `Կար ${start} հատ, Սպայդերմենը բերեց ևս ${added}-ը 🕸️`
           };
-          setMood('think', `Բերեցին էլի տորթեր 🧁 Հիմա քանի՞սը եղավ, Արե՛գ։`);
+          setMood('think', 'Սպայդերմենը տորթեր բերեց 🕷️ Հիմա քանի՞սը եղավ, Արե՛գ։');
         } else {
           el.modeChip.textContent = '😋 Տորթերից կերան';
           const start = rand(2, countMax);
@@ -2127,7 +2184,7 @@
             answer: ans, start, emoji, storyType: 'eat',
             storyLabel: `Կար ${start} հատ, ${eaten}-ը կերան 😋`
           };
-          setMood('think', `Մի քանի տորթ կերան 😋 Քանի՞սը մնաց, Արե՛գ։`);
+          setMood('think', 'Տորթերից կերան 😋 Քանի՞սը մնաց, Արե՛գ ջան։');
         }
         q.view = renderCakesMode(q);
         el.visualZone.appendChild(q.view);
@@ -2144,7 +2201,7 @@
         el.visualZone.appendChild(box);
         state.q = { answer: ans, abacusEl: ab };
         renderOptionButtons(buildOptions(ans, soroMax), ans);
-        setMood('think', 'Արե՛գ ջան, ի՞նչ թիվ է ցույց տալիս աբակը 🧮');
+        setMood('think', 'Արե՛գ ջան, ի՞նչ թիվ է ցույց տալիս Սպայդեր-Աբակը 🧮');
 
       } else if (state.mode === 'build') {
         el.modeChip.textContent = '👆 Հավաքի՛ր թիվը';
@@ -2186,7 +2243,7 @@
           } else {
             state.attempts++;
             sfx.oops();
-            buzz(50);
+            buzz(45);
             setMood('oops', val === 0 ? 'Շարժի՛ր ուլունքները, Արե՛գ ջան 👆' : pick(ENCOURAGE));
             if (state.attempts >= 2) triggerHint(true);
           }
@@ -2206,7 +2263,7 @@
         const ab = buildSorobanEl({ rods: 1, interactive: false, initial: [ans] });
         const curtain = document.createElement('div');
         curtain.className = 'flash-curtain hidden';
-        curtain.innerHTML = '<div style="font-size:44px">❓</div><div style="font-size:13px">👁️ Նորից տես</div>';
+        curtain.innerHTML = '<div style="font-size:42px">❓</div><div style="font-size:13px">👁️ Նորից տես</div>';
         curtain.addEventListener('click', () => { sfx.click(); revealFlashAgain(); });
         ab.appendChild(curtain);
 
@@ -2238,8 +2295,8 @@
           initial: [0, 0],
           onChange: val => {
             numBox.textContent = String(val);
-            if (val > 0 && val <= 10) setMood('happy', `${val} ${'🎂'.repeat(val)}`);
-            else if (val > 10) setMood('happy', `Վա՜յ, մեծ թիվ՝ ${val} 🌟`);
+            if (val > 0 && val <= 10) setMood('happy', `${val} ${'🕷️'.repeat(val)}`);
+            else if (val > 10) setMood('happy', `Վա՜յ, սուպեր մեծ թիվ՝ ${val} 🌟`);
             else setMood('happy', 'Խաղա՛ ուլունքների հետ, Արե՛գ ջան 🌈');
           }
         });
@@ -2261,7 +2318,7 @@
         const clearBtn = document.createElement('button');
         clearBtn.type = 'button';
         clearBtn.className = 'btn-3d btn-blue';
-        clearBtn.style.height = '48px';
+        clearBtn.style.height = '46px';
         clearBtn.textContent = '🔄 0';
         clearBtn.addEventListener('click', () => { sfx.click(); nextQuestion(); });
 
@@ -2274,11 +2331,12 @@
       }
     }
 
-    /* ---------- 12. CELEBRATION & STICKER ALBUM ---------- */
+    /* =========================================================================
+       11. CELEBRATION & STICKER ALBUM MODALS
+       ========================================================================= */
     function showCelebration() {
       state.roundStars = 0;
 
-      // Unlock next sticker
       const remaining = STICKERS.map((_, i) => i).filter(i => !state.unlocked.includes(i));
       const idx = remaining.length ? remaining[0] : rand(0, STICKERS.length - 1);
       const isNew = !state.unlocked.includes(idx);
@@ -2290,8 +2348,8 @@
       renderAvatarInto(el.winAvatarSlot, 'win');
       el.winTitle.textContent = pick(WIN_TITLES);
       el.winSub.textContent = isNew
-        ? 'Դու հաղթեցիր 5 խնդիր և ստացար նոր պիտակ 🎁'
-        : 'Բոլոր պիտակները բացել ես, իսկական հրաշք ես 🌟';
+        ? 'Դու հաղթեցիր 5 խնդիր և բացեցիր նոր պիտակ 🎁'
+        : 'Բոլոր 24 պիտակները բացել ես, իսկական սուպերհերոս ես 🌟';
       el.winStickerEmoji.textContent = STICKERS[idx].e;
       el.winStickerName.textContent = STICKERS[idx].n;
 
@@ -2315,7 +2373,7 @@
           cell.addEventListener('click', () => {
             sfx.count((i % 10) + 1);
             buzz(18);
-            cell.style.transform = 'scale(1.22)';
+            cell.style.transform = 'scale(1.24)';
             setTimeout(() => { cell.style.transform = ''; }, 220);
           });
         }
@@ -2324,7 +2382,9 @@
       el.albumModal.classList.remove('hidden');
     }
 
-    /* ---------- 13. PARENT PANEL & PHOTO UPLOAD ---------- */
+    /* =========================================================================
+       12. PARENT PANEL & 256x256 AVATAR UPLOADER
+       ========================================================================= */
     let activePhotoMood = null;
     let resetArmed = false;
 
@@ -2356,7 +2416,7 @@
         el.avatarSlots.appendChild(slot);
       });
 
-      el.parentStatsTxt.textContent = `Լուծված՝ ${state.solvedCount} · Աստղեր՝ ${state.stars} · Պիտակներ՝ ${state.unlocked.length}/24`;
+      el.parentStatsTxt.textContent = `Լուծված՝ ${state.solvedCount} · ⭐ ${state.stars} · 🎁 ${state.unlocked.length}/24`;
       resetArmed = false;
       el.resetProgressBtn.textContent = 'Զրոյացնել';
     }
@@ -2388,7 +2448,9 @@
       evt.target.value = '';
     });
 
-    /* ---------- 14. EVENT LISTENERS ---------- */
+    /* =========================================================================
+       13. EVENT LISTENERS
+       ========================================================================= */
     el.dockBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         sfx.click();
@@ -2399,8 +2461,15 @@
       });
     });
 
+    el.avatarRing.addEventListener('click', () => {
+      sfx.thwip();
+      triggerSpideySwing();
+      setMood('happy', 'Սուպեր Արե՛գ 🕷️ Հրաշալի՛ է խաղալը։');
+    });
+
     el.hintBtn.addEventListener('click', () => triggerHint(false));
     el.peekBtn.addEventListener('click', () => { sfx.click(); revealFlashAgain(); });
+
     el.soundBtn.addEventListener('click', () => {
       state.soundOn = !state.soundOn;
       saveState();
@@ -2431,14 +2500,13 @@
       sfx.click();
       el.winModal.classList.add('hidden');
       const playModes = ['candles', 'cakes', 'read', 'build', 'flash'];
-      const others = playModes.filter(m => m !== state.mode);
-      state.mode = pick(others);
+      state.mode = pick(playModes.filter(m => m !== state.mode));
       saveState();
       syncHeader();
       nextQuestion();
     });
 
-    // Long-press (0.9s) for Parent Panel so Areg doesn't open it accidentally
+    // 0.9s long-press for Parent Panel
     let holdTimer = null;
     const startHold = () => {
       clearTimeout(holdTimer);
@@ -2505,7 +2573,9 @@
       renderParentPanel();
     });
 
-    /* ---------- 15. INIT ---------- */
+    /* =========================================================================
+       14. INITIALIZE
+       ========================================================================= */
     loadState();
     initAvatars();
     syncHeader();
