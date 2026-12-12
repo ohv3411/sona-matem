@@ -1,1 +1,1632 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#38bdf8" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Իմ ուրախ աբակը — Մենթալ թվաբանություն</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =========================================================================
+       ANDROID MOBILE FIT-TO-SCREEN (100dvh, ZERO SCROLL) & PLAY-STORE UI
+       ========================================================================= */
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .hidden { display: none !important; }
+
+    html, body {
+      margin: 0; padding: 0;
+      width: 100%; height: 100dvh; max-height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none;
+      font-family: 'Noto Sans Armenian', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(165deg, #fffdf2 0%, #e0f2fe 52%, #fce7f3 100%);
+      color: #1e293b;
+    }
+
+    /* Հիմնական ֆիքսված բջջային կոնտեյներ */
+    .app-shell {
+      position: relative; z-index: 10;
+      display: flex; flex-direction: column;
+      height: 100dvh; max-height: 100dvh;
+      width: 100%; max-width: 480px;
+      margin: 0 auto;
+      padding: 6px 8px env(safe-area-inset-bottom, 6px) 8px;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    /* 3D շոշափելի կոճակներ */
+    .btn-3d {
+      transition: transform 0.09s ease, box-shadow 0.09s ease, opacity 0.2s, filter 0.15s;
+      user-select: none; touch-action: manipulation;
+    }
+    .btn-3d:active:not(:disabled) { transform: translateY(3px); }
+
+    .btn-sky    { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); box-shadow: 0 5px 0 #0369a1, 0 8px 14px rgba(2,132,199,0.24); color: #fff; }
+    .btn-coral  { background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%); box-shadow: 0 5px 0 #9f1239, 0 8px 14px rgba(225,29,72,0.24); color: #fff; }
+    .btn-amber  { background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%); box-shadow: 0 5px 0 #92400e, 0 8px 14px rgba(217,119,6,0.24); color: #fff; }
+    .btn-violet { background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%); box-shadow: 0 5px 0 #5b21b6, 0 8px 14px rgba(124,58,237,0.24); color: #fff; }
+    .btn-green  { background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%); box-shadow: 0 5px 0 #15803d, 0 8px 16px rgba(22,163,74,0.3); color: #fff; }
+    .btn-sunny  { background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%); box-shadow: 0 5px 0 #b45309, 0 8px 14px rgba(245,158,11,0.28); color: #451a03; }
+
+    .btn-sky:active:not(:disabled), .btn-coral:active:not(:disabled), .btn-amber:active:not(:disabled),
+    .btn-violet:active:not(:disabled), .btn-green:active:not(:disabled), .btn-sunny:active:not(:disabled) {
+      box-shadow: 0 2px 0 rgba(0,0,0,0.22);
+    }
+
+    .digit-btn {
+      text-shadow: 0 2px 0 rgba(0,0,0,0.2);
+      height: clamp(54px, 9.2dvh, 74px);
+    }
+    .btn-correct {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%) !important;
+      box-shadow: 0 5px 0 #15803d, 0 0 22px rgba(34,197,94,0.55) !important;
+      color: #fff !important;
+      animation: popWin 0.42s ease;
+      opacity: 1 !important;
+    }
+    .btn-wobble {
+      background: #e2e8f0 !important;
+      box-shadow: 0 3px 0 #cbd5e1 !important;
+      color: #94a3b8 !important;
+      text-shadow: none !important;
+      animation: softWobble 0.38s ease;
+    }
+    .btn-dim { opacity: 0.38; }
+
+    @keyframes popWin { 0% { transform: scale(1); } 45% { transform: scale(1.09); } 75% { transform: scale(0.96); } 100% { transform: scale(1); } }
+    @keyframes softWobble { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
+
+    /* Ավատարի շրջանակ և տրամադրության ցատկ */
+    .avatar-ring {
+      background: conic-gradient(from 0deg, #fde047, #f59e0b, #fef08a, #ea580c, #fde047);
+      padding: 3px; border-radius: 9999px;
+      box-shadow: 0 4px 12px rgba(245,158,11,0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .avatar-pop {
+      animation: avatarSpring 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes avatarSpring {
+      0% { transform: scale(0.82) rotate(-6deg); }
+      45% { transform: scale(1.14) rotate(5deg); }
+      75% { transform: scale(0.96) rotate(-2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* 5-աստղանի արկածային ճանապարհ */
+    .star-slot {
+      width: 24px; height: 24px;
+      border-radius: 9999px;
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1), background 0.2s;
+    }
+    .star-slot.filled {
+      background: linear-gradient(180deg, #fef9c3 0%, #fde047 100%);
+      border-color: #f59e0b;
+      box-shadow: 0 0 8px rgba(250,204,21,0.6);
+      transform: scale(1.12);
+    }
+    .chest-wobble { animation: chestBob 1.8s ease-in-out infinite; }
+    @keyframes chestBob { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.12) rotate(-6deg); } }
+
+    .flying-star {
+      position: fixed; font-size: 34px; pointer-events: none; z-index: 120;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    /* Ներքևի 6 ռեժիմների վահանակ */
+    .mode-tab {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      touch-action: manipulation;
+    }
+    .mode-tab.active {
+      background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
+      border-color: #f59e0b;
+      box-shadow: 0 3px 0 #d97706;
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================================
+       ԻՐԱԿԱՆ ՍՈՐՈԲԱՆ — ՏՈԿՈՍԱՅԻՆ ՀԱՄԱՉԱՓՈՒԹՅՈՒՆ (ՄԻՇՏ ՏԵՂԱՎՈՐՎՈՒՄ Է ԷԿՐԱՆԻՆ)
+       ========================================================================= */
+    .soroban-frame {
+      position: relative;
+      display: inline-flex; justify-content: center;
+      padding: clamp(8px, 1.5dvh, 13px) clamp(14px, 3.5vw, 20px);
+      border-radius: 22px;
+      background: linear-gradient(180deg, #d99b52 0%, #b5722e 100%);
+      box-shadow: 0 8px 0 #854e1a, 0 12px 22px rgba(133,78,26,0.26), inset 0 2px 3px rgba(255,255,255,0.45);
+      border: 3px solid #995d21;
+      user-select: none;
+      touch-action: none;
+    }
+    .soroban-inner {
+      position: relative;
+      display: flex; justify-content: center; gap: 16px;
+      padding: 0 12px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fffbf2 0%, #fef3c7 100%);
+      box-shadow: inset 0 3px 8px rgba(133,78,26,0.24);
+    }
+    .soroban-beam {
+      position: absolute; left: 0; right: 0;
+      top: 31%; height: 5.5%;
+      background: linear-gradient(180deg, #c68642 0%, #8d5524 100%);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.26), inset 0 1px 2px rgba(255,255,255,0.35);
+      z-index: 15; border-radius: 4px;
+      display: flex; align-items: center; justify-content: space-around;
+      transition: box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .soroban-beam.beam-lit {
+      box-shadow: 0 0 12px rgba(250,204,21,0.9), 0 2px 5px rgba(0,0,0,0.22);
+      filter: brightness(1.14);
+    }
+    .beam-dot { width: 6px; height: 6px; border-radius: 9999px; background: #fffbeb; }
+
+    .soroban-rod {
+      position: relative;
+      width: clamp(66px, 18vw, 82px);
+      height: clamp(195px, 34dvh, 272px);
+    }
+    .rod-bar {
+      position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 9px;
+      background: linear-gradient(90deg, #b88048 0%, #e6bc8a 45%, #9c6430 100%);
+      z-index: 1;
+    }
+
+    .bead {
+      position: absolute; left: 50%;
+      width: 90%; height: 13%;
+      transform: translateX(-50%);
+      border-radius: 50% / 44%;
+      z-index: 10; cursor: grab;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: #fff; font-size: clamp(12px, 2dvh, 15px);
+      transition: top 0.2s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.2s;
+      touch-action: none;
+    }
+    .bead:active { cursor: grabbing; }
+    .bead::after {
+      content: ''; position: absolute;
+      top: 16%; left: 18%; right: 18%; height: 24%;
+      border-radius: 9999px; background: rgba(255,255,255,0.42);
+      pointer-events: none;
+    }
+    .bead-heaven {
+      background: radial-gradient(circle at 35% 30%, #fde047 0%, #f59e0b 55%, #b45309 100%);
+      box-shadow: 0 3px 0 #92400e, 0 5px 8px rgba(146,64,14,0.3);
+      text-shadow: 0 1px 2px rgba(120,53,15,0.55);
+    }
+    .bead-earth {
+      background: radial-gradient(circle at 35% 30%, #67e8f9 0%, #0284c7 58%, #075985 100%);
+      box-shadow: 0 3px 0 #0c4a6e, 0 5px 8px rgba(12,74,110,0.28);
+    }
+    .bead-earth-tens {
+      background: radial-gradient(circle at 35% 30%, #fda4af 0%, #e11d48 58%, #9f1239 100%);
+      box-shadow: 0 3px 0 #881337, 0 5px 8px rgba(136,19,55,0.28);
+    }
+
+    .bead-hint-glow {
+      box-shadow: 0 0 0 4px #fde047, 0 0 20px #f59e0b !important;
+      z-index: 25; animation: pulseRing 0.8s ease-in-out infinite;
+    }
+    @keyframes pulseRing { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.24); } }
+
+    .bead-badge {
+      position: absolute; top: -10px; right: -8px;
+      min-width: 24px; height: 24px; padding: 0 5px;
+      border-radius: 9999px; background: #16a34a; color: #fff;
+      font-size: 13px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.28);
+      z-index: 30; animation: popWin 0.35s ease;
+    }
+    .hand-pointer {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      font-size: 24px; pointer-events: none; z-index: 35;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.28));
+      animation: handBob 0.72s ease-in-out infinite;
+    }
+    @keyframes handBob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -7px); } }
+
+    /* Ֆլեշ Աբակի վարագույր */
+    .flash-curtain {
+      position: absolute; inset: 0; border-radius: 20px;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      z-index: 40; color: #fff;
+      box-shadow: inset 0 0 20px rgba(255,255,255,0.3);
+      animation: curtainIn 0.28s ease-out;
+    }
+    @keyframes curtainIn { 0% { opacity: 0; transform: scale(0.92); } 100% { opacity: 1; transform: scale(1); } }
+
+    /* Հաշվելի առարկաներ և «Պատմություն» անիմացիաներ */
+    .count-item {
+      position: relative;
+      width: clamp(46px, 12.5vw, 58px);
+      height: clamp(46px, 12.5vw, 58px);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: clamp(28px, 7.5vw, 38px);
+      border-radius: 16px; cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.34,1.56,0.64,1), background 0.2s;
+    }
+    .count-item:active { transform: scale(0.9); }
+    .count-item.counted { background: #fef9c3; box-shadow: 0 0 0 3px #facc15; transform: scale(1.06); }
+    .count-bubble {
+      position: absolute; top: -7px; right: -5px;
+      width: 23px; height: 23px; border-radius: 9999px;
+      background: #0284c7; color: #fff; font-size: 13px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.22);
+      animation: popWin 0.28s ease;
+    }
+    .story-arriving {
+      background: #dcfce7; box-shadow: 0 0 0 3px #4ade80;
+      animation: hopIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    @keyframes hopIn {
+      0% { transform: translateX(42px) translateY(-14px) scale(0.4); opacity: 0; }
+      65% { transform: translateX(-3px) translateY(-4px) scale(1.1); opacity: 1; }
+      100% { transform: translateX(0) translateY(0) scale(1); opacity: 1; }
+    }
+    .story-leaving-wrap {
+      position: relative;
+      width: clamp(46px, 12.5vw, 58px);
+      height: clamp(46px, 12.5vw, 58px);
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 16px; border: 2px dashed #cbd5e1;
+      background: rgba(241,245,249,0.55);
+    }
+    .story-leaving-ghost { font-size: clamp(26px, 7vw, 34px); opacity: 0.22; filter: grayscale(0.6); }
+    .story-flying {
+      position: absolute; font-size: clamp(28px, 7.5vw, 36px); pointer-events: none;
+      animation: flyAway 1.1s ease-in forwards;
+    }
+    @keyframes flyAway {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+      40% { transform: translate(10px, -20px) scale(1.08) rotate(12deg); opacity: 0.9; }
+      100% { transform: translate(34px, -68px) scale(0.45) rotate(26deg); opacity: 0; }
+    }
+
+    /* Հաղթանակի արևային շողեր */
+    .sunburst-wrap {
+      position: relative; width: 158px; height: 158px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sunburst-rays {
+      position: absolute; inset: -14px; border-radius: 9999px;
+      background: repeating-conic-gradient(from 0deg, rgba(253,224,71,0.58) 0deg 15deg, rgba(254,249,195,0.12) 15deg 30deg);
+      animation: spinSlow 14s linear infinite; pointer-events: none;
+    }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .pulse-replay { animation: gentlePulse 1.4s ease-in-out infinite; }
+    @keyframes gentlePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+
+    #fxCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 110; }
+    .modal-pop { animation: modalIn 0.38s cubic-bezier(0.34,1.56,0.64,1); }
+    @keyframes modalIn { 0% { transform: scale(0.82); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  </style>
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="app-shell">
+
+    <!-- 1. ԿՈՄՊԱԿՏ ՎԵՐԵՎԻ ՎԱՀԱՆԱԿ (~58px) -->
+    <header class="shrink-0 h-[58px] flex items-center justify-between gap-1.5 bg-white/92 backdrop-blur-md border-2 border-amber-200 rounded-2xl px-2 shadow-sm">
+      <div class="flex items-center gap-2 min-w-0">
+        <!-- Սեղմելի դինամիկ ավատար -->
+        <button id="headerAvatarBtn" type="button" aria-label="Երեխայի ավատար"
+          class="avatar-ring w-[48px] h-[48px] shrink-0 relative active:scale-95">
+          <div id="headerAvatarSlot" class="w-full h-full rounded-full overflow-hidden bg-sky-50 flex items-center justify-center"></div>
+        </button>
+        <!-- Կարճ խոսքի պիտակ -->
+        <div id="speechBadge" class="bg-sky-50 border border-sky-200 rounded-xl px-2 py-1 text-xs font-extrabold text-sky-900 truncate max-w-[110px] sm:max-w-[140px]">
+          Խաղա՜նք 😊
+        </div>
+      </div>
+
+      <!-- Աստղեր, Պիտակներ, Ձայն, Լիէկրան -->
+      <div class="flex items-center gap-1 shrink-0">
+        <div class="flex items-center gap-0.5 bg-amber-50 border border-amber-200 rounded-xl px-2 h-10 font-black text-amber-700 text-sm">
+          <span>⭐</span><span id="totalStarsTxt">0</span>
+        </div>
+        <button id="albumBtn" type="button" aria-label="Պիտակների ալբոմ"
+          class="btn-3d bg-pink-100 border-2 border-pink-300 rounded-xl px-2 h-10 flex items-center gap-0.5 font-black text-pink-700 text-sm">
+          <span class="text-lg leading-none">🏆</span><span id="stickersCountTxt">0</span>
+        </button>
+        <button id="soundBtn" type="button" aria-label="Ձայն"
+          class="btn-3d bg-sky-50 border-2 border-sky-200 rounded-xl w-10 h-10 flex items-center justify-center text-lg">🔊</button>
+        <button id="fullscreenBtn" type="button" aria-label="Լիէկրան"
+          class="btn-3d bg-indigo-50 border-2 border-indigo-200 rounded-xl w-10 h-10 flex items-center justify-center text-lg font-black text-indigo-700">⛶</button>
+      </div>
+    </header>
+
+    <!-- 2. 5-ԱՍՏՂԱՆԻ ԱՐԿԱԾԱՅԻՆ ՃԱՆԱՊԱՐՀ (~30px) -->
+    <div class="shrink-0 h-[30px] flex items-center justify-between bg-white/85 border border-amber-200 rounded-2xl px-3">
+      <div id="starBar" class="flex items-center gap-2">
+        <span class="star-slot"></span>
+        <span class="star-slot"></span>
+        <span class="star-slot"></span>
+        <span class="star-slot"></span>
+        <span class="star-slot"></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-2xl leading-none chest-wobble" title="Գանձատուփ">🎁</span>
+        <button id="parentHoldBtn" type="button" aria-label="Ծնողների վահանակ (սեղմած պահել)"
+          class="w-7 h-7 rounded-lg bg-slate-100 border border-slate-200 text-slate-400 text-xs flex items-center justify-center select-none"
+          style="touch-action:none">⚙️</button>
+      </div>
+    </div>
+
+    <!-- 3. ՃԿՈՒՆ ՀԻՄՆԱԿԱՆ ԽԱՂԱՅԻՆ ՏԱՐԱԾՔ (flex: 1, ZERO OVERFLOW) -->
+    <main class="flex-1 min-h-0 bg-white/95 backdrop-blur-md border-2 border-sky-200 rounded-3xl p-2.5 sm:p-3.5 shadow-md flex flex-col justify-between items-center overflow-hidden">
+      <!-- Վերևի փոքր տող (ռեժիմի անուն + հուշում / կրկնել) -->
+      <div class="w-full shrink-0 flex items-center justify-between gap-2">
+        <span id="modeBadge" class="inline-flex items-center gap-1 bg-sky-100 text-sky-800 font-extrabold text-xs px-2.5 py-1 rounded-full">
+          🧮 Կարդա
+        </span>
+        <div class="flex items-center gap-1.5">
+          <button id="replayBtn" type="button" aria-label="Կրկնել"
+            class="hidden btn-3d bg-emerald-100 border-2 border-emerald-300 text-emerald-800 rounded-full px-3 h-9 font-black text-base flex items-center justify-center">🔁</button>
+          <button id="hintBtn" type="button" aria-label="Հուշում"
+            class="btn-3d bg-amber-100 border-2 border-amber-300 text-amber-800 rounded-full px-3 h-9 font-black text-base flex items-center justify-center">💡</button>
+        </div>
+      </div>
+
+      <!-- Կենտրոնական բեմ (Սորոբան կամ առարկաներ) -->
+      <div id="stageArea" class="w-full flex-1 min-h-0 flex flex-col items-center justify-center gap-2 overflow-hidden"></div>
+
+      <!-- Ներքևի պատասխանների գոտի -->
+      <div class="w-full shrink-0 flex flex-col items-center justify-end gap-2 pt-1">
+        <div id="choicesGrid" class="hidden w-full grid-cols-2 gap-2.5"></div>
+
+        <button id="checkAbacusBtn" type="button" aria-label="Ստուգել"
+          class="hidden btn-3d btn-green w-full max-w-[260px] h-[54px] rounded-2xl text-3xl font-black flex items-center justify-center">
+          ✔
+        </button>
+
+        <button id="nextBtn" type="button" aria-label="Հաջորդը"
+          class="hidden btn-3d btn-green w-full max-w-[260px] h-[54px] rounded-2xl text-3xl font-black flex items-center justify-center">
+          ➡️
+        </button>
+      </div>
+    </main>
+
+    <!-- 4. ՆԵՐՔԵՎԻ 6 ՌԵԺԻՄՆԵՐԻ ՎԱՀԱՆԱԿ (~62px, 1 տողում) -->
+    <nav class="shrink-0 h-[62px] grid grid-cols-6 gap-1 bg-white/90 border-2 border-sky-100 rounded-2xl p-1 shadow-sm" aria-label="Խաղի ռեժիմներ">
+      <button data-mode="read"  class="mode-tab active rounded-xl border-2 border-transparent flex flex-col items-center justify-center leading-none gap-0.5">
+        <span class="text-xl sm:text-2xl">🧮</span><span class="text-[9px] font-extrabold text-slate-700">Կարդա</span>
+      </button>
+      <button data-mode="build" class="mode-tab rounded-xl border-2 border-transparent flex flex-col items-center justify-center leading-none gap-0.5">
+        <span class="text-xl sm:text-2xl">👆</span><span class="text-[9px] font-extrabold text-slate-700">Հավաքի՛ր</span>
+      </button>
+      <button data-mode="count" class="mode-tab rounded-xl border-2 border-transparent flex flex-col items-center justify-center leading-none gap-0.5">
+        <span class="text-xl sm:text-2xl">🍎</span><span class="text-[9px] font-extrabold text-slate-700">Հաշվի՛ր</span>
+      </button>
+      <button data-mode="story" class="mode-tab rounded-xl border-2 border-transparent flex flex-col items-center justify-center leading-none gap-0.5">
+        <span class="text-xl sm:text-2xl">🦋</span><span class="text-[9px] font-extrabold text-slate-700">Պատմ․</span>
+      </button>
+      <button data-mode="flash" class="mode-tab rounded-xl border-2 border-transparent flex flex-col items-center justify-center leading-none gap-0.5">
+        <span class="text-xl sm:text-2xl">⚡</span><span class="text-[9px] font-extrabold text-slate-700">Ֆլեշ</span>
+      </button>
+      <button data-mode="free"  class="mode-tab rounded-xl border-2 border-transparent flex flex-col items-center justify-center leading-none gap-0.5">
+        <span class="text-xl sm:text-2xl">🌈</span><span class="text-[9px] font-extrabold text-slate-700">Ազատ</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================================================================
+       ՄՈԴԱԼ 1: ՀԱՂԹԱՆԱԿԻ ՄԵԾ ՏՈՆԱԿԱՏԱՐՈՒԹՅՈՒՆ (ԱՄԵՆ 5 ԱՍՏՂԻՑ)
+       ========================================================================= -->
+  <div id="victoryModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-pop bg-white border-4 border-amber-300 rounded-[30px] p-5 max-w-sm w-full text-center shadow-2xl flex flex-col items-center gap-3">
+      <div class="sunburst-wrap mt-1">
+        <div class="sunburst-rays"></div>
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 text-4xl z-20 drop-shadow">👑</div>
+        <div class="avatar-ring w-32 h-32 relative z-10">
+          <div id="victoryAvatarSlot" class="w-full h-full rounded-full overflow-hidden bg-sky-50 flex items-center justify-center"></div>
+        </div>
+        <span class="absolute bottom-1 right-1 text-2xl z-20">⭐</span>
+        <span class="absolute bottom-1 left-1 text-2xl z-20">✨</span>
+      </div>
+
+      <h2 id="victoryTitle" class="text-xl font-black text-amber-600 leading-snug">Կեցցե՛ս, չեմպիո՜ն։</h2>
+
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl px-4 py-1.5 flex items-center gap-3">
+        <span class="text-2xl">🎁</span>
+        <span id="victorySticker" class="text-5xl leading-none">🦖</span>
+        <span class="text-2xl">🎉</span>
+      </div>
+
+      <div class="w-full flex flex-col gap-2 mt-1">
+        <button id="playAgainBtn" type="button"
+          class="btn-3d btn-green pulse-replay w-full h-[60px] rounded-2xl text-xl font-black flex items-center justify-center gap-2">
+          <span class="text-2xl">🔄</span><span>Նորից խաղալ</span>
+        </button>
+        <button id="otherGameBtn" type="button"
+          class="btn-3d btn-violet w-full h-[54px] rounded-2xl text-lg font-black flex items-center justify-center gap-2">
+          <span class="text-2xl">🎲</span><span>Այլ խաղ</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ՄՈԴԱԼ 2: ՊԻՏԱԿՆԵՐԻ ԱԼԲՈՄ (24 ՊԻՏԱԿ — ՀՊՎԵԼԻՍ ՑԱՏԿՈՒՄ ԵՆ ՈՒ ՀՆՉՈՒՄ)
+       ========================================================================= -->
+  <div id="albumModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-pop bg-white border-4 border-pink-200 rounded-3xl p-4 max-w-md w-full shadow-2xl flex flex-col gap-3 max-h-[86dvh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-black text-pink-600">🏆 Իմ պիտակները</h2>
+        <button id="closeAlbumBtn" type="button" class="w-10 h-10 rounded-xl bg-pink-50 border border-pink-200 text-lg font-black text-pink-700">✕</button>
+      </div>
+      <div id="stickersGrid" class="grid grid-cols-4 gap-2"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ՄՈԴԱԼ 3: ԾՆՈՂՆԵՐԻ ԳԱՂՏՆԻ ՎԱՀԱՆԱԿ (4 ԱՎԱՏԱՐ + ԿԱՐԳԱՎՈՐՈՒՄՆԵՐ)
+       ========================================================================= -->
+  <div id="parentModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-pop bg-white border-2 border-sky-200 rounded-3xl p-4 max-w-md w-full shadow-2xl flex flex-col gap-3 max-h-[88dvh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-black text-slate-800">⚙️ Ծնողների վահանակ</h2>
+        <button id="closeParentBtn" type="button" class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 text-lg font-bold">✕</button>
+      </div>
+
+      <!-- 4 տրամադրության ավատարների ներբեռնիչ -->
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5 flex flex-col gap-2">
+        <div class="text-xs font-extrabold text-amber-900">📷 Երեխայի 4 ավատարները (սեղմեք նկար ընտրելու համար)</div>
+        <div id="avatarUploaderGrid" class="grid grid-cols-2 gap-2"></div>
+        <input id="moodFileInput" type="file" accept="image/*" class="hidden" />
+      </div>
+
+      <!-- Թվերի միջակայք -->
+      <div class="bg-sky-50 border border-sky-100 rounded-2xl p-2.5 flex flex-col gap-1.5">
+        <div class="text-xs font-extrabold text-sky-900">Թվերի միջակայք</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-range="4" class="range-opt py-2 px-1 rounded-xl border-2 text-[11px] font-extrabold leading-tight">1–4<br><span class="font-normal text-[10px]">ներքևի</span></button>
+          <button data-range="5" class="range-opt py-2 px-1 rounded-xl border-2 text-[11px] font-extrabold leading-tight">1–5<br><span class="font-normal text-[10px]">+5 ուլունք</span></button>
+          <button data-range="9" class="range-opt py-2 px-1 rounded-xl border-2 text-[11px] font-extrabold leading-tight">1–9<br><span class="font-normal text-[10px]">ամբողջ ձող</span></button>
+        </div>
+      </div>
+
+      <!-- Ֆլեշ արագություն -->
+      <div class="bg-violet-50 border border-violet-100 rounded-2xl p-2.5 flex flex-col gap-1.5">
+        <div class="text-xs font-extrabold text-violet-900">⚡ Ֆլեշ Աբակի արագություն</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-flash="4000" class="flash-opt py-1.5 rounded-xl border-2 text-xs font-extrabold">Դանդաղ</button>
+          <button data-flash="2500" class="flash-opt py-1.5 rounded-xl border-2 text-xs font-extrabold">Միջին</button>
+          <button data-flash="1600" class="flash-opt py-1.5 rounded-xl border-2 text-xs font-extrabold">Արագ</button>
+        </div>
+      </div>
+
+      <!-- Անջատիչներ -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-2.5 flex flex-col gap-2 text-xs font-bold">
+        <label class="flex items-center justify-between cursor-pointer">
+          <span>«5» նշանը ոսկեգույն ուլունքի վրա</span>
+          <input id="toggleFiveBadge" type="checkbox" class="w-5 h-5 accent-amber-500" />
+        </label>
+        <label class="flex items-center justify-between cursor-pointer">
+          <span>Թրթռում (Vibration)</span>
+          <input id="toggleVibrate" type="checkbox" class="w-5 h-5 accent-sky-500" />
+        </label>
+      </div>
+
+      <!-- Անվտանգ զրոյացում -->
+      <button id="resetStatsBtn" type="button"
+        class="h-11 rounded-2xl border-2 border-rose-200 text-rose-700 font-extrabold text-xs hover:bg-rose-50">
+        Զրոյացնել աստղերն ու պիտակները
+      </button>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =========================================================================
+       1. ՀԱՍՏԱՏՈՒՆՆԵՐ ԵՎ ՊԱՀՊԱՆՈՒՄ
+       ========================================================================= */
+    const STORAGE_KEY = 'abacus_android_hy_v3';
+    const MOODS = ['happy', 'think', 'oops', 'win'];
+    const MOOD_LABELS = {
+      happy: '😊 Ուրախ',
+      think: '🤔 Մտածում է',
+      oops:  '👍 Ոգևորող',
+      win:   '👑 Հաղթանակ'
+    };
+    const PHOTO_KEY = mood => `abacus_avatar_mood_${mood}_v3`;
+
+    const STICKERS = [
+      '🦖', '🚀', '🏎️', '🦁', '🐬', '🤖', '🚂', '🚁',
+      '🐘', '🦊', '⚽', '🎸', '🦋', '🐼', '🦄', '🐙',
+      '🚒', '🛸', '🐢', '🦅', '🐳', '🐯', '🧸', '👑'
+    ];
+    const THEMES = [
+      ['🦕', '🦖'], ['🚀', '🛸', '⭐'], ['🚗', '🏎️', '🚒'],
+      ['🍓', '🍎', '🍌'], ['🦁', '🐘', '🐯'], ['🐬', '🐳', '🐙']
+    ];
+    const MODE_INFO = {
+      read:  { icon: '🧮', label: '🧮 Կարդա աբակը' },
+      build: { icon: '👆', label: '👆 Հավաքի՛ր' },
+      count: { icon: '🍎', label: '🍎 Հաշվի՛ր' },
+      story: { icon: '🦋', label: '🦋 Պատմություն' },
+      flash: { icon: '⚡', label: '⚡ Ֆլեշ Աբակ' },
+      free:  { icon: '🌈', label: '🌈 Ազատ աբակ' }
+    };
+    const PLAYABLE_MODES = ['read', 'build', 'count', 'story', 'flash'];
+    const PRAISES = [
+      'Կեցցե՛ս, չեմպիո՜ն։ 🏆',
+      'Ապրե՛ս, հրաշալի՛ է։ 🌟',
+      'Դու իսկական հանճար ես։ 👑',
+      'Ուռա՜, հաղթեցի՜ր։ 🚀'
+    ];
+
+    const state = {
+      mode: 'read',
+      maxRange: 9,
+      flashMs: 2500,
+      showFiveBadge: true,
+      soundOn: true,
+      vibrateOn: true,
+      starProgress: 0,
+      totalStars: 0,
+      unlockedStickers: [],
+      freeRods: 1,
+      themeIdx: 0,
+      firstTurnDone: { build: false, count: false },
+
+      currentMood: 'happy',
+      current: null,
+      attempts: 0,
+      locked: false,
+      abacusCtrl: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (MODE_INFO[p.mode]) state.mode = p.mode;
+        if ([4, 5, 9].includes(p.maxRange)) state.maxRange = p.maxRange;
+        if ([1600, 2500, 4000].includes(p.flashMs)) state.flashMs = p.flashMs;
+        if (typeof p.showFiveBadge === 'boolean') state.showFiveBadge = p.showFiveBadge;
+        if (typeof p.soundOn === 'boolean') state.soundOn = p.soundOn;
+        if (typeof p.vibrateOn === 'boolean') state.vibrateOn = p.vibrateOn;
+        if (typeof p.starProgress === 'number') state.starProgress = p.starProgress % 5;
+        if (typeof p.totalStars === 'number') state.totalStars = p.totalStars;
+        if (Array.isArray(p.unlockedStickers)) state.unlockedStickers = p.unlockedStickers;
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mode: state.mode, maxRange: state.maxRange, flashMs: state.flashMs,
+          showFiveBadge: state.showFiveBadge, soundOn: state.soundOn, vibrateOn: state.vibrateOn,
+          starProgress: state.starProgress, totalStars: state.totalStars, unlockedStickers: state.unlockedStickers
+        }));
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       2. DOM
+       ========================================================================= */
+    const $ = id => document.getElementById(id);
+    const el = {
+      headerAvatarBtn: $('headerAvatarBtn'), headerAvatarSlot: $('headerAvatarSlot'), speechBadge: $('speechBadge'),
+      totalStarsTxt: $('totalStarsTxt'), stickersCountTxt: $('stickersCountTxt'),
+      albumBtn: $('albumBtn'), soundBtn: $('soundBtn'), fullscreenBtn: $('fullscreenBtn'),
+      starBar: $('starBar'), parentHoldBtn: $('parentHoldBtn'),
+      modeBadge: $('modeBadge'), replayBtn: $('replayBtn'), hintBtn: $('hintBtn'),
+      stageArea: $('stageArea'), choicesGrid: $('choicesGrid'), checkAbacusBtn: $('checkAbacusBtn'), nextBtn: $('nextBtn'),
+      victoryModal: $('victoryModal'), victoryAvatarSlot: $('victoryAvatarSlot'), victoryTitle: $('victoryTitle'),
+      victorySticker: $('victorySticker'), playAgainBtn: $('playAgainBtn'), otherGameBtn: $('otherGameBtn'),
+      albumModal: $('albumModal'), closeAlbumBtn: $('closeAlbumBtn'), stickersGrid: $('stickersGrid'),
+      parentModal: $('parentModal'), closeParentBtn: $('closeParentBtn'), avatarUploaderGrid: $('avatarUploaderGrid'),
+      moodFileInput: $('moodFileInput'), toggleFiveBadge: $('toggleFiveBadge'), toggleVibrate: $('toggleVibrate'),
+      resetStatsBtn: $('resetStatsBtn'), fxCanvas: $('fxCanvas')
+    };
+
+    /* =========================================================================
+       3. 4 ԴԻՆԱՄԻԿ ԱՎԱՏԱՐՆԵՐ (localStorage -> ./avatar-{mood}.jpg/.png -> ./avatar.jpg/.png -> 4 SVG)
+       ========================================================================= */
+    function makeBoySvg(mood) {
+      const bg = {
+        happy: ['#e0f2fe', '#fef3c7'],
+        think: ['#ede9fe', '#e0f2fe'],
+        oops:  ['#dcfce7', '#fef9c3'],
+        win:   ['#fef08a', '#fed7aa']
+      }[mood];
+
+      const mouth = mood === 'think'
+        ? '<circle cx="62" cy="69" r="3" fill="#b94a5a"/>'
+        : mood === 'win'
+          ? '<path d="M49 65 Q60 77 71 65 Z" fill="#e11d48"/>'
+          : '<path d="M51 67 Q60 74 69 67" fill="none" stroke="#b94a5a" stroke-width="2.7" stroke-linecap="round"/>';
+
+      const extra = mood === 'happy'
+        ? '<text x="86" y="42" font-size="18">👋</text>'
+        : mood === 'think'
+          ? '<text x="84" y="34" font-size="18">💡</text><circle cx="66" cy="76" r="5" fill="#fde2cc" stroke="#e5b99b" stroke-width="1"/>'
+          : mood === 'oops'
+            ? '<text x="84" y="42" font-size="19">👍</text>'
+            : '<text x="48" y="21" font-size="22">👑</text><text x="8" y="44" font-size="16">🙌</text><text x="90" y="44" font-size="16">✨</text>';
+
+      return `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="bg_${mood}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${bg[0]}"/><stop offset="100%" stop-color="${bg[1]}"/></linearGradient></defs>
+        <rect width="120" height="120" fill="url(#bg_${mood})"/>
+        <!-- Մուգ կապույտ ժիլետ, կոճակներ, բեժ սվիտեր -->
+        <path d="M16 122 C22 92, 38 84, 60 84 C82 84, 98 92, 104 122 Z" fill="#1e2952"/>
+        <path d="M46 84 L60 102 L74 84 Z" fill="#e5d5c3"/>
+        <rect x="49" y="76" width="22" height="14" rx="7" fill="#e5d5c3"/>
+        <circle cx="60" cy="107" r="2.2" fill="#f8fafc"/>
+        <circle cx="60" cy="115" r="2.2" fill="#f8fafc"/>
+        <circle cx="77" cy="99" r="3.2" fill="#f59e0b" opacity="0.9"/>
+        <!-- Ականջներ և դեմք -->
+        <circle cx="33" cy="59" r="6.5" fill="#f7cfb4"/><circle cx="87" cy="59" r="6.5" fill="#f7cfb4"/>
+        <ellipse cx="60" cy="56" rx="26" ry="27" fill="#fde2cc"/>
+        <!-- Կարճ մուգ մազեր և չոլկա -->
+        <path d="M33 52 C32 30, 44 21, 60 21 C76 21, 88 30, 87 52 C84 42, 79 38, 72 37 L67 42 L61 36 L54 42 L48 37 C41 39, 36 44, 33 52 Z" fill="#231915"/>
+        <!-- Հոնքեր և մեծ շագանակագույն աչքեր -->
+        <path d="M43 46 Q49 43 55 46" fill="none" stroke="#2f211c" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M65 46 Q71 43 77 46" fill="none" stroke="#2f211c" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="49" cy="54" r="4.2" fill="#3b2316"/><circle cx="71" cy="54" r="4.2" fill="#3b2316"/>
+        <circle cx="50.4" cy="52.5" r="1.4" fill="#fff"/><circle cx="72.4" cy="52.5" r="1.4" fill="#fff"/>
+        <circle cx="41" cy="63" r="4.2" fill="#fda4af" opacity="0.5"/><circle cx="79" cy="63" r="4.2" fill="#fda4af" opacity="0.5"/>
+        ${mouth}
+        ${extra}
+      </svg>`;
+    }
+
+    const avatarSrc = { happy: null, think: null, oops: null, win: null };
+
+    function getAvatarHtml(mood) {
+      return avatarSrc[mood]
+        ? `<img src="${avatarSrc[mood]}" alt="${MOOD_LABELS[mood]}" class="w-full h-full object-cover" />`
+        : makeBoySvg(mood);
+    }
+
+    function setMood(mood, speech = null) {
+      state.currentMood = mood;
+      el.headerAvatarSlot.innerHTML = getAvatarHtml(mood);
+      el.headerAvatarBtn.classList.remove('avatar-pop');
+      void el.headerAvatarBtn.offsetWidth;
+      el.headerAvatarBtn.classList.add('avatar-pop');
+      if (speech) el.speechBadge.textContent = speech;
+    }
+
+    function probeAvatarChain(mood, list, idx = 0) {
+      if (idx >= list.length) return;
+      const img = new Image();
+      img.onload = () => {
+        avatarSrc[mood] = list[idx];
+        if (state.currentMood === mood) el.headerAvatarSlot.innerHTML = getAvatarHtml(mood);
+        if (mood === 'win') el.victoryAvatarSlot.innerHTML = getAvatarHtml('win');
+      };
+      img.onerror = () => probeAvatarChain(mood, list, idx + 1);
+      img.src = list[idx];
+    }
+
+    function initAvatars() {
+      MOODS.forEach(mood => {
+        try {
+          const saved = localStorage.getItem(PHOTO_KEY(mood));
+          if (saved) { avatarSrc[mood] = saved; return; }
+        } catch (e) {}
+        probeAvatarChain(mood, [
+          `./avatar-${mood}.jpg`, `./avatar-${mood}.png`,
+          './avatar.jpg', './avatar.png'
+        ]);
+      });
+      setMood('happy', 'Խաղա՜նք 😊');
+      el.victoryAvatarSlot.innerHTML = getAvatarHtml('win');
+    }
+
+    /* =========================================================================
+       4. ՁԱՅՆԵՐ (WEB AUDIO API) ԵՎ ԹՐԹՌՈՒՄ (VIBRATE)
+       ========================================================================= */
+    let audioCtx = null;
+    function getCtx() {
+      if (!audioCtx) {
+        const A = window.AudioContext || window.webkitAudioContext;
+        if (A) { try { audioCtx = new A(); } catch (e) { return null; } }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    // Ապակողպել AudioContext-ը առաջին հպմանը (Android Chrome պահանջ)
+    document.addEventListener('pointerdown', () => { getCtx(); }, { once: true });
+
+    function vibrate(pattern) {
+      try { if (state.vibrateOn && navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+    }
+
+    function playTone(freq, dur, type = 'sine', off = 0, vol = 0.16) {
+      if (!state.soundOn) return;
+      const ctx = getCtx(); if (!ctx) return;
+      const now = ctx.currentTime + off;
+      const osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = type; osc.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(now); osc.stop(now + dur + 0.02);
+    }
+
+    const SCALE = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77, 1046.5, 1174.66];
+    const sounds = {
+      clack(isHeaven = false) {
+        vibrate(12);
+        if (!state.soundOn) return;
+        const ctx = getCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = 'triangle';
+        const base = isHeaven ? 460 : 650;
+        osc.frequency.setValueAtTime(base, now);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.44, now + 0.045);
+        g.gain.setValueAtTime(0.22, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.06);
+      },
+      note(i) { vibrate(10); playTone(SCALE[i % SCALE.length], 0.18, 'sine', 0, 0.17); },
+      giggle() { playTone(660, 0.09, 'sine', 0, 0.14); playTone(880, 0.11, 'sine', 0.09, 0.14); playTone(1046, 0.14, 'sine', 0.19, 0.14); },
+      boing() { vibrate(35); playTone(260, 0.15, 'sine', 0, 0.12); playTone(205, 0.18, 'sine', 0.08, 0.10); },
+      win() {
+        vibrate([20, 30, 20]);
+        playTone(523.25, 0.12, 'triangle', 0, 0.16);
+        playTone(659.25, 0.12, 'triangle', 0.08, 0.16);
+        playTone(783.99, 0.14, 'triangle', 0.16, 0.16);
+        playTone(1046.5, 0.28, 'triangle', 0.24, 0.18);
+      },
+      fanfare() {
+        vibrate([30, 40, 30, 40, 60]);
+        [[523.25,0.12,0],[659.25,0.12,0.1],[783.99,0.12,0.2],[1046.5,0.2,0.32],[783.99,0.12,0.48],[1046.5,0.42,0.6]]
+          .forEach(([f,d,t]) => playTone(f, d, 'triangle', t, 0.17));
+      }
+    };
+
+    /* =========================================================================
+       5. ՀՐԱՎԱՌՈՒԹՅՈՒՆ ԵՎ ԿՈՆՖԵՏԻ
+       ========================================================================= */
+    let particles = [], fxId = null;
+    function sizeFx() { el.fxCanvas.width = window.innerWidth; el.fxCanvas.height = window.innerHeight; }
+    window.addEventListener('resize', sizeFx); sizeFx();
+
+    function launchFireworks() {
+      sizeFx();
+      const colors = ['#f59e0b', '#38bdf8', '#fb7185', '#4ade80', '#a78bfa', '#fde047'];
+      for (let i = 0; i < 75; i++) {
+        particles.push({
+          kind: 'rect', x: Math.random() * el.fxCanvas.width, y: -20 - Math.random() * 120,
+          w: 8, h: 6, color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4, vy: 2.5 + Math.random() * 4,
+          rot: Math.random() * 6, vRot: (Math.random() - 0.5) * 0.22, life: 145
+        });
+      }
+      [[0.25, 0.28], [0.75, 0.26], [0.5, 0.2]].forEach(([rx, ry]) => {
+        const bx = el.fxCanvas.width * rx, by = el.fxCanvas.height * ry;
+        for (let i = 0; i < 24; i++) {
+          const ang = (Math.PI * 2 * i) / 24;
+          const spd = 2.4 + Math.random() * 4;
+          particles.push({
+            kind: 'spark', x: bx, y: by, r: 4, color: colors[Math.floor(Math.random() * colors.length)],
+            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 65
+          });
+        }
+      });
+      if (!fxId) animateFx();
+    }
+
+    function animateFx() {
+      const ctx = el.fxCanvas.getContext('2d');
+      ctx.clearRect(0, 0, el.fxCanvas.width, el.fxCanvas.height);
+      const next = [];
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy; p.vy += p.kind === 'spark' ? 0.08 : 0.05; p.life--;
+        if (p.life > 0 && p.y < el.fxCanvas.height + 30) {
+          next.push(p);
+          ctx.save(); ctx.globalAlpha = Math.min(1, p.life / 25); ctx.fillStyle = p.color;
+          if (p.kind === 'spark') { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
+          else { p.rot += p.vRot; ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillRect(-4, -3, p.w, p.h); }
+          ctx.restore();
+        }
+      }
+      particles = next;
+      fxId = particles.length ? requestAnimationFrame(animateFx) : null;
+    }
+
+    /* =========================================================================
+       6. ՕԺԱՆԴԱԿ ՖՈՒՆԿՑԻԱՆԵՐ
+       ========================================================================= */
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+    const shuffle = arr => {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+
+    function makeOptions(answer, maxLimit) {
+      const set = new Set([answer]);
+      const add = v => { if (set.size < 4 && v >= 1 && v <= maxLimit && v !== answer) set.add(v); };
+      for (const d of shuffle([1, -1, 2, -2, 3, -3, 5, -5])) add(answer + d);
+      for (let v = 1; set.size < 4 && v <= Math.max(maxLimit, 4); v++) add(v);
+      return shuffle(Array.from(set));
+    }
+
+    function updateHeader() {
+      el.soundBtn.textContent = state.soundOn ? '🔊' : '🔇';
+      el.totalStarsTxt.textContent = state.totalStars;
+      el.stickersCountTxt.textContent = state.unlockedStickers.length;
+      el.starBar.querySelectorAll('.star-slot').forEach((s, i) => {
+        const filled = i < state.starProgress;
+        s.classList.toggle('filled', filled);
+        s.textContent = filled ? '⭐' : '';
+      });
+    }
+
+    function animateFlyingStar(slotIdx) {
+      const slot = el.starBar.querySelectorAll('.star-slot')[Math.min(slotIdx, 4)];
+      if (!slot) return;
+      const r = slot.getBoundingClientRect();
+      const s = document.createElement('div');
+      s.className = 'flying-star'; s.textContent = '⭐';
+      s.style.left = (window.innerWidth / 2 - 17) + 'px';
+      s.style.top = (window.innerHeight / 2 - 17) + 'px';
+      document.body.appendChild(s);
+      requestAnimationFrame(() => {
+        s.style.transform = `translate(${r.left - (window.innerWidth / 2 - 17)}px, ${r.top - (window.innerHeight / 2 - 17)}px) scale(0.55) rotate(180deg)`;
+        s.style.opacity = '0.2';
+      });
+      setTimeout(() => s.remove(), 650);
+    }
+
+    /* =========================================================================
+       7. ԻՐԱԿԱՆ ՍՈՐՈԲԱՆ (ՏՈԿՈՍԱՅԻՆ ԴԻՐՔԵՐ + TAP & VERTICAL SWIPE)
+       ========================================================================= */
+    const H_UP = '3%', H_DOWN = '17.5%';
+    const E_UP = ['37.5%', '51%', '64.5%', '78%'];
+    const E_DOWN = ['46%', '59.5%', '73%', '86.5%'];
+
+    function createSoroban(container, opts = {}) {
+      const rodsCount = opts.rods || 1;
+      const interactive = opts.interactive !== false;
+      const onChange = opts.onChange || (() => {});
+      const rodsState = Array.from({ length: rodsCount }, () => ({ heaven: 0, earth: 0 }));
+
+      const frame = document.createElement('div');
+      frame.className = 'soroban-frame';
+      const inner = document.createElement('div');
+      inner.className = 'soroban-inner';
+
+      const beam = document.createElement('div');
+      beam.className = 'soroban-beam';
+      for (let r = 0; r < rodsCount; r++) {
+        const dot = document.createElement('span'); dot.className = 'beam-dot'; beam.appendChild(dot);
+      }
+      inner.appendChild(beam);
+
+      const rodEls = [];
+
+      function bindBead(beadEl, onAct, onDeact, isAct) {
+        let startY = 0, swiped = false;
+        beadEl.addEventListener('pointerdown', e => {
+          if (!interactive) { sounds.clack(false); return; }
+          startY = e.clientY; swiped = false;
+          beadEl.setPointerCapture(e.pointerId);
+        });
+        beadEl.addEventListener('pointermove', e => {
+          if (!interactive || !beadEl.hasPointerCapture(e.pointerId) || swiped) return;
+          const dy = e.clientY - startY;
+          if (Math.abs(dy) > 12) {
+            swiped = true;
+            if (dy < 0) onAct('up'); else onDeact('down');
+          }
+        });
+        beadEl.addEventListener('pointerup', () => {
+          if (!interactive || swiped) return;
+          if (isAct()) onDeact('tap'); else onAct('tap');
+        });
+      }
+
+      for (let r = 0; r < rodsCount; r++) {
+        const isTens = rodsCount === 2 && r === 0;
+        const rodDiv = document.createElement('div');
+        rodDiv.className = 'soroban-rod';
+        const bar = document.createElement('div'); bar.className = 'rod-bar';
+        rodDiv.appendChild(bar);
+
+        const hBead = document.createElement('button');
+        hBead.type = 'button'; hBead.className = 'bead bead-heaven';
+        hBead.innerHTML = state.showFiveBadge ? '⭐<span class="ml-0.5">5</span>' : '⭐';
+        if (!interactive) hBead.style.cursor = 'default';
+
+        bindBead(
+          hBead,
+          dir => { rodsState[r].heaven = dir === 'up' ? 0 : 1; sounds.clack(true); renderRods(); onChange(getValue()); },
+          dir => { rodsState[r].heaven = dir === 'down' ? 1 : 0; sounds.clack(true); renderRods(); onChange(getValue()); },
+          () => rodsState[r].heaven === 1
+        );
+        rodDiv.appendChild(hBead);
+
+        const eBeads = [];
+        for (let i = 0; i < 4; i++) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `bead ${isTens ? 'bead-earth-tens' : 'bead-earth'}`;
+          if (!interactive) b.style.cursor = 'default';
+          bindBead(
+            b,
+            () => { if (rodsState[r].earth < i + 1) { rodsState[r].earth = i + 1; sounds.clack(false); renderRods(); onChange(getValue()); } },
+            () => { if (rodsState[r].earth > i) { rodsState[r].earth = i; sounds.clack(false); renderRods(); onChange(getValue()); } },
+            () => i < rodsState[r].earth
+          );
+          rodDiv.appendChild(b);
+          eBeads.push(b);
+        }
+        inner.appendChild(rodDiv);
+        rodEls.push({ hBead, eBeads });
+      }
+
+      frame.appendChild(inner);
+      container.innerHTML = '';
+      container.appendChild(frame);
+
+      function renderRods() {
+        let lit = false;
+        for (let r = 0; r < rodsCount; r++) {
+          const rs = rodsState[r], re = rodEls[r];
+          if (rs.heaven || rs.earth) lit = true;
+          re.hBead.style.top = rs.heaven ? H_DOWN : H_UP;
+          for (let i = 0; i < 4; i++) re.eBeads[i].style.top = (i < rs.earth) ? E_UP[i] : E_DOWN[i];
+        }
+        beam.classList.toggle('beam-lit', lit);
+      }
+
+      function getValue() {
+        if (rodsCount === 1) return rodsState[0].heaven * 5 + rodsState[0].earth;
+        return (rodsState[0].heaven * 5 + rodsState[0].earth) * 10 + (rodsState[1].heaven * 5 + rodsState[1].earth);
+      }
+
+      function setValue(val) {
+        const v = Math.max(0, Math.min(rodsCount === 1 ? 9 : 99, val));
+        if (rodsCount === 1) {
+          rodsState[0].heaven = v >= 5 ? 1 : 0; rodsState[0].earth = v % 5;
+        } else {
+          const t = Math.floor(v / 10), o = v % 10;
+          rodsState[0].heaven = t >= 5 ? 1 : 0; rodsState[0].earth = t % 5;
+          rodsState[1].heaven = o >= 5 ? 1 : 0; rodsState[1].earth = o % 5;
+        }
+        clearHints(); renderRods();
+      }
+
+      function clearHints() {
+        frame.querySelectorAll('.bead-hint-glow').forEach(b => b.classList.remove('bead-hint-glow'));
+        frame.querySelectorAll('.bead-badge, .hand-pointer').forEach(x => x.remove());
+      }
+
+      function playReadHint() {
+        clearHints();
+        const seq = []; let acc = 0;
+        const rs = rodsState[0], re = rodEls[0];
+        if (rs.heaven) { acc += 5; seq.push({ el: re.hBead, num: acc }); }
+        for (let i = 0; i < rs.earth; i++) { acc += 1; seq.push({ el: re.eBeads[i], num: acc }); }
+        seq.forEach((step, idx) => {
+          setTimeout(() => {
+            step.el.classList.add('bead-hint-glow');
+            const badge = document.createElement('span');
+            badge.className = 'bead-badge'; badge.textContent = String(step.num);
+            step.el.appendChild(badge);
+            sounds.note(idx);
+          }, idx * 420);
+        });
+      }
+
+      function playBuildHint(target) {
+        clearHints();
+        const rs = rodsState[0], re = rodEls[0];
+        const wantH = target >= 5 ? 1 : 0, wantE = target % 5;
+        if (rs.heaven !== wantH) {
+          re.hBead.classList.add('bead-hint-glow');
+          const ptr = document.createElement('span');
+          ptr.className = 'hand-pointer'; ptr.style.top = wantH ? '26px' : '-22px'; ptr.textContent = '👆';
+          re.hBead.appendChild(ptr); sounds.note(3); return;
+        }
+        if (rs.earth < wantE) {
+          re.eBeads[wantE - 1].classList.add('bead-hint-glow');
+          const ptr = document.createElement('span');
+          ptr.className = 'hand-pointer'; ptr.style.top = '26px'; ptr.textContent = '👆';
+          re.eBeads[wantE - 1].appendChild(ptr); sounds.note(3); return;
+        }
+        if (rs.earth > wantE) {
+          re.eBeads[wantE].classList.add('bead-hint-glow');
+          const ptr = document.createElement('span');
+          ptr.className = 'hand-pointer'; ptr.style.top = '-22px'; ptr.textContent = '👇';
+          re.eBeads[wantE].appendChild(ptr); sounds.note(2);
+        }
+      }
+
+      renderRods();
+      return { frame, getValue, setValue, clearHints, playReadHint, playBuildHint };
+    }
+
+    /* =========================================================================
+       8. 6 ԽԱՂԱՅԻՆ ՌԵԺԻՄՆԵՐ
+       ========================================================================= */
+    const BTN_COLORS = ['btn-sky', 'btn-coral', 'btn-amber', 'btn-violet'];
+    let autoNextTimer = null, flashTimer = null, autoCheckTimer = null;
+
+    function clearTimers() {
+      [autoNextTimer, flashTimer, autoCheckTimer].forEach(t => { if (t) clearTimeout(t); });
+      autoNextTimer = flashTimer = autoCheckTimer = null;
+    }
+
+    function nextEmoji() {
+      const list = THEMES[state.themeIdx % THEMES.length];
+      state.themeIdx++;
+      return pick(list);
+    }
+
+    function renderDotsArray(count, emoji) {
+      const r1 = Math.min(count, 5), r2 = Math.max(0, count - 5);
+      let h = '<div class="flex flex-col items-center gap-0.5">';
+      h += '<div class="flex gap-0.5">' + `<span class="text-xl sm:text-2xl">${emoji}</span>`.repeat(r1) + '</div>';
+      if (r2 > 0) h += '<div class="flex gap-0.5">' + `<span class="text-xl sm:text-2xl">${emoji}</span>`.repeat(r2) + '</div>';
+      return h + '</div>';
+    }
+
+    function renderDigitChoices(answer, maxLimit) {
+      const opts = makeOptions(answer, maxLimit);
+      el.choicesGrid.innerHTML = '';
+      el.choicesGrid.classList.remove('hidden');
+      el.choicesGrid.classList.add('grid');
+      opts.forEach((num, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `digit-btn btn-3d ${BTN_COLORS[idx % 4]} rounded-2xl flex flex-col items-center justify-center`;
+        b.innerHTML = `<span class="text-3xl sm:text-4xl font-black leading-none">${num}</span><span class="dot-hint text-[9px] tracking-widest mt-0.5 opacity-90 hidden">${'●'.repeat(Math.min(num, 5))}${num > 5 ? ' ' + '●'.repeat(num - 5) : ''}</span>`;
+        b.addEventListener('click', () => onDigitChoice(b, num));
+        el.choicesGrid.appendChild(b);
+      });
+    }
+
+    function startRound() {
+      clearTimers();
+      state.attempts = 0; state.locked = false; state.abacusCtrl = null;
+      el.modeBadge.textContent = MODE_INFO[state.mode].label;
+      el.stageArea.innerHTML = '';
+      el.choicesGrid.classList.add('hidden'); el.choicesGrid.classList.remove('grid');
+      el.checkAbacusBtn.classList.add('hidden');
+      el.nextBtn.classList.add('hidden');
+      el.replayBtn.classList.add('hidden');
+      el.hintBtn.classList.toggle('hidden', state.mode === 'free');
+
+      if (state.mode !== 'flash') setMood('happy', 'Խաղա՜նք 😊');
+
+      if (state.mode === 'read') setupRead();
+      else if (state.mode === 'build') setupBuild();
+      else if (state.mode === 'count') setupCount();
+      else if (state.mode === 'story') setupStory();
+      else if (state.mode === 'flash') setupFlash();
+      else setupFree();
+    }
+
+    function setupRead() {
+      const target = randInt(1, state.maxRange);
+      state.current = { mode: 'read', answer: target };
+      const wrap = document.createElement('div');
+      el.stageArea.appendChild(wrap);
+      const ctrl = createSoroban(wrap, { rods: 1, interactive: false });
+      ctrl.setValue(target);
+      state.abacusCtrl = ctrl;
+      renderDigitChoices(target, state.maxRange);
+    }
+
+    function setupBuild() {
+      const target = randInt(1, state.maxRange);
+      const emoji = nextEmoji();
+      state.current = { mode: 'build', answer: target };
+
+      const header = document.createElement('div');
+      header.className = 'flex items-center justify-center gap-3 bg-amber-50 border-2 border-amber-200 rounded-2xl px-4 py-1.5';
+      header.innerHTML = `<div class="text-5xl font-black text-amber-600 leading-none">${target}</div>${renderDotsArray(target, emoji)}`;
+      el.stageArea.appendChild(header);
+
+      const wrap = document.createElement('div');
+      el.stageArea.appendChild(wrap);
+      const ctrl = createSoroban(wrap, {
+        rods: 1, interactive: true,
+        onChange: val => {
+          if (autoCheckTimer) clearTimeout(autoCheckTimer);
+          if (!state.locked && val === target) {
+            autoCheckTimer = setTimeout(() => {
+              if (!state.locked && ctrl.getValue() === target) {
+                el.checkAbacusBtn.classList.add('hidden');
+                handleWin(null);
+              }
+            }, 350);
+          }
+        }
+      });
+      ctrl.setValue(0);
+      state.abacusCtrl = ctrl;
+
+      if (!state.firstTurnDone.build) {
+        state.firstTurnDone.build = true;
+        setTimeout(() => { if (!state.locked) ctrl.playBuildHint(target); }, 500);
+      }
+
+      el.checkAbacusBtn.classList.remove('hidden');
+      el.checkAbacusBtn.disabled = false;
+    }
+
+    function setupCount() {
+      const target = randInt(1, state.maxRange);
+      const emoji = nextEmoji();
+      state.current = { mode: 'count', answer: target };
+
+      const board = document.createElement('div');
+      board.className = 'w-full bg-sky-50/80 border-2 border-sky-100 rounded-2xl p-3 flex flex-col items-center gap-2';
+      let nextN = 1;
+      const itemEls = [];
+
+      const makeRow = cnt => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-center gap-2 flex-wrap';
+        for (let i = 0; i < cnt; i++) {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'count-item bg-white border-2 border-sky-200 shadow-sm';
+          item.textContent = emoji;
+          item.addEventListener('click', () => {
+            if (!item.dataset.counted) {
+              item.dataset.counted = '1';
+              item.classList.add('counted');
+              const b = document.createElement('span'); b.className = 'count-bubble'; b.textContent = String(nextN);
+              item.appendChild(b);
+              sounds.note(nextN - 1); nextN++;
+            } else sounds.note(0);
+          });
+          row.appendChild(item); itemEls.push(item);
+        }
+        return row;
+      };
+
+      board.appendChild(makeRow(Math.min(target, 5)));
+      if (target > 5) board.appendChild(makeRow(target - 5));
+      el.stageArea.appendChild(board);
+      state.current.itemEls = itemEls;
+
+      if (!state.firstTurnDone.count && itemEls[0]) {
+        state.firstTurnDone.count = true;
+        const ptr = document.createElement('span');
+        ptr.className = 'hand-pointer'; ptr.style.top = '34px'; ptr.textContent = '👆';
+        itemEls[0].appendChild(ptr);
+        setTimeout(() => ptr.remove(), 2200);
+      }
+
+      renderDigitChoices(target, state.maxRange);
+    }
+
+    function setupStory() {
+      const isArriving = Math.random() < 0.5;
+      const emoji = nextEmoji();
+      let a, b, answer;
+      if (isArriving) {
+        answer = randInt(2, state.maxRange); a = randInt(1, answer - 1); b = answer - a;
+      } else {
+        a = randInt(2, state.maxRange); b = randInt(1, a - 1); answer = a - b;
+      }
+      state.current = { mode: 'story', isArriving, a, b, answer, emoji };
+      el.replayBtn.textContent = '🔁';
+      el.replayBtn.classList.remove('hidden');
+      renderStoryScene();
+      renderDigitChoices(answer, state.maxRange);
+    }
+
+    function renderStoryScene() {
+      const { isArriving, a, b, emoji } = state.current;
+      el.stageArea.innerHTML = '';
+      const scene = document.createElement('div');
+      scene.className = 'w-full bg-gradient-to-b from-emerald-50 to-sky-50 border-2 border-emerald-200 rounded-2xl p-3 flex items-center justify-center min-h-[145px]';
+      const row = document.createElement('div');
+      row.className = 'flex items-center justify-center gap-2 flex-wrap';
+
+      let nextN = 1;
+      const itemEls = [];
+      const makeTap = (cls = '', delay = 0) => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = `count-item bg-white border-2 border-emerald-200 shadow-sm ${cls}`;
+        if (delay) item.style.animationDelay = `${delay}ms`;
+        item.textContent = emoji;
+        item.addEventListener('click', () => {
+          if (!item.dataset.counted) {
+            item.dataset.counted = '1'; item.classList.add('counted');
+            const bub = document.createElement('span'); bub.className = 'count-bubble'; bub.textContent = String(nextN);
+            item.appendChild(bub); sounds.note(nextN - 1); nextN++;
+          } else sounds.note(0);
+        });
+        itemEls.push(item); return item;
+      };
+
+      if (isArriving) {
+        for (let i = 0; i < a; i++) row.appendChild(makeTap());
+        for (let i = 0; i < b; i++) row.appendChild(makeTap('story-arriving', 220 + i * 160));
+        setTimeout(() => sounds.note(4), 280);
+      } else {
+        for (let i = 0; i < a - b; i++) row.appendChild(makeTap());
+        for (let i = 0; i < b; i++) {
+          const w = document.createElement('div'); w.className = 'story-leaving-wrap';
+          w.innerHTML = `<span class="story-leaving-ghost">${emoji}</span><span class="story-flying" style="animation-delay:${220 + i * 140}ms">${emoji}</span>`;
+          row.appendChild(w);
+        }
+        setTimeout(() => sounds.note(1), 280);
+      }
+
+      scene.appendChild(row);
+      el.stageArea.appendChild(scene);
+      state.current.itemEls = itemEls;
+    }
+
+    function setupFlash() {
+      const target = randInt(1, state.maxRange);
+      state.current = { mode: 'flash', answer: target };
+      setMood('think', 'Ուշադի՛ր 👀');
+
+      const wrap = document.createElement('div');
+      wrap.className = 'relative inline-block';
+      el.stageArea.appendChild(wrap);
+      const ctrl = createSoroban(wrap, { rods: 1, interactive: false });
+      ctrl.setValue(target);
+      state.abacusCtrl = ctrl;
+
+      const curtain = document.createElement('div');
+      curtain.className = 'flash-curtain hidden';
+      curtain.innerHTML = `<div class="text-4xl">✨❓✨</div><button id="peekBtn" type="button" class="btn-3d btn-sunny px-5 h-12 rounded-2xl text-2xl font-black">👁️</button>`;
+      ctrl.frame.appendChild(curtain);
+
+      const hideNow = () => { curtain.classList.remove('hidden'); sounds.note(5); };
+      const peekNow = () => {
+        if (flashTimer) clearTimeout(flashTimer);
+        curtain.classList.add('hidden'); sounds.clack(true);
+        setMood('think', 'Հիշի՛ր ⚡');
+        flashTimer = setTimeout(hideNow, state.flashMs);
+      };
+
+      curtain.querySelector('#peekBtn').addEventListener('click', peekNow);
+      el.replayBtn.textContent = '👁️';
+      el.replayBtn.classList.remove('hidden');
+      state.current.peekFn = peekNow;
+
+      renderDigitChoices(target, state.maxRange);
+      flashTimer = setTimeout(hideNow, state.flashMs);
+    }
+
+    function setupFree() {
+      const bar = document.createElement('div');
+      bar.className = 'flex items-center justify-center gap-2';
+      bar.innerHTML = `
+        <button id="rod1Btn" type="button" class="btn-3d px-3.5 h-9 rounded-xl font-black text-xs border-2 ${state.freeRods === 1 ? 'bg-amber-300 border-amber-500 text-amber-950' : 'bg-slate-100 border-slate-200 text-slate-600'}">1</button>
+        <button id="rod2Btn" type="button" class="btn-3d px-3.5 h-9 rounded-xl font-black text-xs border-2 ${state.freeRods === 2 ? 'bg-amber-300 border-amber-500 text-amber-950' : 'bg-slate-100 border-slate-200 text-slate-600'}">2</button>
+        <button id="clearBtn" type="button" class="btn-3d bg-rose-100 border-2 border-rose-300 text-rose-700 w-10 h-9 rounded-xl text-lg font-black">🧹</button>
+      `;
+      el.stageArea.appendChild(bar);
+
+      const liveNum = document.createElement('div');
+      liveNum.className = 'text-5xl font-black text-sky-600 leading-none';
+      liveNum.textContent = '0';
+      el.stageArea.appendChild(liveNum);
+
+      const wrap = document.createElement('div');
+      el.stageArea.appendChild(wrap);
+      const ctrl = createSoroban(wrap, {
+        rods: state.freeRods, interactive: true,
+        onChange: v => { liveNum.textContent = String(v); }
+      });
+      state.abacusCtrl = ctrl;
+
+      bar.querySelector('#rod1Btn').addEventListener('click', () => { state.freeRods = 1; startRound(); });
+      bar.querySelector('#rod2Btn').addEventListener('click', () => { state.freeRods = 2; startRound(); });
+      bar.querySelector('#clearBtn').addEventListener('click', () => { sounds.clack(false); ctrl.setValue(0); liveNum.textContent = '0'; });
+    }
+
+    /* =========================================================================
+       9. ՊԱՏԱՍԽԱՆՆԵՐ, ՀՈՒՇՈՒՄ ԵՎ ՀԱՂԹԱՆԱԿ
+       ========================================================================= */
+    function onDigitChoice(btn, chosen) {
+      if (state.locked || btn.disabled) return;
+      if (chosen === state.current.answer) {
+        handleWin(btn);
+      } else {
+        state.attempts++;
+        btn.disabled = true; btn.classList.add('btn-wobble');
+        sounds.boing();
+        setMood('oops', 'Փորձի՛ր էլի 👍');
+        if (state.attempts === 1) {
+          el.choicesGrid.querySelectorAll('.dot-hint').forEach(d => d.classList.remove('hidden'));
+        } else {
+          triggerHint();
+        }
+      }
+    }
+
+    el.checkAbacusBtn.addEventListener('click', () => {
+      if (state.locked || !state.abacusCtrl) return;
+      if (state.abacusCtrl.getValue() === state.current.answer) {
+        el.checkAbacusBtn.classList.add('hidden');
+        handleWin(null);
+      } else {
+        state.attempts++;
+        el.checkAbacusBtn.classList.add('btn-wobble');
+        setTimeout(() => el.checkAbacusBtn.classList.remove('btn-wobble'), 400);
+        sounds.boing();
+        setMood('oops', 'Գրեթե ճիշտ է 👍');
+        if (state.attempts >= 2) triggerHint();
+      }
+    });
+
+    function handleWin(winBtn) {
+      clearTimers();
+      state.locked = true;
+      sounds.win();
+      setMood('win', 'Ապրե՛ս 🌟');
+
+      if (winBtn) {
+        el.choicesGrid.querySelectorAll('.digit-btn').forEach(b => {
+          b.disabled = true;
+          if (b === winBtn) b.classList.add('btn-correct');
+          else if (!b.classList.contains('btn-wobble')) b.classList.add('btn-dim');
+        });
+      }
+
+      animateFlyingStar(state.starProgress);
+      state.totalStars++;
+      state.starProgress++;
+
+      if (state.starProgress >= 5) {
+        state.starProgress = 0;
+        const locked = STICKERS.filter(s => !state.unlockedStickers.includes(s));
+        const prize = locked.length ? pick(locked) : pick(STICKERS);
+        if (!state.unlockedStickers.includes(prize)) state.unlockedStickers.push(prize);
+        saveState(); updateHeader();
+        setTimeout(() => showVictory(prize), 460);
+        return;
+      }
+
+      saveState();
+      setTimeout(updateHeader, 300);
+      el.nextBtn.classList.remove('hidden');
+      autoNextTimer = setTimeout(startRound, 1500);
+    }
+
+    function showVictory(sticker) {
+      sounds.fanfare();
+      launchFireworks();
+      el.victoryAvatarSlot.innerHTML = getAvatarHtml('win');
+      el.victoryTitle.textContent = pick(PRAISES);
+      el.victorySticker.textContent = sticker;
+      el.victoryModal.classList.remove('hidden');
+    }
+
+    function triggerHint() {
+      if (!state.current || state.locked) return;
+      setMood('think', 'Ահա հուշում 💡');
+      if (state.mode === 'read' && state.abacusCtrl) state.abacusCtrl.playReadHint();
+      else if (state.mode === 'build' && state.abacusCtrl) state.abacusCtrl.playBuildHint(state.current.answer);
+      else if (state.mode === 'flash' && state.current.peekFn) {
+        state.current.peekFn();
+        if (state.abacusCtrl) state.abacusCtrl.playReadHint();
+      } else if ((state.mode === 'count' || state.mode === 'story') && state.current.itemEls) {
+        const items = state.current.itemEls;
+        items.forEach(it => { it.dataset.counted = ''; it.classList.remove('counted'); it.querySelectorAll('.count-bubble').forEach(b => b.remove()); });
+        items.forEach((it, idx) => {
+          setTimeout(() => {
+            it.dataset.counted = '1'; it.classList.add('counted');
+            const b = document.createElement('span'); b.className = 'count-bubble'; b.textContent = String(idx + 1);
+            it.appendChild(b); sounds.note(idx);
+          }, idx * 380);
+        });
+      }
+    }
+
+    /* =========================================================================
+       10. ԱԼԲՈՄ ԵՎ ԾՆՈՂՆԵՐԻ ՎԱՀԱՆԱԿ (4 ԱՎԱՏԱՐԻ ՆԵՐԲԵՌՆԻՉ)
+       ========================================================================= */
+    function renderAlbum() {
+      el.stickersGrid.innerHTML = '';
+      STICKERS.forEach((s, idx) => {
+        const has = state.unlockedStickers.includes(s);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `aspect-square rounded-2xl border-2 flex items-center justify-center text-4xl transition active:scale-90 ${has ? 'bg-amber-50 border-amber-300 shadow-sm' : 'bg-slate-100 border-slate-200 opacity-35 grayscale'}`;
+        btn.textContent = has ? s : '❓';
+        if (has) {
+          btn.addEventListener('click', () => {
+            sounds.note(idx);
+            btn.classList.remove('avatar-pop'); void btn.offsetWidth; btn.classList.add('avatar-pop');
+          });
+        }
+        el.stickersGrid.appendChild(btn);
+      });
+    }
+
+    let pendingUploadMood = null;
+
+    function renderParentPanel() {
+      el.toggleFiveBadge.checked = state.showFiveBadge;
+      el.toggleVibrate.checked = state.vibrateOn;
+
+      document.querySelectorAll('.range-opt').forEach(b => {
+        const act = Number(b.dataset.range) === state.maxRange;
+        b.className = `range-opt py-2 px-1 rounded-xl border-2 text-[11px] font-extrabold leading-tight ${act ? 'bg-sky-500 border-sky-600 text-white' : 'bg-white border-sky-200 text-slate-700'}`;
+      });
+      document.querySelectorAll('.flash-opt').forEach(b => {
+        const act = Number(b.dataset.flash) === state.flashMs;
+        b.className = `flash-opt py-1.5 rounded-xl border-2 text-xs font-extrabold ${act ? 'bg-violet-500 border-violet-600 text-white' : 'bg-white border-violet-200 text-slate-700'}`;
+      });
+
+      el.avatarUploaderGrid.innerHTML = '';
+      MOODS.forEach(mood => {
+        const card = document.createElement('div');
+        card.className = 'bg-white border border-amber-200 rounded-xl p-2 flex items-center gap-2';
+        card.innerHTML = `
+          <div class="w-11 h-11 rounded-full overflow-hidden border-2 border-amber-300 shrink-0 bg-sky-50">${getAvatarHtml(mood)}</div>
+          <div class="flex flex-col gap-1 min-w-0 flex-1">
+            <div class="text-[11px] font-extrabold text-slate-700 truncate">${MOOD_LABELS[mood]}</div>
+            <div class="flex gap-1">
+              <button data-up="${mood}" type="button" class="flex-1 py-1 rounded-lg bg-sky-500 text-white text-[10px] font-extrabold">Ընտրել</button>
+              <button data-clr="${mood}" type="button" class="px-1.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-bold">✕</button>
+            </div>
+          </div>`;
+        card.querySelector(`[data-up="${mood}"]`).addEventListener('click', () => {
+          pendingUploadMood = mood;
+          el.moodFileInput.click();
+        });
+        card.querySelector(`[data-clr="${mood}"]`).addEventListener('click', () => {
+          avatarSrc[mood] = null;
+          try { localStorage.removeItem(PHOTO_KEY(mood)); } catch (e) {}
+          if (state.currentMood === mood) el.headerAvatarSlot.innerHTML = getAvatarHtml(mood);
+          if (mood === 'win') el.victoryAvatarSlot.innerHTML = getAvatarHtml('win');
+          renderParentPanel();
+        });
+        el.avatarUploaderGrid.appendChild(card);
+      });
+    }
+
+    el.moodFileInput.addEventListener('change', evt => {
+      const file = evt.target.files && evt.target.files[0];
+      const mood = pendingUploadMood;
+      if (!file || !mood) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          // Ավտոմատ կենտրոնական կտրում և չափափոխում 256×256 JPEG (օֆլայն պահպանման համար)
+          const S = 256, side = Math.min(img.width, img.height);
+          const c = document.createElement('canvas'); c.width = S; c.height = S;
+          c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, S, S);
+          const url = c.toDataURL('image/jpeg', 0.85);
+          avatarSrc[mood] = url;
+          try { localStorage.setItem(PHOTO_KEY(mood), url); } catch (err) {}
+          if (state.currentMood === mood) el.headerAvatarSlot.innerHTML = getAvatarHtml(mood);
+          if (mood === 'win') el.victoryAvatarSlot.innerHTML = getAvatarHtml('win');
+          renderParentPanel();
+          sounds.win();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      evt.target.value = '';
+    });
+
+    /* =========================================================================
+       11. ԻՐԱԴԱՐՁՈՒԹՅՈՒՆՆԵՐ
+       ========================================================================= */
+    function switchMode(newMode) {
+      state.mode = newMode;
+      document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === newMode));
+      saveState(); startRound();
+    }
+
+    document.querySelectorAll('.mode-tab').forEach(t => t.addEventListener('click', () => { sounds.clack(false); switchMode(t.dataset.mode); }));
+    el.headerAvatarBtn.addEventListener('click', () => { sounds.giggle(); setMood('happy', 'Հե՜յ 😊'); });
+    el.hintBtn.addEventListener('click', triggerHint);
+    el.replayBtn.addEventListener('click', () => {
+      if (state.mode === 'story') renderStoryScene();
+      else if (state.mode === 'flash' && state.current && state.current.peekFn) state.current.peekFn();
+    });
+    el.nextBtn.addEventListener('click', () => { sounds.clack(false); startRound(); });
+    el.soundBtn.addEventListener('click', () => { state.soundOn = !state.soundOn; saveState(); updateHeader(); if (state.soundOn) sounds.clack(true); });
+
+    // Android Chrome Fullscreen
+    el.fullscreenBtn.addEventListener('click', () => {
+      try {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      } catch (e) {}
+    });
+
+    el.playAgainBtn.addEventListener('click', () => { sounds.clack(true); el.victoryModal.classList.add('hidden'); startRound(); });
+    el.otherGameBtn.addEventListener('click', () => {
+      sounds.clack(true); el.victoryModal.classList.add('hidden');
+      switchMode(pick(PLAYABLE_MODES.filter(m => m !== state.mode)));
+    });
+
+    el.albumBtn.addEventListener('click', () => { sounds.clack(true); renderAlbum(); el.albumModal.classList.remove('hidden'); });
+    el.closeAlbumBtn.addEventListener('click', () => el.albumModal.classList.add('hidden'));
+    el.albumModal.addEventListener('click', e => { if (e.target === el.albumModal) el.albumModal.classList.add('hidden'); });
+
+    // Ծնողների վահանակ — 1 վայրկյան սեղմած պահել
+    let pressTimer = null, resetArmed = false;
+    const startHold = () => {
+      clearTimeout(pressTimer);
+      el.parentHoldBtn.textContent = '⏳';
+      pressTimer = setTimeout(() => {
+        pressTimer = null; el.parentHoldBtn.textContent = '⚙️';
+        resetArmed = false; el.resetStatsBtn.textContent = 'Զրոյացնել աստղերն ու պիտակները';
+        renderParentPanel(); el.parentModal.classList.remove('hidden');
+      }, 1000);
+    };
+    const endHold = () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; el.parentHoldBtn.textContent = '⚙️'; } };
+    el.parentHoldBtn.addEventListener('pointerdown', startHold);
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => el.parentHoldBtn.addEventListener(ev, endHold));
+    el.parentHoldBtn.addEventListener('contextmenu', e => e.preventDefault());
+
+    el.closeParentBtn.addEventListener('click', () => el.parentModal.classList.add('hidden'));
+    el.parentModal.addEventListener('click', e => { if (e.target === el.parentModal) el.parentModal.classList.add('hidden'); });
+
+    document.querySelectorAll('.range-opt').forEach(b => b.addEventListener('click', () => {
+      state.maxRange = Number(b.dataset.range); saveState(); renderParentPanel(); startRound();
+    }));
+    document.querySelectorAll('.flash-opt').forEach(b => b.addEventListener('click', () => {
+      state.flashMs = Number(b.dataset.flash); saveState(); renderParentPanel();
+    }));
+    el.toggleFiveBadge.addEventListener('change', () => { state.showFiveBadge = el.toggleFiveBadge.checked; saveState(); startRound(); });
+    el.toggleVibrate.addEventListener('change', () => { state.vibrateOn = el.toggleVibrate.checked; saveState(); });
+
+    el.resetStatsBtn.addEventListener('click', () => {
+      if (!resetArmed) { resetArmed = true; el.resetStatsBtn.textContent = 'Համոզվա՞ծ եք։ Սեղմեք էլի'; return; }
+      resetArmed = false;
+      state.starProgress = 0; state.totalStars = 0; state.unlockedStickers = [];
+      saveState(); updateHeader();
+      el.resetStatsBtn.textContent = 'Զրոյացված է ✓';
+    });
+
+    /* =========================================================================
+       12. ՄԵԿՆԱՐԿ
+       ========================================================================= */
+    loadState();
+    initAvatars();
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === state.mode));
+    updateHeader();
+    startRound();
+  })();
+  </script>
+</body>
+</html>
